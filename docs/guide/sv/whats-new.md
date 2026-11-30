@@ -2,7 +2,9 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
-## Unreleased
+## 1.13.0
+
+_2026-11-30_
 
 - **Återkommande uppgifter syns i sin grupp en vecka i förväg.** En återkommande uppgift väntade tidigare under ↻ Återkommande ända tills sin dag, så en som förföll imorgon saknades i sin grupp. Nu är den tillbaka i sin grupp en vecka före sin dag. Välj hur tidigt (eller samma dag, som förut) med **Tillbaka i sin grupp** under Inställningar → Beteende. Se [Delen Återkommande](./dates-and-repeats.md#delen-återkommande).
 - **Tydligare namn för skärmläsare och röststyrning.** Knappar och länkar säger nu det de visar, till exempel ”Skicka test till iOS” och ”Tillåt igen: Google”.
