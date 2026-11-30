@@ -1,10 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stripAnsi } from '../src/output/color.ts';
 import { viewIcon, viewQuery } from '../src/saved-views.ts';
 import { FAKE_ENV, fakeApi, ME, ORG } from './support/fake-api.ts';
 import { cliHarness } from './support/fake-io.ts';
 
 /** Phase 13 (ADR 0073 B12): `rooster view ls` and `rooster ls --view` over a scripted API. */
+
+// The fixtures' dates are relative to this day ("Due this week" holds "Mine soon").
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-18T09:00:00Z') });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const BO = '01a00000-0000-7000-8000-0000000000b0';
 const CY = '01a00000-0000-7000-8000-0000000000c0';
