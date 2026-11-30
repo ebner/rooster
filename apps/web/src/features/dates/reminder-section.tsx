@@ -130,7 +130,10 @@ export function ReminderSection({
   // A preset that was just added turns disabled and drops focus to the page, where the picker's
   // keys (Esc, Alt+R) no longer reach it: keep focus in the panel.
   const sectionRef = useRef<HTMLElement>(null);
+  const justAdded = useRef(false);
   useEffect(() => {
+    if (!justAdded.current || items === undefined) return;
+    justAdded.current = false;
     const active = document.activeElement;
     if (active && active !== document.body) return;
     const section = sectionRef.current;
@@ -182,7 +185,10 @@ export function ReminderSection({
                     variant="secondary"
                     isDisabled={exists || items === undefined}
                     {...(i === firstEnabled ? { ref: firstPreset } : {})}
-                    onPress={() => onAdd({ offsetMinutes: preset.offsetMinutes })}
+                    onPress={() => {
+                      justAdded.current = true;
+                      onAdd({ offsetMinutes: preset.offsetMinutes });
+                    }}
                     className="[&>span]:min-w-0 [&>span]:truncate"
                   >
                     {preset.label}

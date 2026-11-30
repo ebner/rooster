@@ -581,88 +581,94 @@ export function DatePanel({
         onFocusedDateChange={setFocusedDate}
         onPick={onPickDay}
       />
-      <div className="flex min-h-control items-center gap-2 border-t border-border pt-3">
-        {timeMode ? (
-          <TimeField
-            ctx={ctx}
-            value={timeText}
-            onChange={setTimeText}
-            onSubmit={commitDraft}
-            onRemove={() => {
-              setTimeMode(false);
-              setTimeText('');
-            }}
-            isInvalid={timeInvalid}
-            autoFocus={timeAutoFocus}
-          />
-        ) : (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={Plus}
-            onPress={() => {
-              setTimeMode(true);
-              setTimeAutoFocus(true);
-            }}
-          >
-            {t('time.add')}
-          </Button>
-        )}
-        {rangeMode ? (
-          <div className="ms-auto flex items-center gap-0.5">
-            <CalendarRange
-              className="size-4 shrink-0 text-text-muted"
-              strokeWidth={iconStrokeWidth}
-              aria-hidden
+      {/*
+        The footer and the Repeat and Reminders rows stay in view (ADR 0077): when the window is
+        too short for the whole page, the popover scrolls and the calendar passes behind them.
+      */}
+      <div className="sticky bottom-0 z-10 -mx-3 -mb-3 flex flex-col gap-1 bg-bg-elevated px-3 pb-3">
+        <div className="flex min-h-control items-center gap-2 border-t border-border pt-3">
+          {timeMode ? (
+            <TimeField
+              ctx={ctx}
+              value={timeText}
+              onChange={setTimeText}
+              onSubmit={commitDraft}
+              onRemove={() => {
+                setTimeMode(false);
+                setTimeText('');
+              }}
+              isInvalid={timeInvalid}
+              autoFocus={timeAutoFocus}
             />
-            <span className="ps-1 text-sm text-text-secondary">{t('startDate.label')}</span>
-            <IconButton
+          ) : (
+            <Button
+              variant="ghost"
               size="sm"
-              icon={X}
-              aria-label={t('startDate.remove')}
-              onPress={removeStart}
-            />
-          </div>
-        ) : (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={Plus}
-            className="ms-auto"
-            onPress={startRangeMode}
-          >
-            {t('startDate.add')}
-          </Button>
-        )}
-      </div>
-      {(repeatable || renderReminders) && (
-        <div className="-mt-2 flex flex-col">
-          {repeatable && (
-            <SummaryRow
-              ref={repeatRow}
-              icon={Repeat}
-              label={t('repeat.label')}
-              value={repeatSummary}
-              shortcut="Alt+P"
-              platform={platform}
-              onPress={() => setPage('repeat')}
-              testId="repeat-row"
-            />
+              icon={Plus}
+              onPress={() => {
+                setTimeMode(true);
+                setTimeAutoFocus(true);
+              }}
+            >
+              {t('time.add')}
+            </Button>
           )}
-          {renderReminders && (
-            <SummaryRow
-              ref={reminderRow}
-              icon={Bell}
-              label={t('reminder.label')}
-              value={reminderSummary}
-              shortcut="Alt+R"
-              platform={platform}
-              onPress={() => setPage('reminder')}
-              testId="reminder-row"
-            />
+          {rangeMode ? (
+            <div className="ms-auto flex items-center gap-0.5">
+              <CalendarRange
+                className="size-4 shrink-0 text-text-muted"
+                strokeWidth={iconStrokeWidth}
+                aria-hidden
+              />
+              <span className="ps-1 text-sm text-text-secondary">{t('startDate.label')}</span>
+              <IconButton
+                size="sm"
+                icon={X}
+                aria-label={t('startDate.remove')}
+                onPress={removeStart}
+              />
+            </div>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={Plus}
+              className="ms-auto"
+              onPress={startRangeMode}
+            >
+              {t('startDate.add')}
+            </Button>
           )}
         </div>
-      )}
+        {(repeatable || renderReminders) && (
+          <div className="flex flex-col">
+            {repeatable && (
+              <SummaryRow
+                ref={repeatRow}
+                icon={Repeat}
+                label={t('repeat.label')}
+                value={repeatSummary}
+                shortcut="Alt+P"
+                platform={platform}
+                onPress={() => setPage('repeat')}
+                testId="repeat-row"
+              />
+            )}
+            {renderReminders && (
+              <SummaryRow
+                ref={reminderRow}
+                icon={Bell}
+                label={t('reminder.label')}
+                value={reminderSummary}
+                shortcut="Alt+R"
+                platform={platform}
+                onPress={() => setPage('reminder')}
+                testId="reminder-row"
+              />
+            )}
+          </div>
+        )}
+      </div>
     </>
   );
 

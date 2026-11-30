@@ -20,7 +20,8 @@ A repeat is tied to the date: its presets come from the due date ("Weekly on Wed
 
 ## Consequences
 - The popover is as tall as the date page on every opening; the longest panel (Custom…) is shorter than the old stacked picker.
-- Setting a date and a repeat from the row takes the date first (a day pick closes) and then the repeat, or the repeat alone (it picks the first date), or a title phrase (`every mon`). Going back from the Repeat panel and picking a day still saves both together.
+- Setting a date and a repeat from the row takes the date first (a day pick closes) and then the repeat, or the repeat alone (it picks the first date), or a title phrase (`every mon`). A Custom… draft is the exception: going back from the Repeat panel and picking a day saves both together. A date drafted under Time or Start date goes with a preset.
+- In a short window the date page scrolls; the footer and the summary rows are pinned to the bottom of the popover, so the panels are always in reach (e2e: "in a short window the Repeat and Reminders rows stay in view").
 - `DatePanelProps.showReminders` is gone; callers pass `nextReminderAt`.
 - Alt+P is new in the picker scope; the keyboard page is regenerated.
 

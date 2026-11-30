@@ -190,6 +190,27 @@ test('the picker: Alt+R reminders and Repeat presets as panels; the pane lists t
   await expect(pane.getByTestId('pane-repeat')).toContainText('Doesn’t repeat');
 });
 
+test('ADR 0077 in a short window the Repeat and Reminders rows stay in view', async ({ page }) => {
+  const { orgId, home } = await signInPersonal(page, 'rec.short');
+  const today = await todayOf(page);
+  for (let i = 1; i <= 14; i++) {
+    await createTask(page, orgId, { title: `Errand ${i}`, dueDate: addDays(today, i) });
+  }
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(home);
+  for (const title of ['Errand 7', 'Errand 14']) {
+    await row(page, title).locator('[data-focus-target]').focus();
+    await page.keyboard.press('d');
+    const dialog = page.getByRole('dialog', { name: 'Due date' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByTestId('repeat-row')).toBeInViewport({ ratio: 1 });
+    await expect(dialog.getByTestId('reminder-row')).toBeInViewport({ ratio: 1 });
+    if (shots) await page.screenshot({ path: `${shots}/1366-picker-${title.split(' ')[1]}.png` });
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+  }
+});
+
 test('AC-10.4 the `!1h` token sets a reminder; the bell is only its owner’s', async ({
   page,
   browser,
