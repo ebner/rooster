@@ -584,8 +584,9 @@ export function DatePanel({
       {/*
         The footer and the Repeat and Reminders rows stay in view (ADR 0077): when the window is
         too short for the whole page, the popover scrolls and the calendar passes behind them.
+        The offset is the popover's padding: sticky insets count from its content box.
       */}
-      <div className="sticky bottom-0 z-10 -mx-3 -mb-3 flex flex-col gap-1 bg-bg-elevated px-3 pb-3">
+      <div className="sticky -bottom-3 z-10 -mx-3 -mb-3 flex flex-col gap-1 bg-bg-elevated px-3 pb-3">
         <div className="flex min-h-control items-center gap-2 border-t border-border pt-3">
           {timeMode ? (
             <TimeField
