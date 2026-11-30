@@ -6,6 +6,8 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-11-30
+
 ### Changed
 - **The date picker's Repeat and Reminders are panels** (ADR 0077). The picker no longer stacks the Repeat presets, the Custom… editor and the Reminders section under the calendar (about 1,000 px with both open, and the repeat entry under the fold). Two summary rows under the footer show the rule and the next reminder; each, or **Alt+P** / **Alt+R**, swaps the date page for its panel, with "‹" back. A repeat preset is saved at once (with the date draft, one undo step); Custom… is saved by Done or a click outside. The pane's Repeat line and "Add reminder", and the phone sheet's rows, open the panel on its own.
 - Dependencies: minor and patch updates, among them better-auth 1.7.28, hono 4.13.23, the MCP SDK 2.4.0, nodemailer 10.6.1, better-sqlite3 13.2.0, react-aria-components 1.22.1, tiptap 3.35.0, vite 8.4.0 and Biome 2.6.9.

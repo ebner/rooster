@@ -2,7 +2,9 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
-## Unreleased
+## 1.12.0
+
+_2026-11-30_
 
 - **A smaller date picker, with Repeat easy to find.** The date picker no longer grows with Repeat and Reminders below the calendar. Two rows under the calendar show how the task repeats and when your next reminder is; each opens its own panel in the picker (**Alt+P** for Repeat, **Alt+R** for Reminders), and **‹** takes you back to the date. A repeat preset is saved as soon as you choose it. In the detail pane, the **Repeat** line and **Add reminder** open just that panel. See [Dates and repeating tasks](./dates-and-repeats.md#set-a-repeat).
 
