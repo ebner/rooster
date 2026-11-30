@@ -205,11 +205,11 @@ test('Trash (Settings → Data): restore and delete permanently, with an inline 
   const list: MyList = await myList(page, orgId);
   expect(list.tasks.some((t: Task) => t.id === ids[0])).toBe(true);
 
-  await page.getByRole('button', { name: 'Delete Destroy me permanently' }).click();
+  await page.getByRole('button', { name: 'Delete permanently: Destroy me' }).click();
   const cancel = page.getByRole('button', { name: 'Cancel' });
   await expect(cancel).toBeFocused();
   await cancel.click();
-  await expect(page.getByRole('button', { name: 'Delete Destroy me permanently' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Delete permanently: Destroy me' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await expect(page.getByTestId('trash-empty')).toBeVisible();

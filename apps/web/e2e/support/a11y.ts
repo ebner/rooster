@@ -17,10 +17,24 @@ export async function axeViolations(page: Page, include?: string): Promise<strin
   let builder = new AxeBuilder({ page }).withTags(wcagTags);
   if (include) builder = builder.include(include);
   const results = await builder.analyze();
-  return results.violations.map(
-    (v) =>
-      `${v.id}: ${v.nodes.map((n) => `${n.target.join(' ')} ${n.html.slice(0, 160)}`).join(' | ')}`,
-  );
+  const out: string[] = [];
+  for (const v of results.violations) {
+    for (const n of v.nodes) {
+      // The element's label and visible text say which control it is; ids are generated.
+      const seen = await page
+        .locator(n.target.join(' '))
+        .first()
+        .evaluate((el) => {
+          const label = el.getAttribute('aria-label') ?? '';
+          // biome-ignore lint/performance/useDomNodeTextContent: the rule compares the visible text
+          const text = (el as HTMLElement).innerText.replace(/\s+/g, ' ').trim();
+          return `<${el.tagName.toLowerCase()} label="${label}" text="${text}">`;
+        })
+        .catch(() => n.html.slice(0, 160));
+      out.push(`${v.id}: ${seen}`);
+    }
+  }
+  return out;
 }
 
 /**

@@ -139,7 +139,7 @@ describe('Push on this device', () => {
     expect(within(devices).getByText('Chrome on Linux')).toBeTruthy();
     expect(within(devices).getByText('This device')).toBeTruthy();
     expect(within(devices).getByText('Nothing delivered yet')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Send a test notification to iOS' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send test to iOS' }));
     expect(props.onTest).toHaveBeenCalledWith('push-phone');
     fireEvent.click(screen.getByRole('button', { name: 'Remove Firefox on Windows' }));
     expect(props.onRemove).toHaveBeenCalledWith('push-firefox');

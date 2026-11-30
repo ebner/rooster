@@ -46,7 +46,7 @@ This checklist is the part a machine can't judge: what a screen reader actually 
 
 ## 4. Detail pane, palette, inbox, settings (VoiceOver macOS, NVDA)
 
-1. `O` on a task. → A complementary region named after the task, with focus on the title field. Read on: the description editor ("Description"), subtasks (a tree grid "Subtasks"), attachments (each file's name and size, then "Download" and "Delete"), comments and activity in order, and the comment box.
+1. `O` on a task. → A complementary region named after the task, with focus on the title field. Read on: the description editor ("Description"), subtasks (a tree grid "Subtasks"), attachments (each file link reads its name, size, uploader and date, then "Delete"), comments and activity in order, and the comment box.
 2. `Esc`. → The pane closes, and focus is on the same row.
 3. `Ctrl+K`, type "dent". → "Search tasks and actions, combo box", and the results are announced as you arrow ("Book dentist, Today, Tomorrow"). `Enter` opens the task.
 4. `G I`. → Inbox: each notification reads actor, event, task and time. Comment excerpts are plain text (no `**`). `U` toggles read ("Mark as read" / "Mark as unread").

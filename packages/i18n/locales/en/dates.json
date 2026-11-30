@@ -199,6 +199,7 @@
       "YEARLY": "{count, plural, one {year} other {years}}"
     },
     "on": "On",
+    "weekday": "{short}, {long}",
     "monthlyLabel": "Day of the month",
     "monthlyDay": "On the {day}",
     "monthlyNth": "On the {nth} {weekday}",

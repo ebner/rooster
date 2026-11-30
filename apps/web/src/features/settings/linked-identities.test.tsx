@@ -136,7 +136,7 @@ describe('Settings → Security → Linked identities (FR-SET-3)', () => {
         onAllow={onAllow}
       />,
     );
-    const name = 'Allow Google (jannik.old@example.com) again';
+    const name = 'Allow again: Google (jannik.old@example.com)';
     fireEvent.click(screen.getByRole('button', { name }));
     expect(screen.getByText(/The next time you sign in with it, it’s linked/)).toBeTruthy();
     fireEvent.keyDown(screen.getByTestId('confirm-allow'), { key: 'Escape' });

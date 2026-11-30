@@ -397,7 +397,11 @@ function CustomEditor({
                 <ToggleButton
                   key={weekday}
                   isSelected={on}
-                  aria-label={text.weekdayLong(sundayIndex(weekday))}
+                  // The name holds the visible abbreviation too (WCAG 2.5.3): "Mo, Monday".
+                  aria-label={t('repeat.weekday', {
+                    short: text.weekdayNarrow(sundayIndex(weekday)),
+                    long: text.weekdayLong(sundayIndex(weekday)),
+                  })}
                   onChange={(next) => {
                     const days = next
                       ? [...fields.weekdays, weekday]

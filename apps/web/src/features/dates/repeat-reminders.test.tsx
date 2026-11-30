@@ -185,7 +185,7 @@ describe('the picker’s Repeat panel (02 §7, FR-REC-1, ADR 0077)', () => {
     fireEvent.click(within(section).getByRole('menuitemradio', { name: 'Custom…' }));
     expect(onCommit).not.toHaveBeenCalled();
     const custom = screen.getByTestId('repeat-custom');
-    fireEvent.click(within(custom).getByRole('button', { name: 'Thursday' }));
+    fireEvent.click(within(custom).getByRole('button', { name: 'Th, Thursday' }));
     expect(screen.getByTestId('repeat-summary').textContent).toBe('Weekly on Monday and Thursday');
     fireEvent.click(within(custom).getByRole('switch', { name: 'Count from completion' }));
     expect(screen.getByTestId('repeat-summary').textContent).toBe('1 week after completion');

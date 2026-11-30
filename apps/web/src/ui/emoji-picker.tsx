@@ -90,9 +90,12 @@ export function EmojiPicker({
           aria-label={t('emoji.initials')}
           className={cellClass}
         >
-          <span aria-hidden className="text-xs font-semibold text-text-secondary">
-            {initials(name || '?')}
-          </span>
+          {/* Generated content, like the avatar's initials (WCAG 2.5.3, see Avatar). */}
+          <span
+            aria-hidden
+            data-glyph={initials(name || '?')}
+            className="text-xs font-semibold text-text-secondary before:content-[attr(data-glyph)]"
+          />
         </ListBoxItem>
         {curatedEmoji.map((emoji) => (
           <ListBoxItem key={emoji} id={emoji} textValue={emoji} className={cellClass}>

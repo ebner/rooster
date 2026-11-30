@@ -173,7 +173,7 @@ test('AC-10.2 a non-image is a row that downloads; an oversize file shows the li
   await expect(row).toContainText('receipts.csv');
   await expect(row).toContainText('Frida Files');
   const download = page.waitForEvent('download');
-  await row.getByRole('link', { name: 'Download receipts.csv' }).click();
+  await row.getByRole('link', { name: /^receipts\.csv/ }).click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('receipts.csv');
 

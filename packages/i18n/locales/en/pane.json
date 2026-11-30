@@ -38,6 +38,7 @@
     "due": "Due date",
     "group": "Group",
     "groupLabel": "Group in My tasks",
+    "groupButton": "Group in My tasks: {group}",
     "tags": "Tags",
     "addTag": "Add tag",
     "created": "Created",

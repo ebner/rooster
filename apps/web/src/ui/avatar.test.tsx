@@ -34,7 +34,7 @@ describe('avatar fallback', () => {
   test('renders initials with the hashed colour and an accessible name', () => {
     render(<Avatar id={ids[7] ?? ''} name="Anna Lindqvist" size={32} />);
     const avatar = screen.getByRole('img', { name: 'Anna Lindqvist' });
-    expect(avatar.textContent).toBe('AL');
+    expect(avatar.firstElementChild?.getAttribute('data-glyph')).toBe('AL');
     const color = avatarColor(ids[7] ?? '');
     expect(avatar.getAttribute('data-color')).toBe(color);
     expect(avatar.className).toContain(`bg-tag-${color}-bg`);
@@ -47,13 +47,13 @@ describe('avatar fallback', () => {
     fireEvent.error(img);
     const fallback = screen.getByRole('img', { name: 'Jannik Lunde' });
     expect(fallback.tagName).toBe('SPAN');
-    expect(fallback.textContent).toBe('JL');
+    expect(fallback.firstElementChild?.getAttribute('data-glyph')).toBe('JL');
   });
 
   test('org avatar is a rounded square and small sizes show one letter', () => {
     render(<Avatar id="org" name="Northwind" shape="square" size={16} />);
     const avatar = screen.getByRole('img', { name: 'Northwind' });
     expect(avatar.className).toContain('rounded-xs');
-    expect(avatar.textContent).toBe('N');
+    expect(avatar.firstElementChild?.getAttribute('data-glyph')).toBe('N');
   });
 });

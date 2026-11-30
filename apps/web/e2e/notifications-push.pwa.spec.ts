@@ -86,7 +86,7 @@ test('WP 7.1 turning push on registers this device; send a test; turn it off', a
       /\/api\/v1\/me\/push-subscriptions\/[^/]+\/test$/.test(r.url()) &&
       r.request().method() === 'POST',
   );
-  await devices.getByRole('button', { name: /^Send a test notification to / }).click();
+  await devices.getByRole('button', { name: /^Send test to / }).click();
   const response = await sent;
 
   // The fake endpoint never receives anything: when FCM answers that it does not know it, the

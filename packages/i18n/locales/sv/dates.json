@@ -199,6 +199,7 @@
       "YEARLY": "{count, plural, one {år} other {år}}"
     },
     "on": "På",
+    "weekday": "{short}, {long}",
     "monthlyLabel": "Dag i månaden",
     "monthlyDay": "Den {day}",
     "monthlyNth": "Den {nth} {weekday}en",

@@ -101,7 +101,14 @@ export function Avatar({
       data-color={fallbackColor}
       className={cn(classes, tagColorClasses[fallbackColor])}
     >
-      <span aria-hidden>{emoji || initials(name, size <= 20 ? 1 : 2)}</span>
+      {/* Drawn as generated content, not text: the initials stand for the name, which is the
+          label wherever an avatar sits inside a control, and visible text that the label lacks
+          would break WCAG 2.5.3 (label in name). */}
+      <span
+        aria-hidden
+        data-glyph={emoji || initials(name, size <= 20 ? 1 : 2)}
+        className="before:content-[attr(data-glyph)]"
+      />
     </span>
   );
 }

@@ -807,7 +807,12 @@ function PaneContent({
             </MobileProp>
             {task.placement && groups.length > 0 && (
               <MobileProp label={t('props.group')}>
-                <PropButton onPress={() => setGroupOpen(true)} aria-label={t('props.groupLabel')}>
+                <PropButton
+                  onPress={() => setGroupOpen(true)}
+                  aria-label={t('props.groupButton', {
+                    group: groups.find((g) => g.id === task.placement?.groupId)?.name ?? '',
+                  })}
+                >
                   <span className="min-w-0 truncate">
                     {groups.find((g) => g.id === task.placement?.groupId)?.name}
                   </span>

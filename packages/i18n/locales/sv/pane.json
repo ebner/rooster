@@ -38,6 +38,7 @@
     "due": "Förfallodatum",
     "group": "Grupp",
     "groupLabel": "Grupp i Mina uppgifter",
+    "groupButton": "Grupp i Mina uppgifter: {group}",
     "tags": "Taggar",
     "addTag": "Lägg till tagg",
     "created": "Skapad",

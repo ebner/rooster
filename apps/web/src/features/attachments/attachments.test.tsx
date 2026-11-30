@@ -113,15 +113,18 @@ describe('the pane attachments (FR-ATT, 02 §9.2 item 7)', () => {
     expect(thumbs[0]?.getAttribute('aria-label')).toBe('Open whiteboard.jpg');
     // The image without a thumbnail says so instead of a broken picture.
     expect(within(thumbs[3] as HTMLElement).getByText('No preview')).toBeTruthy();
+    // Its name holds what it shows (WCAG 2.5.3).
+    expect(thumbs[3]?.getAttribute('aria-label')).toMatch(/, no preview$/);
     const files = screen.getAllByTestId('attachment-file');
     expect(files.map((f) => f.textContent)).toContain(
       'Quarterly report Q3.pdf1.2 MB · Jannik Lunde · Oct 8',
     );
-    const pdf = screen.getByRole('link', { name: 'Download Quarterly report Q3.pdf' });
+    // A file's name is what its row shows (WCAG 2.5.3); the download attribute does the rest.
+    const pdf = screen.getByRole('link', { name: /^Quarterly report Q3\.pdf/ });
     expect(pdf.getAttribute('href')).toMatch(/^\/api\/v1\/attachments\//);
     expect(pdf.hasAttribute('download')).toBe(true);
     // SVG is never shown inline: it downloads like any file.
-    expect(screen.getByRole('link', { name: 'Download logo.svg' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /^logo\.svg/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: /^Attachments/ }).textContent).toBe('Attachments9');
   });
 

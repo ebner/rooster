@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { axeViolations } from './support/a11y';
 import { kitchenSinkRender, openKitchenSink } from './support/test';
 
 const sections = [
@@ -60,12 +61,7 @@ test('AC-0.4 kitchen sink has no axe violations (WCAG 2.2 AA)', async ({ page })
   // axe over the whole kitchen sink takes well over 30 s when every worker is busy.
   test.setTimeout(120_000);
   await openKitchenSink(page);
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(
-    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
-  ).toEqual([]);
+  expect(await axeViolations(page)).toEqual([]);
 });
 
 test('AC-0.4 interactive overlays and toasts stay axe-clean', async ({ page }) => {

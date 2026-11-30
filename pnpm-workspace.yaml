@@ -12,7 +12,7 @@ catalog:
   tsx: 4.23.15
   tsdown: 0.23.7
   '@playwright/test': 1.65.1
-  '@axe-core/playwright': 4.13.0   # 4.14 adds label-content-name-mismatch (WCAG 2.5.3): about 50 existing controls to rename first
+  '@axe-core/playwright': 4.14.1
   # shared
   zod: 4.6.7
   date-fns: 4.4.0

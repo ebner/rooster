@@ -203,7 +203,9 @@ export function AttachmentsView({
           {images.map((image) => (
             <li key={image.id} className="flex min-w-0 flex-col gap-1">
               <AriaButton
-                aria-label={t('open', { name: image.filename })}
+                aria-label={t(image.image?.thumb ? 'open' : 'openNoPreview', {
+                  name: image.filename,
+                })}
                 onPress={(event) =>
                   onOpenImage(image, event.target instanceof HTMLElement ? event.target : null)
                 }
@@ -260,7 +262,6 @@ export function AttachmentsView({
                 <a
                   href={downloadHref(file)}
                   download={file.filename}
-                  aria-label={t('download', { name: file.filename })}
                   className={cn(
                     'flex min-w-0 flex-1 items-center gap-3 rounded-sm px-1 py-1.5 text-text',
                     'outline-none focus-visible:outline-2 focus-visible:outline-border-focus',

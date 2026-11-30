@@ -67,7 +67,7 @@ test('FR-SET-3 a removed sign-in is refused until it is allowed again', async ({
   expect((await attempt.page.request.get('/api/v1/me')).status()).toBe(401);
 
   // Allowed again (inline confirm), the next sign-in through it links as before.
-  await removed.getByRole('button', { name: /^Allow Corp SSO .* again$/ }).click();
+  await removed.getByRole('button', { name: /^Allow again: Corp SSO/ }).click();
   await page.getByTestId('confirm-allow').click();
   await expect(page.getByText('Sign-in allowed again')).toBeVisible();
   await expect(page.getByTestId('removed-identities')).toHaveCount(0);
