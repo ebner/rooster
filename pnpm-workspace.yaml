@@ -4,74 +4,74 @@ packages:
 
 catalog:
   # tooling
-  '@biomejs/biome': 2.5.15
+  '@biomejs/biome': 2.6.9
   '@types/node': 24.19.1
   typescript: 7.0.2
-  vitest: 5.0.3
-  '@vitest/coverage-v8': 5.0.3
+  vitest: 5.1.2
+  '@vitest/coverage-v8': 5.1.2
   tsx: 4.23.15
-  tsdown: 0.23.0
-  '@playwright/test': 1.63.0
-  '@axe-core/playwright': 4.13.0
+  tsdown: 0.23.7
+  '@playwright/test': 1.65.1
+  '@axe-core/playwright': 4.14.1
   # shared
   zod: 4.6.7
   date-fns: 4.4.0
   '@date-fns/tz': 1.5.0
   fractional-indexing: 4.0.0
   i18next: 26.4.2
-  i18next-icu: 2.4.4
+  i18next-icu: 2.7.1
   intl-messageformat: 11.2.15
   # server
-  hono: 4.13.16
-  '@hono/node-server': 2.1.6
+  hono: 4.13.23
+  '@hono/node-server': 2.1.11
   '@hono/zod-openapi': 1.6.3
-  '@scalar/hono-api-reference': 0.12.9
-  '@scalar/api-reference': 1.72.4
-  drizzle-orm: 0.45.3
+  '@scalar/hono-api-reference': 0.12.26
+  '@scalar/api-reference': 1.85.0
+  drizzle-orm: 0.45.4
   drizzle-kit: 0.31.11
-  better-sqlite3: 13.0.3
+  better-sqlite3: 13.2.0
   '@types/better-sqlite3': 9.6.0
   pino: 10.4.0
   croner: 10.0.1
-  better-auth: 1.7.7
-  oauth2-mock-server: 9.2.0
+  better-auth: 1.7.28
+  oauth2-mock-server: 9.3.0
   web-push: 3.6.7                # P7 Web Push (VAPID), 04 §2
   '@types/web-push': 3.6.4
-  nodemailer: 10.4.0              # P7 email over SMTP, 04 §2 (ships its own types)
-  '@better-auth/api-key': 1.7.7   # P8 PATs (04 §2), matches better-auth
-  '@better-auth/oauth-provider': 1.7.7   # P9 OAuth 2.1 AS (ADR 0041), pinned exactly with better-auth
-  '@better-auth/cimd': 1.7.7             # P9 Client ID Metadata Documents (ADR 0041)
-  '@modelcontextprotocol/server': 2.3.1  # P9 MCP SDK v2 (protocol 2026-07-28): packages/mcp, remote /mcp
-  '@modelcontextprotocol/client': 2.3.1  # P9 tests: MCP client for AC-9.2–9.4
+  nodemailer: 10.6.1              # P7 email over SMTP, 04 §2 (ships its own types)
+  '@better-auth/api-key': 1.7.28   # P8 PATs (04 §2), matches better-auth
+  '@better-auth/oauth-provider': 1.7.28   # P9 OAuth 2.1 AS (ADR 0041), pinned exactly with better-auth
+  '@better-auth/cimd': 1.7.28             # P9 Client ID Metadata Documents (ADR 0041)
+  '@modelcontextprotocol/server': 2.4.0  # P9 MCP SDK v2 (protocol 2026-07-28): packages/mcp, remote /mcp
+  '@modelcontextprotocol/client': 2.4.0  # P9 tests: MCP client for AC-9.2–9.4
   # cli (P8, 04 §2)
   citty: 0.2.2
-  '@clack/prompts': 1.8.1
-  '@napi-rs/keyring': 2.1.0       # native; the CLI loads it lazily and falls back to a 0600 file
-  smol-toml: 1.9.0                # config.toml
+  '@clack/prompts': 1.9.0
+  '@napi-rs/keyring': 2.1.2       # native; the CLI loads it lazily and falls back to a 0600 file
+  smol-toml: 1.9.1                # config.toml
   ink: 8.0.0                      # P9 TUI (07 §5; Ink 8 is current, ADR 0042)
   ink-testing-library: 4.0.0
-  '@react-email/render': 2.1.0   # P7 email templates: React to HTML + plain text, 04 §2 (the components package is deprecated)
+  '@react-email/render': 2.3.1   # P7 email templates: React to HTML + plain text, 04 §2 (the components package is deprecated)
   # web
-  react: 19.3.0
-  react-dom: 19.3.0
-  '@types/react': 19.3.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  '@types/react': 19.3.3
   '@types/react-dom': 19.3.0
-  vite: 8.3.6
-  '@vitejs/plugin-react': 6.1.1
-  '@tanstack/react-router': 1.170.41
-  '@tanstack/router-plugin': 1.168.42
-  '@tanstack/react-query': 5.104.1
-  tailwindcss: 4.3.3
-  '@tailwindcss/vite': 4.3.3
-  react-aria-components: 1.21.1
+  vite: 8.4.0
+  '@vitejs/plugin-react': 6.3.0
+  '@tanstack/react-router': 1.170.46
+  '@tanstack/router-plugin': 1.169.0
+  '@tanstack/react-query': 5.108.4
+  tailwindcss: 4.3.5
+  '@tailwindcss/vite': 4.3.5
+  react-aria-components: 1.22.1
   class-variance-authority: 0.7.1
   clsx: 2.1.1
-  tailwind-merge: 3.7.0
-  lucide-react: 1.52.0
+  tailwind-merge: 3.7.1
+  lucide-react: 1.82.0
   react-i18next: 17.0.15
-  zustand: 5.0.15
+  zustand: 5.1.0
   vite-plugin-pwa: 2.0.0
-  '@react-aria/optimize-locales-plugin': 2.0.2   # strips react-aria strings for locales we don't ship (10 §4)
+  '@react-aria/optimize-locales-plugin': 2.1.0   # strips react-aria strings for locales we don't ship (10 §4)
   workbox-build: 7.4.1
   workbox-core: 7.4.1
   workbox-precaching: 7.4.1
@@ -80,15 +80,15 @@ catalog:
   workbox-expiration: 7.4.1
   workbox-window: 7.4.1
   idb-keyval: 6.3.0
-  '@tanstack/react-query-persist-client': 5.104.1
-  fake-indexeddb: 6.2.5
-  '@tiptap/react': 3.31.4
-  '@tiptap/pm': 3.31.4
-  '@tiptap/starter-kit': 3.31.4
-  '@tiptap/markdown': 3.31.4
+  '@tanstack/react-query-persist-client': 5.108.4
+  fake-indexeddb: 6.2.8
+  '@tiptap/react': 3.35.0
+  '@tiptap/pm': 3.35.0
+  '@tiptap/starter-kit': 3.35.0
+  '@tiptap/markdown': 3.35.0
   marked: 17.0.6
-  '@tiptap/extension-list': 3.31.4
-  '@tiptap/extensions': 3.31.4
+  '@tiptap/extension-list': 3.35.0
+  '@tiptap/extensions': 3.35.0
   '@dnd-kit/core': 6.3.1
   '@dnd-kit/sortable': 10.0.0
   '@dnd-kit/utilities': 3.2.2
@@ -98,11 +98,11 @@ catalog:
   jsdom: 30.1.2
   # attachments (P10)
   sharp: 0.35.5
-  file-type: 22.1.1
+  file-type: 22.3.0
   busboy: 1.6.0
-  '@types/busboy': 1.5.4
-  '@aws-sdk/client-s3': 3.1140.0
-  '@aws-sdk/s3-request-presigner': 3.1140.0
+  '@types/busboy': 1.5.5
+  '@aws-sdk/client-s3': 3.1178.0
+  '@aws-sdk/s3-request-presigner': 3.1178.0
   ical.js: 2.2.1
   # api client
   openapi-fetch: 0.17.0

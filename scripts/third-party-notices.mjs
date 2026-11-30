@@ -147,6 +147,7 @@ const MANUAL = [
 /** Standard texts for packages that ship no licence file, by SPDX id. */
 const STANDARD_TEXTS = {
   MIT: ['MIT.txt'],
+  ISC: ['ISC.txt'],
   'Apache-2.0': ['Apache-2.0.txt'],
   'LGPL-3.0-or-later': ['LGPL-3.0.txt', 'GPL-3.0.txt'],
   'MPL-2.0': ['MPL-2.0.txt'],

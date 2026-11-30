@@ -31,7 +31,7 @@ than once are printed once, under "Shared licence texts" at the end, and referre
 [S1], [S2], ...
 
 ==============================================================================
-INDEX (460 entries)
+INDEX (378 entries)
 ==============================================================================
 
 Fraunces (glyph outlines)  (OFL-1.1)
@@ -189,47 +189,48 @@ Bun runtime  (MIT, with LGPL-2.0 and LGPL-2.1 parts)
     vm-browserify 1.1.2  (MIT)
     which-typed-array 1.1.19  (MIT)
     xtend 4.0.2  (MIT)
-@ai-sdk/provider 3.0.2, 3.0.19  (Apache-2.0)
-@ai-sdk/provider-utils 4.0.65  (Apache-2.0)
-@ai-sdk/vue 3.0.33  (Apache-2.0)
+@ai-sdk/provider 4.0.39  (Apache-2.0)
+@ai-sdk/provider-utils 5.0.83  (Apache-2.0)
+@ai-sdk/vue 4.0.179  (Apache-2.0)
 @alcalzone/ansi-tokenize 0.3.1  (MIT)
 @asteasolutions/zod-to-openapi 9.1.0  (MIT)
-@aws-sdk/checksums 3.1001.1  (Apache-2.0)
-@aws-sdk/client-s3 3.1140.0  (Apache-2.0)
-@aws-sdk/core 3.978.1  (Apache-2.0)
-@aws-sdk/credential-provider-env 3.972.72  (Apache-2.0)
-@aws-sdk/credential-provider-http 3.972.74  (Apache-2.0)
-@aws-sdk/credential-provider-ini 3.973.17  (Apache-2.0)
-@aws-sdk/credential-provider-login 3.972.79  (Apache-2.0)
-@aws-sdk/credential-provider-node 3.972.84  (Apache-2.0)
-@aws-sdk/credential-provider-process 3.972.72  (Apache-2.0)
-@aws-sdk/credential-provider-sso 3.973.16  (Apache-2.0)
-@aws-sdk/credential-provider-web-identity 3.972.78  (Apache-2.0)
-@aws-sdk/middleware-sdk-s3 3.972.77  (Apache-2.0)
-@aws-sdk/nested-clients 3.997.46  (Apache-2.0)
-@aws-sdk/s3-request-presigner 3.1140.0  (Apache-2.0)
-@aws-sdk/signature-v4-multi-region 3.996.47  (Apache-2.0)
-@aws-sdk/token-providers 3.1138.0  (Apache-2.0)
-@aws-sdk/types 3.974.6  (Apache-2.0)
-@aws-sdk/xml-builder 3.972.41  (Apache-2.0)
+@aws-sdk/checksums 3.1002.7  (Apache-2.0)
+@aws-sdk/client-s3 3.1178.0  (Apache-2.0)
+@aws-sdk/core 3.981.2  (Apache-2.0)
+@aws-sdk/credential-provider-env 3.972.86  (Apache-2.0)
+@aws-sdk/credential-provider-http 3.972.88  (Apache-2.0)
+@aws-sdk/credential-provider-ini 3.973.32  (Apache-2.0)
+@aws-sdk/credential-provider-login 3.972.94  (Apache-2.0)
+@aws-sdk/credential-provider-node 3.972.99  (Apache-2.0)
+@aws-sdk/credential-provider-process 3.972.86  (Apache-2.0)
+@aws-sdk/credential-provider-sso 3.973.30  (Apache-2.0)
+@aws-sdk/credential-provider-web-identity 3.972.92  (Apache-2.0)
+@aws-sdk/middleware-sdk-s3 3.972.92  (Apache-2.0)
+@aws-sdk/nested-clients 3.998.5  (Apache-2.0)
+@aws-sdk/s3-request-presigner 3.1178.0  (Apache-2.0)
+@aws-sdk/signature-v4-multi-region 3.996.52  (Apache-2.0)
+@aws-sdk/token-providers 3.1177.0  (Apache-2.0)
+@aws-sdk/types 3.975.1  (Apache-2.0)
+@aws-sdk/xml-builder 3.972.43  (Apache-2.0)
 @aws/lambda-invoke-store 0.3.0  (Apache-2.0)
 @babel/runtime 7.29.7  (MIT)
-@better-auth/api-key 1.7.7  (MIT)
-@better-auth/cimd 1.7.7  (MIT)
-@better-auth/core 1.7.7  (MIT)
-@better-auth/drizzle-adapter 1.7.7  (MIT)
-@better-auth/kysely-adapter 1.7.7  (MIT)
-@better-auth/memory-adapter 1.7.7  (MIT)
-@better-auth/mongo-adapter 1.7.7  (MIT)
-@better-auth/oauth-provider 1.7.7  (MIT)
-@better-auth/prisma-adapter 1.7.7  (MIT)
-@better-auth/telemetry 1.7.7  (MIT)
-@better-auth/utils 0.4.2, 0.5.0  (MIT)
-@better-fetch/fetch 1.3.2  (MIT)
-@borewit/text-codec 0.2.2  (MIT)
-@clack/core 1.5.1  (MIT)
-@clack/prompts 1.8.1  (MIT)
-@codemirror/autocomplete 6.20.3  (MIT)
+@better-auth/api-key 1.7.28  (MIT)
+@better-auth/cimd 1.7.28  (MIT)
+@better-auth/core 1.7.28  (MIT)
+@better-auth/drizzle-adapter 1.7.28  (MIT)
+@better-auth/kysely-adapter 1.7.28  (MIT)
+@better-auth/memory-adapter 1.7.28  (MIT)
+@better-auth/mongo-adapter 1.7.28  (MIT)
+@better-auth/oauth-provider 1.7.28  (MIT)
+@better-auth/prisma-adapter 1.7.28  (MIT)
+@better-auth/telemetry 1.7.28  (MIT)
+@better-auth/utils 0.5.0  (MIT)
+@better-auth/utils 0.5.1  (MIT)
+@better-fetch/fetch 1.3.2, 1.3.3  (MIT)
+@borewit/text-codec 0.2.2, 0.2.3  (MIT)
+@clack/core 1.6.0  (MIT)
+@clack/prompts 1.9.0  (MIT)
+@codemirror/autocomplete 6.20.3, 6.20.4  (MIT)
 @codemirror/commands 6.11.1  (MIT)
 @codemirror/lang-css 6.3.1  (MIT)
 @codemirror/lang-html 6.4.12  (MIT)
@@ -237,10 +238,10 @@ Bun runtime  (MIT, with LGPL-2.0 and LGPL-2.1 parts)
 @codemirror/lang-json 6.0.2  (MIT)
 @codemirror/lang-xml 6.1.0  (MIT)
 @codemirror/lang-yaml 6.1.3  (MIT)
-@codemirror/language 6.12.4  (MIT)
-@codemirror/lint 6.9.7  (MIT)
+@codemirror/language 6.12.4, 6.13.1  (MIT)
+@codemirror/lint 6.9.7, 6.9.8  (MIT)
 @codemirror/state 6.7.6  (MIT)
-@codemirror/view 6.43.13  (MIT)
+@codemirror/view 6.43.13, 6.44.2  (MIT)
 @date-fns/tz 1.5.0  (MIT)
 @dnd-kit/accessibility 3.1.1  (MIT)
 @dnd-kit/core 6.3.1  (MIT)
@@ -248,15 +249,15 @@ Bun runtime  (MIT, with LGPL-2.0 and LGPL-2.1 parts)
 @dnd-kit/utilities 3.2.2  (MIT)
 @floating-ui/core 1.8.0  (MIT)
 @floating-ui/dom 1.8.0  (MIT)
-@floating-ui/utils 0.2.10, 0.2.12  (MIT)
-@floating-ui/vue 1.1.9, 1.1.11  (MIT)
+@floating-ui/utils 0.2.12  (MIT)
+@floating-ui/vue 1.1.11, 2.0.1  (MIT)
 @fontsource-variable/geist 5.3.0  (OFL-1.1)
 @fontsource-variable/geist-mono 5.3.0  (OFL-1.1)
 @formatjs/fast-memoize 3.1.7  (MIT)
 @formatjs/icu-messageformat-parser 3.5.18  (MIT)
 @formatjs/icu-skeleton-parser 2.1.11  (MIT)
 @headlessui/vue 1.7.23  (MIT)
-@hono/node-server 2.1.6  (MIT)
+@hono/node-server 2.1.11  (MIT)
 @hono/zod-openapi 1.6.3  (MIT)
 @hono/zod-validator 0.9.1  (MIT)
 @img/colour 1.1.0  (MIT)
@@ -292,9 +293,9 @@ Bun runtime  (MIT, with LGPL-2.0 and LGPL-2.1 parts)
     zlib-ng  (Zlib)
 @img/sharp-linux-x64 0.35.5  (Apache-2.0)
 @internationalized/date 3.12.4  (Apache-2.0)
-@internationalized/number 3.6.8  (Apache-2.0)
+@internationalized/number 3.6.9  (Apache-2.0)
 @internationalized/string 3.2.10  (Apache-2.0)
-@lezer/common 1.5.3  (MIT)
+@lezer/common 1.5.3, 1.5.7  (MIT)
 @lezer/css 1.3.8  (MIT)
 @lezer/highlight 1.2.5  (MIT)
 @lezer/html 1.3.13  (MIT)
@@ -304,102 +305,101 @@ Bun runtime  (MIT, with LGPL-2.0 and LGPL-2.1 parts)
 @lezer/xml 1.0.6  (MIT)
 @lezer/yaml 1.0.4  (MIT)
 @marijn/find-cluster-break 1.0.4  (MIT)
-@modelcontextprotocol/core 2.3.1  (Apache-2.0)
-@modelcontextprotocol/server 2.3.1  (Apache-2.0)
+@modelcontextprotocol/core 2.4.0  (Apache-2.0)
+@modelcontextprotocol/server 2.4.0  (Apache-2.0)
 @noble/ciphers 2.4.0  (MIT)
 @noble/hashes 2.4.0  (MIT)
-@opentelemetry/semantic-conventions 1.43.0  (Apache-2.0)
 @pinojs/redact 0.4.0  (MIT)
-@react-email/render 2.1.0  (MIT)
-@react-types/shared 3.36.1  (Apache-2.0)
-@replit/codemirror-css-color-picker 6.3.0  (MIT)
-@scalar/agent-chat 0.12.40  (MIT)
-@scalar/api-client 3.21.4  (MIT)
-@scalar/api-reference 1.72.4  (MIT)
-@scalar/asyncapi-upgrader 0.1.14  (MIT)
-@scalar/blocks 0.4.3  (MIT)
-@scalar/client-side-rendering 0.4.8  (MIT)
-@scalar/code-highlight 0.4.8  (MIT)
-@scalar/components 0.30.6  (MIT)
-@scalar/helpers 0.16.0  (MIT)
-@scalar/hono-api-reference 0.12.9  (MIT)
-@scalar/icons 0.7.6  (MIT)
-@scalar/json-magic 0.15.4  (MIT)
-@scalar/localization 0.2.4  (MIT)
-@scalar/oas-utils 0.20.9  (MIT)
-@scalar/openapi-to-markdown 1.5.1  (MIT)
-@scalar/openapi-upgrader 0.4.1  (MIT)
-@scalar/schemas 0.12.3  (MIT)
-@scalar/sidebar 0.11.11  (MIT)
-@scalar/snippetz 0.10.5  (MIT)
-@scalar/themes 0.18.1  (MIT)
-@scalar/typebox 0.1.3  (MIT)
-@scalar/types 0.22.4  (MIT)
-@scalar/use-codemirror 0.14.15  (MIT)
-@scalar/use-hooks 0.4.17  (MIT)
-@scalar/use-toasts 0.10.5  (MIT)
-@scalar/validation 0.6.6  (MIT)
-@scalar/workspace-store 0.68.0  (MIT)
-@selderee/plugin-htmlparser2 0.11.0  (MIT)
-@smithy/core 3.35.2  (Apache-2.0)
+@react-email/render 2.3.1  (MIT)
+@react-types/shared 3.37.0  (Apache-2.0)
+@scalar/agent-chat 0.12.60  (MIT)
+@scalar/api-client 3.29.2  (MIT)
+@scalar/api-reference 1.85.0  (MIT)
+@scalar/asyncapi-to-markdown 0.2.16  (MIT)
+@scalar/asyncapi-upgrader 0.1.25  (MIT)
+@scalar/blocks 0.11.0  (MIT)
+@scalar/client-side-rendering 0.4.25  (MIT)
+@scalar/components 0.36.1  (MIT)
+@scalar/helpers 0.20.1  (MIT)
+@scalar/highlight 0.9.0  (MIT)
+@scalar/hono-api-reference 0.12.26  (MIT)
+@scalar/icons 0.7.12  (MIT)
+@scalar/json-magic 0.23.1  (MIT)
+@scalar/localization 0.2.17  (MIT)
+@scalar/markdown 0.1.3  (MIT)
+@scalar/oas-utils 0.20.29  (MIT)
+@scalar/openapi-to-markdown 1.7.14  (MIT)
+@scalar/openapi-upgrader 0.5.3  (MIT)
+@scalar/schemas 0.21.0  (MIT)
+@scalar/sidebar 0.13.4  (MIT)
+@scalar/snippetz 0.10.24  (MIT)
+@scalar/themes 0.22.0  (MIT)
+@scalar/typebox 0.1.4  (MIT)
+@scalar/types 0.33.0  (MIT)
+@scalar/use-codemirror 0.14.21  (MIT)
+@scalar/use-hooks 0.5.1  (MIT)
+@scalar/use-toasts 0.10.11  (MIT)
+@scalar/validation 0.6.9  (MIT)
+@scalar/workspace-store 0.78.0  (MIT)
+@selderee/plugin-htmlparser2 0.12.0  (MIT)
+@smithy/core 3.35.2, 3.41.1  (Apache-2.0)
 @smithy/credential-provider-imds 4.5.2  (Apache-2.0)
-@smithy/fetch-http-handler 5.8.0  (Apache-2.0)
-@smithy/node-http-handler 4.12.1  (Apache-2.0)
-@smithy/signature-v4 5.7.4  (Apache-2.0)
-@smithy/types 4.19.0  (Apache-2.0)
+@smithy/fetch-http-handler 5.8.1  (Apache-2.0)
+@smithy/node-http-handler 4.14.2  (Apache-2.0)
+@smithy/signature-v4 5.7.5  (Apache-2.0)
+@smithy/types 4.19.0, 4.20.0  (Apache-2.0)
 @standard-schema/spec 1.1.0  (MIT)
 @swc/helpers 0.5.23  (Apache-2.0)
-@tanstack/history 1.162.4  (MIT)
-@tanstack/query-core 5.104.1  (MIT)
-@tanstack/query-persist-client-core 5.104.1  (MIT)
-@tanstack/react-query 5.104.1  (MIT)
-@tanstack/react-query-persist-client 5.104.1  (MIT)
-@tanstack/react-router 1.170.41  (MIT)
+@tanstack/history 1.162.5  (MIT)
+@tanstack/query-core 5.108.4  (MIT)
+@tanstack/query-persist-client-core 5.108.4  (MIT)
+@tanstack/react-query 5.108.4  (MIT)
+@tanstack/react-query-persist-client 5.108.4  (MIT)
+@tanstack/react-router 1.170.46  (MIT)
 @tanstack/react-store 0.11.2  (MIT)
-@tanstack/router-core 1.171.34  (MIT)
+@tanstack/router-core 1.171.39  (MIT)
 @tanstack/store 0.11.2  (MIT)
-@tiptap/core 3.31.4  (MIT)
-@tiptap/extension-blockquote 3.31.4  (MIT)
-@tiptap/extension-bold 3.31.4  (MIT)
-@tiptap/extension-bubble-menu 3.31.4  (MIT)
-@tiptap/extension-bullet-list 3.31.4  (MIT)
-@tiptap/extension-code 3.31.4  (MIT)
-@tiptap/extension-code-block 3.31.4  (MIT)
-@tiptap/extension-document 3.31.4  (MIT)
-@tiptap/extension-dropcursor 3.31.4  (MIT)
-@tiptap/extension-floating-menu 3.31.4  (MIT)
-@tiptap/extension-gapcursor 3.31.4  (MIT)
-@tiptap/extension-hard-break 3.31.4  (MIT)
-@tiptap/extension-heading 3.31.4  (MIT)
-@tiptap/extension-horizontal-rule 3.31.4  (MIT)
-@tiptap/extension-italic 3.31.4  (MIT)
-@tiptap/extension-link 3.31.4  (MIT)
-@tiptap/extension-list 3.31.4  (MIT)
-@tiptap/extension-list-item 3.31.4  (MIT)
-@tiptap/extension-list-keymap 3.31.4  (MIT)
-@tiptap/extension-ordered-list 3.31.4  (MIT)
-@tiptap/extension-paragraph 3.31.4  (MIT)
-@tiptap/extension-strike 3.31.4  (MIT)
-@tiptap/extension-text 3.31.4  (MIT)
-@tiptap/extension-underline 3.31.4  (MIT)
-@tiptap/extensions 3.31.4  (MIT)
-@tiptap/markdown 3.31.4  (MIT)
-@tiptap/pm 3.31.4  (MIT)
-@tiptap/react 3.31.4  (MIT)
-@tiptap/starter-kit 3.31.4  (MIT)
-@tokenizer/inflate 0.4.1  (MIT)
+@tiptap/core 3.35.0  (MIT)
+@tiptap/extension-blockquote 3.35.0  (MIT)
+@tiptap/extension-bold 3.35.0  (MIT)
+@tiptap/extension-bubble-menu 3.35.0  (MIT)
+@tiptap/extension-bullet-list 3.35.0  (MIT)
+@tiptap/extension-code 3.35.0  (MIT)
+@tiptap/extension-code-block 3.35.0  (MIT)
+@tiptap/extension-document 3.35.0  (MIT)
+@tiptap/extension-dropcursor 3.35.0  (MIT)
+@tiptap/extension-floating-menu 3.35.0  (MIT)
+@tiptap/extension-gapcursor 3.35.0  (MIT)
+@tiptap/extension-hard-break 3.35.0  (MIT)
+@tiptap/extension-heading 3.35.0  (MIT)
+@tiptap/extension-horizontal-rule 3.35.0  (MIT)
+@tiptap/extension-italic 3.35.0  (MIT)
+@tiptap/extension-link 3.35.0  (MIT)
+@tiptap/extension-list 3.35.0  (MIT)
+@tiptap/extension-list-item 3.35.0  (MIT)
+@tiptap/extension-list-keymap 3.35.0  (MIT)
+@tiptap/extension-ordered-list 3.35.0  (MIT)
+@tiptap/extension-paragraph 3.35.0  (MIT)
+@tiptap/extension-strike 3.35.0  (MIT)
+@tiptap/extension-text 3.35.0  (MIT)
+@tiptap/extension-underline 3.35.0  (MIT)
+@tiptap/extensions 3.35.0  (MIT)
+@tiptap/markdown 3.35.0  (MIT)
+@tiptap/pm 3.35.0  (MIT)
+@tiptap/react 3.35.0  (MIT)
+@tiptap/starter-kit 3.35.0  (MIT)
+@tokenizer/inflate 0.6.1  (MIT)
 @tokenizer/token 0.3.0  (MIT)
-@ungap/structured-clone 1.4.0  (ISC)
-@unhead/vue 2.1.17  (MIT)
-@vue/reactivity 3.5.43  (MIT)
-@vue/runtime-core 3.5.43  (MIT)
-@vue/runtime-dom 3.5.43  (MIT)
-@vue/shared 3.5.43  (MIT)
-@vueuse/core 10.11.1, 13.9.0  (MIT)
-@vueuse/integrations 13.9.0  (MIT)
-@vueuse/shared 10.11.1, 13.9.0  (MIT)
+@unhead/vue 3.5.4  (MIT)
+@vue/reactivity 3.5.46  (MIT)
+@vue/runtime-core 3.5.46  (MIT)
+@vue/runtime-dom 3.5.46  (MIT)
+@vue/shared 3.5.46  (MIT)
+@vueuse/core 10.11.1, 15.0.0  (MIT)
+@vueuse/integrations 15.0.0  (MIT)
+@vueuse/shared 10.11.1, 15.0.0  (MIT)
 agent-base 7.1.4  (MIT)
-ai 6.0.33  (Apache-2.0)
+ai 7.0.179  (Apache-2.0)
 ansi-escapes 7.3.0  (MIT)
 ansi-regex 6.4.0  (MIT)
 ansi-styles 6.2.3, 7.0.0  (MIT)
@@ -407,15 +407,13 @@ aria-hidden 1.2.6  (MIT)
 asn1.js 5.4.1  (MIT)
 atomic-sleep 1.0.0  (MIT)
 auto-bind 5.0.1  (MIT)
-bail 2.0.2  (MIT)
-better-auth 1.7.7  (MIT)
-better-call 1.4.0  (MIT)
-better-sqlite3 13.0.3  (MIT)
+better-auth 1.7.28  (MIT)
+better-call 1.4.6  (MIT)
+better-sqlite3 13.2.0  (MIT)
 bn.js 4.12.5  (MIT)
 bowser 2.14.1  (MIT)
 buffer-equal-constant-time 1.0.1  (BSD-3-Clause)
 busboy 1.6.0  (MIT)
-ccount 2.0.1  (MIT)
 chalk 6.0.1  (MIT)
 citty 0.2.2  (MIT)
 class-variance-authority 0.7.1  (Apache-2.0)
@@ -425,7 +423,6 @@ cli-truncate 6.1.1  (MIT)
 client-only 0.0.1  (MIT)
 clsx 2.1.1  (MIT)
 code-excerpt 4.0.0  (MIT)
-comma-separated-tokens 2.0.3  (MIT)
 convert-to-spaces 2.0.1  (MIT)
 cookie-es 3.1.1  (MIT)
 crelt 1.0.7  (MIT)
@@ -433,57 +430,40 @@ croner 10.0.1  (MIT)
 cva 1.0.0-beta.4  (Apache-2.0)
 date-fns 4.4.0  (MIT)
 debug 4.4.3  (MIT)
-decode-named-character-reference 1.3.0  (MIT)
-deepmerge 4.3.1  (MIT)
+deepmerge-ts 8.0.2  (BSD-3-Clause)
 defu 6.1.7  (MIT)
 detect-libc 2.1.2  (Apache-2.0)
-devlop 1.1.0  (MIT)
 dom-serializer 2.0.0  (MIT)
 domelementtype 2.3.0  (BSD-2-Clause)
 domhandler 5.0.3  (BSD-2-Clause)
 domutils 3.2.2  (BSD-2-Clause)
-drizzle-orm 0.45.3  (Apache-2.0)
+drizzle-orm 0.45.4  (Apache-2.0)
 ecdsa-sig-formatter 1.0.11  (Apache-2.0)
-entities 4.5.0, 6.0.1, 7.0.1  (BSD-2-Clause)
+entities 4.5.0, 7.0.1  (BSD-2-Clause)
 environment 1.1.0  (MIT)
 es-toolkit 1.52.0  (MIT)
 escape-string-regexp 2.0.0  (MIT)
-escape-string-regexp 5.0.0  (MIT)
 eventsource-parser 3.1.1  (MIT)
-extend 3.0.2  (MIT)
 fast-equals 5.4.3  (MIT)
 fast-string-truncated-width 3.0.3  (MIT)
 fast-string-width 3.0.2  (MIT)
 fast-wrap-ansi 0.2.2  (MIT)
-file-type 22.1.1  (MIT)
-focus-trap 7.8.0  (MIT)
+file-type 22.3.0  (MIT)
+focus-trap 8.2.6  (MIT)
 fractional-indexing 4.0.0  (CC0-1.0)
 fuse.js 7.5.0  (Apache-2.0)
 get-east-asian-width 1.7.0  (MIT)
 guess-json-indent 3.0.1  (MIT)
-hast-util-embedded 3.0.0  (MIT)
-hast-util-from-html 2.0.3  (MIT)
-hast-util-from-parse5 8.0.3  (MIT)
-hast-util-has-property 3.0.0  (MIT)
-hast-util-is-body-ok-link 3.0.1  (MIT)
-hast-util-is-element 3.0.0  (MIT)
-hast-util-parse-selector 4.0.0  (MIT)
-hast-util-phrasing 3.0.1  (MIT)
-hast-util-sanitize 5.0.2  (MIT)
-hast-util-to-mdast 10.1.2  (MIT)
-hast-util-to-text 4.0.2  (MIT)
-hast-util-whitespace 3.0.0  (MIT)
-hastscript 9.0.1  (MIT)
-hono 4.13.16  (MIT)
+hono 4.13.23  (MIT)
 hookable 6.1.2  (MIT)
 html-parse-stringify 4.0.1  (MIT)
-html-to-text 9.0.5  (MIT)
+html-to-text 10.0.1  (MIT)
 html5parser 3.0.0  (MIT)
-htmlparser2 8.0.2  (MIT)
+htmlparser2 10.1.0  (MIT)
 http_ece 1.2.0  (MIT)
 https-proxy-agent 7.0.6  (MIT)
 i18next 26.4.2  (MIT)
-i18next-icu 2.4.4  (MIT)
+i18next-icu 2.7.1  (MIT)
 idb 7.1.1  (ISC)
 idb-keyval 6.3.0  (Apache-2.0)
 ieee754 1.2.1  (BSD-3-Clause)
@@ -493,83 +473,43 @@ ink 8.0.0  (MIT)
 intl-messageformat 11.2.15  (BSD-3-Clause)
 is-fullwidth-code-point 5.1.0  (MIT)
 is-in-ci 2.0.0  (MIT)
-is-plain-obj 4.1.0  (MIT)
 isbot 5.2.2  (Unlicense)
 jose 6.2.12  (MIT)
-js-base64 3.9.4  (BSD-3-Clause)
+js-base64 3.9.8  (BSD-3-Clause)
 jsonc-parser 3.3.1  (MIT)
 jwa 2.0.1  (MIT)
 jws 4.0.1  (MIT)
 kysely 0.29.6  (MIT)
-leac 0.6.0  (MIT)
+leac 0.7.0  (MIT)
 linkifyjs 4.3.3  (MIT)
-longest-streak 3.1.0  (MIT)
-lucide-react 1.52.0  (ISC)
-markdown-table 3.0.4  (MIT)
+lucide-react 1.82.0  (ISC)
 marked 17.0.6  (MIT)
-mdast-util-find-and-replace 3.0.2  (MIT)
-mdast-util-from-markdown 2.1.0  (MIT)
-mdast-util-gfm 3.1.0  (MIT)
-mdast-util-gfm-autolink-literal 2.0.1  (MIT)
-mdast-util-gfm-footnote 2.1.0  (MIT)
-mdast-util-gfm-strikethrough 2.0.1  (MIT)
-mdast-util-gfm-table 2.0.0  (MIT)
-mdast-util-gfm-task-list-item 2.0.0  (MIT)
-mdast-util-phrasing 4.1.0  (MIT)
-mdast-util-to-markdown 2.2.0  (MIT)
-mdast-util-to-string 4.0.0  (MIT)
 microdiff 1.6.0  (MIT)
-micromark 4.0.3  (MIT)
-micromark-core-commonmark 2.0.4  (MIT)
-micromark-extension-gfm 3.0.0  (MIT)
-micromark-extension-gfm-autolink-literal 2.1.0  (MIT)
-micromark-extension-gfm-footnote 2.1.0  (MIT)
-micromark-extension-gfm-strikethrough 2.1.0  (MIT)
-micromark-extension-gfm-table 2.1.2  (MIT)
-micromark-extension-gfm-task-list-item 2.1.0  (MIT)
-micromark-factory-destination 2.0.1  (MIT)
-micromark-factory-label 2.0.1  (MIT)
-micromark-factory-space 2.1.0  (MIT)
-micromark-factory-title 2.0.1  (MIT)
-micromark-factory-whitespace 2.0.1  (MIT)
-micromark-util-character 2.1.1  (MIT)
-micromark-util-chunked 2.0.1  (MIT)
-micromark-util-classify-character 2.0.1  (MIT)
-micromark-util-combine-extensions 2.0.1  (MIT)
-micromark-util-decode-numeric-character-reference 2.0.2  (MIT)
-micromark-util-decode-string 2.0.1  (MIT)
-micromark-util-html-tag-name 2.0.1  (MIT)
-micromark-util-normalize-identifier 2.0.1  (MIT)
-micromark-util-resolve-all 2.0.1  (MIT)
-micromark-util-subtokenize 2.1.0  (MIT)
 mimic-fn 2.1.0  (MIT)
 minimalistic-assert 1.0.1  (ISC)
 minimist 1.2.8  (MIT)
 ms 2.1.3  (MIT)
-nanoid 3.3.19  (MIT)
-nanoid 5.1.16  (MIT)
+nanoid 3.3.20  (MIT)
+nanoid 5.1.16, 6.0.2  (MIT)
 nanostores 1.5.4  (MIT)
 neverpanic 0.0.8  (MIT)
 node-addon-api 8.9.2  (MIT)
-nodemailer 10.4.0  (MIT-0)
+nodemailer 10.6.1  (MIT-0)
 on-exit-leak-free 2.1.2  (MIT)
 onetime 5.1.2  (MIT)
 openapi-fetch 0.17.0  (MIT)
 openapi-typescript-helpers 0.1.0  (MIT)
 openapi3-ts 4.6.1  (MIT)
 orderedmap 2.1.1  (MIT)
-parse-ms 4.0.0  (MIT)
-parse5 7.3.0  (MIT)
-parseley 0.12.1  (MIT)
+parseley 0.13.1  (MIT)
 patch-console 2.0.0  (MIT)
 pathe 2.0.3  (MIT)
-peberminta 0.9.0  (MIT)
+peberminta 0.10.0  (MIT)
 pino 10.4.0  (MIT)
 pino-abstract-transport 3.0.0  (MIT)
 pino-std-serializers 7.1.0  (MIT)
-pretty-ms 9.3.1  (MIT)
+pretty-ms 10.0.0  (MIT)
 process-warning 5.1.0  (MIT)
-property-information 7.2.0  (MIT)
 prosemirror-changeset 2.4.4  (MIT)
 prosemirror-commands 1.7.2  (MIT)
 prosemirror-dropcursor 1.8.4  (MIT)
@@ -583,43 +523,36 @@ prosemirror-state 1.4.4  (MIT)
 prosemirror-tables 1.8.5  (MIT)
 prosemirror-transform 1.12.2  (MIT)
 prosemirror-view 1.42.6  (MIT)
+proto-parser 0.0.9  (ISC)
 quick-format-unescaped 4.0.4  (MIT)
 quick-lru 7.3.0  (MIT)
-react 19.3.0  (MIT)
-react-aria 3.52.1  (Apache-2.0)
-react-aria-components 1.21.1  (Apache-2.0)
-react-dom 19.3.0  (MIT)
+react 19.3.1  (MIT)
+react-aria 3.53.1  (Apache-2.0)
+react-aria-components 1.22.1  (Apache-2.0)
+react-dom 19.3.1  (MIT)
 react-i18next 17.0.15  (MIT)
 react-reconciler 0.34.0  (MIT)
-react-stately 3.50.0  (Apache-2.0)
+react-stately 3.51.0  (Apache-2.0)
 real-require 1.0.0  (MIT)
-rehype-minify-whitespace 6.0.2  (MIT)
-rehype-parse 9.0.1  (MIT)
-rehype-remark 10.0.1  (MIT)
-rehype-sanitize 6.0.0  (MIT)
-remark-gfm 4.0.1  (MIT)
-remark-parse 11.0.0  (MIT)
-remark-stringify 11.0.0  (MIT)
 restore-cursor 4.0.0  (MIT)
-rolldown 1.2.12, 1.2.19  (MIT)
+rolldown 1.3.4  (MIT)
 rope-sequence 1.3.4  (MIT)
 rou3 0.9.2  (MIT)
 safe-buffer 5.2.1  (MIT)
 safe-stable-stringify 2.5.0  (MIT)
 safer-buffer 2.1.2  (MIT)
 scheduler 0.28.0  (MIT)
-selderee 0.11.0  (MIT)
+selderee 0.12.0  (MIT)
 semver 7.8.5  (ISC)
 seroval 1.6.11  (MIT)
 seroval-plugins 1.6.8  (MIT)
-set-cookie-parser 3.1.0, 3.1.2  (MIT)
+set-cookie-parser 3.1.2, 4.0.0  (MIT)
 sharp 0.35.5  (Apache-2.0)
 signal-exit 3.0.7  (ISC)
-sisteransi 1.0.5  (MIT)
+sisteransi 2.0.0  (MIT)
 slice-ansi 9.0.1  (MIT)
-smol-toml 1.9.0  (BSD-3-Clause)
+smol-toml 1.9.1  (BSD-3-Clause)
 sonic-boom 4.2.1  (MIT)
-space-separated-tokens 2.0.2  (MIT)
 split2 4.2.0  (ISC)
 stack-utils 2.0.6  (MIT)
 streamsearch 1.1.0  (MIT)
@@ -627,41 +560,27 @@ string-byte-length 3.0.1  (MIT)
 string-byte-slice 3.0.1  (MIT)
 string-width 8.3.0  (MIT)
 strip-ansi 7.2.0  (MIT)
-strtok3 10.3.5  (MIT)
+strtok3 10.8.0  (MIT)
 style-mod 4.1.4  (MIT)
 swrv 1.3.0  (Apache-2.0)
-tabbable 6.5.0  (MIT)
+tabbable 6.5.2  (MIT)
 tagged-tag 1.0.0  (MIT)
-tailwind-merge 3.5.0, 3.7.0  (MIT)
-tailwindcss 4.3.3  (MIT)
+tailwind-merge 3.7.1  (MIT)
+tailwindcss 4.3.5  (MIT)
 terminal-size 4.0.1  (MIT)
 thread-stream 4.2.0  (MIT)
-token-types 6.1.2  (MIT)
-trim-trailing-lines 2.1.0  (MIT)
-trough 2.2.0  (MIT)
+token-types 6.1.2, 6.2.0  (MIT)
 truncate-json 3.0.1  (MIT)
 tslib 2.8.1  (0BSD)
 type-fest 5.10.0  ((MIT OR CC0-1.0))
 uint8array-extras 1.6.0  (MIT)
-unhead 2.1.17  (MIT)
-unified 11.0.5  (MIT)
-unist-util-find-after 5.0.0  (MIT)
-unist-util-is 6.0.1  (MIT)
-unist-util-position 5.0.0  (MIT)
-unist-util-stringify-position 4.0.0  (MIT)
-unist-util-visit 5.1.0  (MIT)
-unist-util-visit-parents 6.0.2  (MIT)
+unhead 3.5.4  (MIT)
 use-sync-external-store 1.7.0  (MIT)
-vfile 6.0.3  (MIT)
-vfile-location 5.0.3  (MIT)
-vfile-message 4.0.3  (MIT)
-vite 8.3.6  (MIT)
+vite 8.4.0  (MIT)
 vite-plugin-pwa 2.0.0  (MIT)
-vue 3.5.43  (MIT)
-vue-demi 0.14.10  (MIT)
-vue-sonner 1.3.2  (MIT)
+vue 3.5.46  (MIT)
+vue-sonner 2.0.9  (MIT)
 w3c-keyname 2.2.8  (MIT)
-web-namespaces 2.0.1  (MIT)
 web-push 3.6.7  (MPL-2.0)
 widest-line 6.0.0  (MIT)
 workbox-core 7.4.1  (MIT)
@@ -674,8 +593,7 @@ wrap-ansi 10.0.2  (MIT)
 yaml 2.9.1  (ISC)
 yoga-layout 3.2.1  (MIT)
 zod 4.6.7  (MIT)
-zustand 5.0.15  (MIT)
-zwitch 2.0.4  (MIT)
+zustand 5.1.0  (MIT)
 
 ==============================================================================
 Fraunces (glyph outlines)
@@ -6915,7 +6833,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-@ai-sdk/provider 3.0.2, 3.0.19
+@ai-sdk/provider 4.0.39
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://ai-sdk.dev/docs
@@ -6929,7 +6847,7 @@ LICENSE: see [S35] below.
 Apache-2.0 (standard text): see [S8] below.
 
 ==============================================================================
-@ai-sdk/provider-utils 4.0.65
+@ai-sdk/provider-utils 5.0.83
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://ai-sdk.dev/docs
@@ -6941,11 +6859,11 @@ The package ships no licence file. The standard text of its licence follows.
 Apache-2.0 (standard text): see [S8] below.
 
 ==============================================================================
-@ai-sdk/vue 3.0.33
+@ai-sdk/vue 4.0.179
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://ai-sdk.dev/docs
-Repository: https://github.com/vercel/ai
+Repository: https://github.com/vercel/ai/tree/HEAD/packages/vue
 In: Docker image: server
 
 Its licence file is a short notice; the standard text of Apache-2.0 follows.
@@ -7017,7 +6935,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@aws-sdk/checksums 3.1001.1
+@aws-sdk/checksums 3.1002.7
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/checksums
@@ -7027,7 +6945,7 @@ In: Docker image: server
 LICENSE: see [S36] below.
 
 ==============================================================================
-@aws-sdk/client-s3 3.1140.0
+@aws-sdk/client-s3 3.1178.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/clients/client-s3
@@ -7239,7 +7157,7 @@ In: Docker image: server
    limitations under the License.
 
 ==============================================================================
-@aws-sdk/core 3.978.1
+@aws-sdk/core 3.981.2
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core
@@ -7451,7 +7369,7 @@ Apache License
    limitations under the License.
 
 ==============================================================================
-@aws-sdk/credential-provider-env 3.972.72
+@aws-sdk/credential-provider-env 3.972.86
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-env
@@ -7461,7 +7379,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-http 3.972.74
+@aws-sdk/credential-provider-http 3.972.88
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-http
@@ -7473,7 +7391,7 @@ The package ships no licence file. The standard text of its licence follows.
 Apache-2.0 (standard text): see [S8] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-ini 3.973.17
+@aws-sdk/credential-provider-ini 3.973.32
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-ini
@@ -7483,7 +7401,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-login 3.972.79
+@aws-sdk/credential-provider-login 3.972.94
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-login
@@ -7495,7 +7413,7 @@ The package ships no licence file. The standard text of its licence follows.
 Apache-2.0 (standard text): see [S8] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-node 3.972.84
+@aws-sdk/credential-provider-node 3.972.99
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-node
@@ -7505,7 +7423,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-process 3.972.72
+@aws-sdk/credential-provider-process 3.972.86
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-process
@@ -7515,7 +7433,7 @@ In: Docker image: server
 LICENSE: see [S38] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-sso 3.973.16
+@aws-sdk/credential-provider-sso 3.973.30
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-sso
@@ -7525,7 +7443,7 @@ In: Docker image: server
 LICENSE: see [S38] below.
 
 ==============================================================================
-@aws-sdk/credential-provider-web-identity 3.972.78
+@aws-sdk/credential-provider-web-identity 3.972.92
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-web-identity
@@ -7535,7 +7453,7 @@ In: Docker image: server
 LICENSE: see [S38] below.
 
 ==============================================================================
-@aws-sdk/middleware-sdk-s3 3.972.77
+@aws-sdk/middleware-sdk-s3 3.972.92
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/middleware-sdk-s3
@@ -7545,7 +7463,7 @@ In: Docker image: server
 LICENSE: see [S36] below.
 
 ==============================================================================
-@aws-sdk/nested-clients 3.997.46
+@aws-sdk/nested-clients 3.998.5
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients
@@ -7557,7 +7475,7 @@ The package ships no licence file. The standard text of its licence follows.
 Apache-2.0 (standard text): see [S8] below.
 
 ==============================================================================
-@aws-sdk/s3-request-presigner 3.1140.0
+@aws-sdk/s3-request-presigner 3.1178.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/s3-request-presigner
@@ -7567,7 +7485,7 @@ In: Docker image: server
 LICENSE: see [S36] below.
 
 ==============================================================================
-@aws-sdk/signature-v4-multi-region 3.996.47
+@aws-sdk/signature-v4-multi-region 3.996.52
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/signature-v4-multi-region
@@ -7577,7 +7495,7 @@ In: Docker image: server
 LICENSE: see [S36] below.
 
 ==============================================================================
-@aws-sdk/token-providers 3.1138.0
+@aws-sdk/token-providers 3.1177.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages/token-providers
@@ -7587,7 +7505,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@aws-sdk/types 3.974.6
+@aws-sdk/types 3.975.1
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/types
@@ -7597,7 +7515,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@aws-sdk/xml-builder 3.972.41
+@aws-sdk/xml-builder 3.972.43
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/xml-builder
@@ -7824,7 +7742,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-@better-auth/api-key 1.7.7
+@better-auth/api-key 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/plugins/api-key
@@ -7834,7 +7752,7 @@ In: Docker image: server
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/cimd 1.7.7
+@better-auth/cimd 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/plugins/cimd
@@ -7844,7 +7762,7 @@ In: Docker image: server
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/core 1.7.7
+@better-auth/core 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com
@@ -7854,7 +7772,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/drizzle-adapter 1.7.7
+@better-auth/drizzle-adapter 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/adapters/drizzle
@@ -7864,7 +7782,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/kysely-adapter 1.7.7
+@better-auth/kysely-adapter 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/adapters/kysely
@@ -7874,7 +7792,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/memory-adapter 1.7.7
+@better-auth/memory-adapter 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com
@@ -7884,7 +7802,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/mongo-adapter 1.7.7
+@better-auth/mongo-adapter 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/adapters/mongodb
@@ -7894,7 +7812,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/oauth-provider 1.7.7
+@better-auth/oauth-provider 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/plugins/oauth-provider
@@ -7904,7 +7822,7 @@ In: Docker image: server
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/prisma-adapter 1.7.7
+@better-auth/prisma-adapter 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com/docs/adapters/prisma
@@ -7914,7 +7832,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/telemetry 1.7.7
+@better-auth/telemetry 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://www.better-auth.com
@@ -7924,7 +7842,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-@better-auth/utils 0.4.2, 0.5.0
+@better-auth/utils 0.5.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/better-auth/utils
@@ -7939,7 +7857,38 @@ README.md (licence section): see [S40] below.
 MIT (standard text): see [S41] below.
 
 ==============================================================================
-@better-fetch/fetch 1.3.2
+@better-auth/utils 0.5.1
+==============================================================================
+Licence: MIT
+Repository: https://github.com/better-auth/utils
+In: Docker image: server; Docker image: web app
+
+--- LICENSE ------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2024 - present, Bereket Engida
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+@better-fetch/fetch 1.3.2, 1.3.3
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/better-auth/better-fetch/tree/HEAD/packages/better-fetch
@@ -7948,7 +7897,7 @@ In: Docker image: server; Docker image: web app
 LICENSE: see [S41] below.
 
 ==============================================================================
-@borewit/text-codec 0.2.2
+@borewit/text-codec 0.2.2, 0.2.3
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/Borewit/text-codec
@@ -7967,7 +7916,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-@clack/core 1.5.1
+@clack/core 1.6.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/bombshell-dev/clack/tree/main/packages/core#readme
@@ -7977,7 +7926,7 @@ In: CLI
 LICENSE: see [S42] below.
 
 ==============================================================================
-@clack/prompts 1.8.1
+@clack/prompts 1.9.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/bombshell-dev/clack/tree/main/packages/prompts#readme
@@ -7987,7 +7936,7 @@ In: CLI
 LICENSE: see [S42] below.
 
 ==============================================================================
-@codemirror/autocomplete 6.20.3
+@codemirror/autocomplete 6.20.3, 6.20.4
 ==============================================================================
 Licence: MIT
 Repository: https://code.haverbeke.berlin/codemirror/autocomplete
@@ -8081,7 +8030,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-@codemirror/language 6.12.4
+@codemirror/language 6.12.4, 6.13.1
 ==============================================================================
 Licence: MIT
 Repository: https://code.haverbeke.berlin/codemirror/language
@@ -8090,7 +8039,7 @@ In: Docker image: server
 LICENSE: see [S43] below.
 
 ==============================================================================
-@codemirror/lint 6.9.7
+@codemirror/lint 6.9.7, 6.9.8
 ==============================================================================
 Licence: MIT
 Repository: https://code.haverbeke.berlin/codemirror/lint
@@ -8108,7 +8057,7 @@ In: Docker image: server
 LICENSE: see [S43] below.
 
 ==============================================================================
-@codemirror/view 6.43.13
+@codemirror/view 6.43.13, 6.44.2
 ==============================================================================
 Licence: MIT
 Repository: https://code.haverbeke.berlin/codemirror/view
@@ -8193,7 +8142,7 @@ In: Docker image: server; Docker image: web app
 LICENSE: see [S45] below.
 
 ==============================================================================
-@floating-ui/utils 0.2.10, 0.2.12
+@floating-ui/utils 0.2.12
 ==============================================================================
 Licence: MIT
 Homepage: https://floating-ui.com
@@ -8203,7 +8152,7 @@ In: Docker image: server; Docker image: web app
 LICENSE: see [S45] below.
 
 ==============================================================================
-@floating-ui/vue 1.1.9, 1.1.11
+@floating-ui/vue 1.1.11, 2.0.1
 ==============================================================================
 Licence: MIT
 Homepage: https://floating-ui.com/docs/vue
@@ -8505,7 +8454,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@hono/node-server 2.1.6
+@hono/node-server 2.1.11
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/honojs/node-server
@@ -11571,12 +11520,12 @@ LICENSE: see [S47] below.
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum/tree/main/packages/@internationalized/date
-In: Docker image: web app
+In: Docker image: server; Docker image: web app
 
 LICENSE: see [S48] below.
 
 ==============================================================================
-@internationalized/number 3.6.8
+@internationalized/number 3.6.9
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum
@@ -11594,7 +11543,7 @@ In: Docker image: web app
 LICENSE: see [S48] below.
 
 ==============================================================================
-@lezer/common 1.5.3
+@lezer/common 1.5.3, 1.5.7
 ==============================================================================
 Licence: MIT
 Repository: https://code.haverbeke.berlin/lezer/common
@@ -11750,7 +11699,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-@modelcontextprotocol/core 2.3.1
+@modelcontextprotocol/core 2.4.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://modelcontextprotocol.io
@@ -11760,7 +11709,7 @@ In: Docker image: server; CLI
 LICENSE: see [S50] below.
 
 ==============================================================================
-@modelcontextprotocol/server 2.3.1
+@modelcontextprotocol/server 2.4.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://modelcontextprotocol.io
@@ -11835,16 +11784,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-@opentelemetry/semantic-conventions 1.43.0
-==============================================================================
-Licence: Apache-2.0
-Homepage: https://github.com/open-telemetry/opentelemetry-js/tree/main/semantic-conventions
-Repository: https://github.com/open-telemetry/opentelemetry-js
-In: Docker image: server; Docker image: web app
-
-LICENSE: see [S8] below.
-
-==============================================================================
 @pinojs/redact 0.4.0
 ==============================================================================
 Licence: MIT
@@ -11877,7 +11816,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@react-email/render 2.1.0
+@react-email/render 2.3.1
 ==============================================================================
 Licence: MIT
 Homepage: https://react.email
@@ -11895,7 +11834,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-@react-types/shared 3.36.1
+@react-types/shared 3.37.0
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum
@@ -11904,41 +11843,7 @@ In: Docker image: web app
 LICENSE: see [S48] below.
 
 ==============================================================================
-@replit/codemirror-css-color-picker 6.3.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/replit/Codemirror-CSS-color-picker
-In: Docker image: server
-
-The package ships no licence file. The standard text of its licence follows, with the
-copyright holder from the author field of its package.json.
-
---- MIT (standard text) ------------------------------------------------------
-
-MIT License
-
-Copyright (c) Faris Masad
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-==============================================================================
-@scalar/agent-chat 0.12.40
+@scalar/agent-chat 0.12.60
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -11948,7 +11853,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/api-client 3.21.4
+@scalar/api-client 3.29.2
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -11958,7 +11863,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/api-reference 1.72.4
+@scalar/api-reference 1.85.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -11978,7 +11883,17 @@ The source code in this repository is licensed under [MIT](https://github.com/sc
 MIT (standard text): see [S52] below.
 
 ==============================================================================
-@scalar/asyncapi-upgrader 0.1.14
+@scalar/asyncapi-to-markdown 0.2.16
+==============================================================================
+Licence: MIT
+Homepage: https://github.com/scalar/scalar
+Repository: https://github.com/scalar/scalar/tree/HEAD/packages/asyncapi-to-markdown
+In: Docker image: server
+
+LICENSE: see [S51] below.
+
+==============================================================================
+@scalar/asyncapi-upgrader 0.1.25
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -11988,7 +11903,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/blocks 0.4.3
+@scalar/blocks 0.11.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -11998,7 +11913,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/client-side-rendering 0.4.8
+@scalar/client-side-rendering 0.4.25
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12008,17 +11923,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/code-highlight 0.4.8
-==============================================================================
-Licence: MIT
-Homepage: https://github.com/scalar/scalar
-Repository: https://github.com/scalar/scalar/tree/HEAD/packages/code-highlight
-In: Docker image: server
-
-LICENSE: see [S51] below.
-
-==============================================================================
-@scalar/components 0.30.6
+@scalar/components 0.36.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12028,7 +11933,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/helpers 0.16.0
+@scalar/helpers 0.20.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12038,7 +11943,17 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/hono-api-reference 0.12.9
+@scalar/highlight 0.9.0
+==============================================================================
+Licence: MIT
+Homepage: https://github.com/scalar/scalar
+Repository: https://github.com/scalar/scalar/tree/HEAD/packages/highlight
+In: Docker image: server
+
+LICENSE: see [S51] below.
+
+==============================================================================
+@scalar/hono-api-reference 0.12.26
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12048,7 +11963,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/icons 0.7.6
+@scalar/icons 0.7.12
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12058,7 +11973,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/json-magic 0.15.4
+@scalar/json-magic 0.23.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12068,7 +11983,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/localization 0.2.4
+@scalar/localization 0.2.17
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12078,7 +11993,17 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/oas-utils 0.20.9
+@scalar/markdown 0.1.3
+==============================================================================
+Licence: MIT
+Homepage: https://github.com/scalar/scalar
+Repository: https://github.com/scalar/scalar/tree/HEAD/packages/markdown
+In: Docker image: server
+
+LICENSE: see [S51] below.
+
+==============================================================================
+@scalar/oas-utils 0.20.29
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12088,7 +12013,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/openapi-to-markdown 1.5.1
+@scalar/openapi-to-markdown 1.7.14
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12098,7 +12023,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/openapi-upgrader 0.4.1
+@scalar/openapi-upgrader 0.5.3
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12108,7 +12033,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/schemas 0.12.3
+@scalar/schemas 0.21.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12121,7 +12046,7 @@ copyright holder from the author field of its package.json.
 MIT (standard text): see [S52] below.
 
 ==============================================================================
-@scalar/sidebar 0.11.11
+@scalar/sidebar 0.13.4
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12131,7 +12056,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/snippetz 0.10.5
+@scalar/snippetz 0.10.24
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12141,7 +12066,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/themes 0.18.1
+@scalar/themes 0.22.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12151,10 +12076,10 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/typebox 0.1.3
+@scalar/typebox 0.1.4
 ==============================================================================
 Licence: MIT
-Repository: https://github.com/sinclairzx81/typebox
+Repository: https://github.com/scalar/typebox
 In: Docker image: server
 
 --- license ------------------------------------------------------------------
@@ -12165,7 +12090,7 @@ Json Schema Type Builder with Static Type Resolution for TypeScript
 
 The MIT License (MIT)
 
-Copyright (c) 2017-2025 Haydn Paterson (sinclair) <haydn.developer@gmail.com>
+Copyright (c) 2017-2026 Haydn Paterson
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -12186,7 +12111,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-@scalar/types 0.22.4
+@scalar/types 0.33.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12196,7 +12121,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/use-codemirror 0.14.15
+@scalar/use-codemirror 0.14.21
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12206,7 +12131,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/use-hooks 0.4.17
+@scalar/use-hooks 0.5.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12216,7 +12141,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/use-toasts 0.10.5
+@scalar/use-toasts 0.10.11
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12226,7 +12151,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/validation 0.6.6
+@scalar/validation 0.6.9
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12236,7 +12161,7 @@ In: Docker image: server
 LICENSE: see [S51] below.
 
 ==============================================================================
-@scalar/workspace-store 0.68.0
+@scalar/workspace-store 0.78.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/scalar/scalar
@@ -12249,7 +12174,7 @@ copyright holder from the author field of its package.json.
 MIT (standard text): see [S52] below.
 
 ==============================================================================
-@selderee/plugin-htmlparser2 0.11.0
+@selderee/plugin-htmlparser2 0.12.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/mxxii/selderee
@@ -12258,7 +12183,7 @@ In: Docker image: server
 LICENSE: see [S53] below.
 
 ==============================================================================
-@smithy/core 3.35.2
+@smithy/core 3.35.2, 3.41.1
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/core
@@ -12278,7 +12203,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@smithy/fetch-http-handler 5.8.0
+@smithy/fetch-http-handler 5.8.1
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/fetch-http-handler
@@ -12288,7 +12213,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@smithy/node-http-handler 4.12.1
+@smithy/node-http-handler 4.14.2
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/node-http-handler
@@ -12298,7 +12223,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@smithy/signature-v4 5.7.4
+@smithy/signature-v4 5.7.5
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/signature-v4
@@ -12308,7 +12233,7 @@ In: Docker image: server
 LICENSE: see [S37] below.
 
 ==============================================================================
-@smithy/types 4.19.0
+@smithy/types 4.19.0, 4.20.0
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://github.com/smithy-lang/smithy-typescript/tree/main/packages/types
@@ -12562,7 +12487,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ==============================================================================
-@tanstack/history 1.162.4
+@tanstack/history 1.162.5
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/router
@@ -12572,7 +12497,7 @@ In: Docker image: web app
 LICENSE: see [S54] below.
 
 ==============================================================================
-@tanstack/query-core 5.104.1
+@tanstack/query-core 5.108.4
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/query
@@ -12582,7 +12507,7 @@ In: Docker image: web app
 LICENSE: see [S54] below.
 
 ==============================================================================
-@tanstack/query-persist-client-core 5.104.1
+@tanstack/query-persist-client-core 5.108.4
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/query
@@ -12592,7 +12517,7 @@ In: Docker image: web app
 LICENSE: see [S54] below.
 
 ==============================================================================
-@tanstack/react-query 5.104.1
+@tanstack/react-query 5.108.4
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/query
@@ -12602,7 +12527,7 @@ In: Docker image: web app
 LICENSE: see [S54] below.
 
 ==============================================================================
-@tanstack/react-query-persist-client 5.104.1
+@tanstack/react-query-persist-client 5.108.4
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/query
@@ -12612,7 +12537,7 @@ In: Docker image: web app
 LICENSE: see [S54] below.
 
 ==============================================================================
-@tanstack/react-router 1.170.41
+@tanstack/react-router 1.170.46
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/router
@@ -12632,7 +12557,7 @@ In: Docker image: web app
 LICENSE: see [S55] below.
 
 ==============================================================================
-@tanstack/router-core 1.171.34
+@tanstack/router-core 1.171.39
 ==============================================================================
 Licence: MIT
 Homepage: https://tanstack.com/router
@@ -12652,7 +12577,7 @@ In: Docker image: web app
 LICENSE: see [S55] below.
 
 ==============================================================================
-@tiptap/core 3.31.4
+@tiptap/core 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12662,7 +12587,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-blockquote 3.31.4
+@tiptap/extension-blockquote 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12672,7 +12597,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-bold 3.31.4
+@tiptap/extension-bold 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12682,7 +12607,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-bubble-menu 3.31.4
+@tiptap/extension-bubble-menu 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12692,7 +12617,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-bullet-list 3.31.4
+@tiptap/extension-bullet-list 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12702,7 +12627,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-code 3.31.4
+@tiptap/extension-code 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12712,7 +12637,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-code-block 3.31.4
+@tiptap/extension-code-block 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12722,7 +12647,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-document 3.31.4
+@tiptap/extension-document 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12732,7 +12657,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-dropcursor 3.31.4
+@tiptap/extension-dropcursor 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12742,7 +12667,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-floating-menu 3.31.4
+@tiptap/extension-floating-menu 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12752,7 +12677,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-gapcursor 3.31.4
+@tiptap/extension-gapcursor 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12762,7 +12687,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-hard-break 3.31.4
+@tiptap/extension-hard-break 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12772,7 +12697,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-heading 3.31.4
+@tiptap/extension-heading 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12782,7 +12707,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-horizontal-rule 3.31.4
+@tiptap/extension-horizontal-rule 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12792,7 +12717,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-italic 3.31.4
+@tiptap/extension-italic 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12802,7 +12727,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-link 3.31.4
+@tiptap/extension-link 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12812,7 +12737,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-list 3.31.4
+@tiptap/extension-list 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12822,7 +12747,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-list-item 3.31.4
+@tiptap/extension-list-item 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12832,7 +12757,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-list-keymap 3.31.4
+@tiptap/extension-list-keymap 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12842,7 +12767,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-ordered-list 3.31.4
+@tiptap/extension-ordered-list 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12852,7 +12777,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-paragraph 3.31.4
+@tiptap/extension-paragraph 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12862,7 +12787,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-strike 3.31.4
+@tiptap/extension-strike 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12872,7 +12797,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-text 3.31.4
+@tiptap/extension-text 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12882,7 +12807,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extension-underline 3.31.4
+@tiptap/extension-underline 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12892,7 +12817,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/extensions 3.31.4
+@tiptap/extensions 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12902,7 +12827,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/markdown 3.31.4
+@tiptap/markdown 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12912,7 +12837,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/pm 3.31.4
+@tiptap/pm 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12922,7 +12847,7 @@ In: Docker image: web app
 LICENSE: see [S56] below.
 
 ==============================================================================
-@tiptap/react 3.31.4
+@tiptap/react 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12932,7 +12857,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tiptap/starter-kit 3.31.4
+@tiptap/starter-kit 3.35.0
 ==============================================================================
 Licence: MIT
 Homepage: https://tiptap.dev
@@ -12942,7 +12867,7 @@ In: Docker image: web app
 LICENSE.md: see [S56] below.
 
 ==============================================================================
-@tokenizer/inflate 0.4.1
+@tokenizer/inflate 0.6.1
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/Borewit/tokenizer-inflate
@@ -13016,33 +12941,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@ungap/structured-clone 1.4.0
-==============================================================================
-Licence: ISC
-Homepage: https://github.com/ungap/structured-clone#readme
-Repository: https://github.com/ungap/structured-clone
-In: Docker image: server
-
---- LICENSE ------------------------------------------------------------------
-
-ISC License
-
-Copyright (c) 2021, Andrea Giammarchi, @WebReflection
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
-REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
-AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
-INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
-OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
-PERFORMANCE OF THIS SOFTWARE.
-
-==============================================================================
-@unhead/vue 2.1.17
+@unhead/vue 3.5.4
 ==============================================================================
 Licence: MIT
 Homepage: https://unhead.unjs.io
@@ -13052,7 +12951,7 @@ In: Docker image: server
 LICENSE: see [S57] below.
 
 ==============================================================================
-@vue/reactivity 3.5.43
+@vue/reactivity 3.5.46
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vuejs/core/tree/main/packages/reactivity#readme
@@ -13062,7 +12961,7 @@ In: Docker image: server
 LICENSE: see [S58] below.
 
 ==============================================================================
-@vue/runtime-core 3.5.43
+@vue/runtime-core 3.5.46
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vuejs/core/tree/main/packages/runtime-core#readme
@@ -13072,7 +12971,7 @@ In: Docker image: server
 LICENSE: see [S58] below.
 
 ==============================================================================
-@vue/runtime-dom 3.5.43
+@vue/runtime-dom 3.5.46
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vuejs/core/tree/main/packages/runtime-dom#readme
@@ -13082,7 +12981,7 @@ In: Docker image: server
 LICENSE: see [S58] below.
 
 ==============================================================================
-@vue/shared 3.5.43
+@vue/shared 3.5.46
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vuejs/core/tree/main/packages/shared#readme
@@ -13092,7 +12991,7 @@ In: Docker image: server
 LICENSE: see [S58] below.
 
 ==============================================================================
-@vueuse/core 10.11.1, 13.9.0
+@vueuse/core 10.11.1, 15.0.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vueuse/vueuse#readme
@@ -13102,7 +13001,7 @@ In: Docker image: server
 LICENSE: see [S59] below.
 
 ==============================================================================
-@vueuse/integrations 13.9.0
+@vueuse/integrations 15.0.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vueuse/vueuse/tree/main/packages/integrations#readme
@@ -13112,7 +13011,7 @@ In: Docker image: server
 LICENSE: see [S59] below.
 
 ==============================================================================
-@vueuse/shared 10.11.1, 13.9.0
+@vueuse/shared 10.11.1, 15.0.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/vueuse/vueuse/tree/main/packages/shared#readme
@@ -13131,11 +13030,11 @@ In: Docker image: server
 LICENSE: see [S60] below.
 
 ==============================================================================
-ai 6.0.33
+ai 7.0.179
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://ai-sdk.dev/docs
-Repository: https://github.com/vercel/ai
+Repository: https://github.com/vercel/ai/tree/HEAD/packages/ai
 In: Docker image: server
 
 Its licence file is a short notice; the standard text of Apache-2.0 follows.
@@ -13276,16 +13175,7 @@ In: CLI
 license: see [S61] below.
 
 ==============================================================================
-bail 2.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/bail
-In: Docker image: server
-
-license: see [S62] below.
-
-==============================================================================
-better-auth 1.7.7
+better-auth 1.7.28
 ==============================================================================
 Licence: MIT
 Homepage: https://better-auth.com
@@ -13295,7 +13185,7 @@ In: Docker image: server; Docker image: web app
 LICENSE.md: see [S39] below.
 
 ==============================================================================
-better-call 1.4.0
+better-call 1.4.6
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/better-auth/better-call/tree/HEAD/packages/better-call
@@ -13326,7 +13216,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-better-sqlite3 13.0.3
+better-sqlite3 13.2.0
 ==============================================================================
 Licence: MIT
 Homepage: http://github.com/WiseLibs/better-sqlite3
@@ -13444,16 +13334,7 @@ Licence: MIT
 Repository: https://github.com/mscdex/busboy
 In: Docker image: server
 
-LICENSE: see [S63] below.
-
-==============================================================================
-ccount 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/ccount
-In: Docker image: server
-
-license: see [S62] below.
+LICENSE: see [S62] below.
 
 ==============================================================================
 chalk 6.0.1
@@ -13471,7 +13352,7 @@ Licence: MIT
 Repository: https://github.com/unjs/citty
 In: CLI
 
-LICENSE: see [S64] below.
+LICENSE: see [S63] below.
 
 ==============================================================================
 class-variance-authority 0.7.1
@@ -13481,7 +13362,7 @@ Homepage: https://github.com/joe-bell/cva#readme
 Repository: https://github.com/joe-bell/cva
 In: Docker image: web app
 
-LICENSE: see [S65] below.
+LICENSE: see [S64] below.
 
 ==============================================================================
 cli-boxes 4.0.1
@@ -13593,15 +13474,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-==============================================================================
-comma-separated-tokens 2.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/comma-separated-tokens
-In: Docker image: server
-
-license: see [S66] below.
 
 ==============================================================================
 convert-to-spaces 2.0.1
@@ -13741,7 +13613,7 @@ Homepage: https://github.com/joe-bell/cva#readme
 Repository: https://github.com/joe-bell/cva
 In: Docker image: server
 
-LICENSE: see [S65] below.
+LICENSE: see [S64] below.
 
 ==============================================================================
 date-fns 4.4.0
@@ -13804,44 +13676,44 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-decode-named-character-reference 1.3.0
+deepmerge-ts 8.0.2
 ==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/decode-named-character-reference
+Licence: BSD-3-Clause
+Homepage: https://github.com/RebeccaStevens/deepmerge-ts#readme
+Repository: https://github.com/RebeccaStevens/deepmerge-ts
 In: Docker image: server
 
-license: see [S67] below.
+--- LICENSE ------------------------------------------------------------------
 
-==============================================================================
-deepmerge 4.3.1
-==============================================================================
-Licence: MIT
-Homepage: https://github.com/TehShrike/deepmerge
-In: Docker image: server
+BSD 3-Clause License
 
---- license.txt --------------------------------------------------------------
+Copyright (c) 2021, Rebecca Stevens
+All rights reserved.
 
-The MIT License (MIT)
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
 
-Copyright (c) 2012 James Halliday, Josh Duff, and other contributors
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
 defu 6.1.7
@@ -13850,7 +13722,7 @@ Licence: MIT
 Repository: https://github.com/unjs/defu
 In: Docker image: server; Docker image: web app
 
-LICENSE: see [S64] below.
+LICENSE: see [S63] below.
 
 ==============================================================================
 detect-libc 2.1.2
@@ -14064,38 +13936,6 @@ In: Docker image: server
    limitations under the License.
 
 ==============================================================================
-devlop 1.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/devlop
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2023 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
 dom-serializer 2.0.0
 ==============================================================================
 Licence: MIT
@@ -14123,7 +13963,7 @@ Licence: BSD-2-Clause
 Repository: https://github.com/fb55/domelementtype
 In: Docker image: server
 
-LICENSE: see [S68] below.
+LICENSE: see [S65] below.
 
 ==============================================================================
 domhandler 5.0.3
@@ -14132,7 +13972,7 @@ Licence: BSD-2-Clause
 Repository: https://github.com/fb55/domhandler
 In: Docker image: server
 
-LICENSE: see [S68] below.
+LICENSE: see [S65] below.
 
 ==============================================================================
 domutils 3.2.2
@@ -14141,10 +13981,10 @@ Licence: BSD-2-Clause
 Repository: https://github.com/fb55/domutils
 In: Docker image: server
 
-LICENSE: see [S68] below.
+LICENSE: see [S65] below.
 
 ==============================================================================
-drizzle-orm 0.45.3
+drizzle-orm 0.45.4
 ==============================================================================
 Licence: Apache-2.0
 Homepage: https://orm.drizzle.team
@@ -14368,13 +14208,13 @@ Apache License
    limitations under the License.
 
 ==============================================================================
-entities 4.5.0, 6.0.1, 7.0.1
+entities 4.5.0, 7.0.1
 ==============================================================================
 Licence: BSD-2-Clause
 Repository: https://github.com/fb55/entities
 In: Docker image: server
 
-LICENSE: see [S68] below.
+LICENSE: see [S65] below.
 
 ==============================================================================
 environment 1.1.0
@@ -14466,16 +14306,7 @@ Licence: MIT
 Repository: https://github.com/sindresorhus/escape-string-regexp
 In: CLI
 
-license: see [S69] below.
-
-==============================================================================
-escape-string-regexp 5.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/sindresorhus/escape-string-regexp
-In: Docker image: server
-
-license: see [S61] below.
+license: see [S66] below.
 
 ==============================================================================
 eventsource-parser 3.1.1
@@ -14508,38 +14339,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-==============================================================================
-extend 3.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/justmoon/node-extend
-In: Docker image: server
-
---- LICENSE ------------------------------------------------------------------
-
-The MIT License (MIT)
-
-Copyright (c) 2014 Stefan Thomas
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 fast-equals 5.4.3
@@ -14580,7 +14379,7 @@ Licence: MIT
 Repository: https://github.com/fabiospampinato/fast-string-truncated-width
 In: CLI
 
-license: see [S70] below.
+license: see [S67] below.
 
 ==============================================================================
 fast-string-width 3.0.2
@@ -14589,7 +14388,7 @@ Licence: MIT
 Repository: https://github.com/fabiospampinato/fast-string-width
 In: CLI
 
-license: see [S70] below.
+license: see [S67] below.
 
 ==============================================================================
 fast-wrap-ansi 0.2.2
@@ -14626,7 +14425,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-file-type 22.1.1
+file-type 22.3.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/sindresorhus/file-type
@@ -14635,7 +14434,7 @@ In: Docker image: server
 license: see [S61] below.
 
 ==============================================================================
-focus-trap 7.8.0
+focus-trap 8.2.6
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/focus-trap/focus-trap#readme
@@ -14674,7 +14473,7 @@ Homepage: https://github.com/rocicorp/fractional-indexing#readme
 Repository: https://github.com/rocicorp/fractional-indexing
 In: Docker image: server; Docker image: web app; CLI
 
-LICENSE: see [S71] below.
+LICENSE: see [S68] below.
 
 ==============================================================================
 fuse.js 7.5.0
@@ -14905,197 +14704,10 @@ Homepage: https://www.github.com/ehmicky/guess-json-indent
 Repository: https://github.com/ehmicky/guess-json-indent
 In: Docker image: server
 
-LICENSE: see [S72] below.
+LICENSE: see [S69] below.
 
 ==============================================================================
-hast-util-embedded 3.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-embedded
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hast-util-from-html 2.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-from-html
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2022 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-hast-util-from-parse5 8.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-from-parse5
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-hast-util-has-property 3.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-has-property
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hast-util-is-body-ok-link 3.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/rehypejs/rehype-minify/tree/main/packages/hast-util-is-body-ok-link
-In: Docker image: server
-
-license: see [S73] below.
-
-==============================================================================
-hast-util-is-element 3.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-is-element
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hast-util-parse-selector 4.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-parse-selector
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hast-util-phrasing 3.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-phrasing
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hast-util-sanitize 5.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-sanitize
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-hast-util-to-mdast 10.1.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-to-mdast
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-Copyright (c) Seth Vincent <sethvincent@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-hast-util-to-text 4.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-to-text
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2019 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-hast-util-whitespace 3.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hast-util-whitespace
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-hastscript 9.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/hastscript
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-hono 4.13.16
+hono 4.13.23
 ==============================================================================
 Licence: MIT
 Homepage: https://hono.dev
@@ -15190,7 +14802,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-html-to-text 9.0.5
+html-to-text 10.0.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/html-to-text/node-html-to-text
@@ -15201,7 +14813,7 @@ In: Docker image: server
 MIT License
 
 Portions Copyright (c) 2012-2019 werk85 <malte@werk85.de>
-Portions Copyright (c) 2020-2022 KillyMXI <killy@mxii.eu.org>
+Portions Copyright (c) 2020-2026 KillyMXI <killy@mxii.eu.org>
 
 Permission is hereby granted, free of charge, to any person
 obtaining a copy of this software and associated documentation
@@ -15257,7 +14869,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-htmlparser2 8.0.2
+htmlparser2 10.1.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/fb55/htmlparser2
@@ -15360,7 +14972,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-i18next-icu 2.4.4
+i18next-icu 2.7.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/i18next/i18next-icu
@@ -15543,15 +15155,6 @@ In: CLI
 license: see [S61] below.
 
 ==============================================================================
-is-plain-obj 4.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/sindresorhus/is-plain-obj
-In: Docker image: server
-
-license: see [S61] below.
-
-==============================================================================
 isbot 5.2.2
 ==============================================================================
 Licence: Unlicense
@@ -15620,7 +15223,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-js-base64 3.9.4
+js-base64 3.9.8
 ==============================================================================
 Licence: BSD-3-Clause
 Repository: https://github.com/dankogai/js-base64
@@ -15694,7 +15297,7 @@ Licence: MIT
 Repository: https://github.com/brianloveswords/node-jwa
 In: Docker image: server
 
-LICENSE: see [S74] below.
+LICENSE: see [S70] below.
 
 ==============================================================================
 jws 4.0.1
@@ -15703,7 +15306,7 @@ Licence: MIT
 Repository: https://github.com/brianloveswords/node-jws
 In: Docker image: server
 
-LICENSE: see [S74] below.
+LICENSE: see [S70] below.
 
 ==============================================================================
 kysely 0.29.6
@@ -15738,13 +15341,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-leac 0.6.0
+leac 0.7.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/mxxii/leac
 In: Docker image: server
 
-LICENSE: see [S53] below.
+LICENSE: see [S71] below.
 
 ==============================================================================
 linkifyjs 4.3.3
@@ -15777,16 +15380,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ==============================================================================
-longest-streak 3.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/longest-streak
-In: Docker image: server
-
-license: see [S75] below.
-
-==============================================================================
-lucide-react 1.52.0
+lucide-react 1.82.0
 ==============================================================================
 Licence: ISC
 Homepage: https://lucide.dev
@@ -15838,15 +15432,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-==============================================================================
-markdown-table 3.0.4
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/markdown-table
-In: Docker image: server
-
-license: see [S67] below.
 
 ==============================================================================
 marked 17.0.6
@@ -15904,129 +15489,6 @@ Redistribution and use in source and binary forms, with or without modification,
 This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
 
 ==============================================================================
-mdast-util-find-and-replace 3.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-find-and-replace
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-from-markdown 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-from-markdown
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-gfm 3.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-gfm-autolink-literal 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm-autolink-literal
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-mdast-util-gfm-footnote 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm-footnote
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-gfm-strikethrough 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm-strikethrough
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-gfm-table 2.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm-table
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-mdast-util-gfm-task-list-item 2.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-gfm-task-list-item
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-mdast-util-phrasing 4.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-phrasing
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2017 Titus Wormer <tituswormer@gmail.com>
-Copyright (c) 2017 Victor Felder <victor@draft.li>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-mdast-util-to-markdown 2.2.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-to-markdown
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-mdast-util-to-string 4.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/mdast-util-to-string
-In: Docker image: server
-
-license: see [S62] below.
-
-==============================================================================
 microdiff 1.6.0
 ==============================================================================
 Licence: MIT
@@ -16059,243 +15521,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-micromark 4.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-core-commonmark 2.0.4
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-extension-gfm 3.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-micromark-extension-gfm-autolink-literal 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm-autolink-literal
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-micromark-extension-gfm-footnote 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm-footnote
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2021 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-micromark-extension-gfm-strikethrough 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm-strikethrough
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-micromark-extension-gfm-table 2.1.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm-table
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-extension-gfm-task-list-item 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark-extension-gfm-task-list-item
-In: Docker image: server
-
-license: see [S76] below.
-
-==============================================================================
-micromark-factory-destination 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-destination
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-factory-label 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-label
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-factory-space 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-space
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-factory-title 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-title
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-factory-whitespace 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-factory-whitespace
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-character 2.1.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-character
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-chunked 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-chunked
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-classify-character 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-classify-character
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-combine-extensions 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-combine-extensions
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-decode-numeric-character-reference 2.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-numeric-character-reference
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-decode-string 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-decode-string
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-html-tag-name 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-html-tag-name
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-normalize-identifier 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-normalize-identifier
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-resolve-all 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-resolve-all
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-micromark-util-subtokenize 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/micromark/micromark/tree/main/packages/micromark-util-subtokenize
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
 mimic-fn 2.1.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/sindresorhus/mimic-fn
 In: CLI
 
-license: see [S69] below.
+license: see [S66] below.
 
 ==============================================================================
 minimalistic-assert 1.0.1
@@ -16347,7 +15579,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-nanoid 3.3.19
+nanoid 3.3.20
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/ai/nanoid
@@ -16377,7 +15609,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-nanoid 5.1.16
+nanoid 5.1.16, 6.0.2
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/ai/nanoid
@@ -16487,7 +15719,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-nodemailer 10.4.0
+nodemailer 10.6.1
 ==============================================================================
 Licence: MIT-0
 Homepage: https://nodemailer.com/
@@ -16521,7 +15753,7 @@ Homepage: https://github.com/mcollina/on-exit-or-gc#readme
 Repository: https://github.com/mcollina/on-exit-or-gc
 In: Docker image: server
 
-LICENSE: see [S77] below.
+LICENSE: see [S72] below.
 
 ==============================================================================
 onetime 5.1.2
@@ -16540,7 +15772,7 @@ Homepage: https://openapi-ts.dev
 Repository: https://github.com/openapi-ts/openapi-typescript/tree/HEAD/packages/openapi-fetch
 In: Docker image: server; Docker image: web app; CLI
 
-LICENSE: see [S78] below.
+LICENSE: see [S73] below.
 
 ==============================================================================
 openapi-typescript-helpers 0.1.0
@@ -16550,7 +15782,7 @@ Homepage: https://openapi-ts.dev
 Repository: https://github.com/openapi-ts/openapi-typescript/tree/HEAD/packages/openapi-fetch
 In: Docker image: server; Docker image: web app; CLI
 
-LICENSE: see [S78] below.
+LICENSE: see [S73] below.
 
 ==============================================================================
 openapi3-ts 4.6.1
@@ -16590,55 +15822,16 @@ Homepage: https://github.com/marijnh/orderedmap#readme
 Repository: https://github.com/marijnh/orderedmap
 In: Docker image: web app
 
-LICENSE: see [S79] below.
+LICENSE: see [S74] below.
 
 ==============================================================================
-parse-ms 4.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/sindresorhus/parse-ms
-In: Docker image: server
-
-license: see [S61] below.
-
-==============================================================================
-parse5 7.3.0
-==============================================================================
-Licence: MIT
-Homepage: https://parse5.js.org
-Repository: https://github.com/inikulin/parse5
-In: Docker image: server
-
---- LICENSE ------------------------------------------------------------------
-
-Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-==============================================================================
-parseley 0.12.1
+parseley 0.13.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/mxxii/parseley
 In: Docker image: server
 
-LICENSE: see [S53] below.
+LICENSE: see [S71] below.
 
 ==============================================================================
 patch-console 2.0.0
@@ -16740,13 +15933,13 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-peberminta 0.9.0
+peberminta 0.10.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/mxxii/peberminta
 In: Docker image: server
 
-LICENSE: see [S53] below.
+LICENSE: see [S71] below.
 
 ==============================================================================
 pino 10.4.0
@@ -16831,7 +16024,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-pretty-ms 9.3.1
+pretty-ms 10.0.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/sindresorhus/pretty-ms
@@ -16872,38 +16065,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-property-information 7.2.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/property-information
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) Titus Wormer <mailto:tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
 prosemirror-changeset 2.4.4
 ==============================================================================
 Licence: MIT
@@ -16939,7 +16100,7 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-commands
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-dropcursor 1.8.4
@@ -16948,7 +16109,7 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-dropcursor
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-gapcursor 1.4.1
@@ -16957,7 +16118,7 @@ Licence: MIT
 Repository: https://github.com/prosemirror/prosemirror-gapcursor
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-history 1.5.1
@@ -16966,7 +16127,7 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-history
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-inputrules 1.5.1
@@ -16975,7 +16136,7 @@ Licence: MIT
 Repository: https://github.com/prosemirror/prosemirror-inputrules
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-keymap 1.2.3
@@ -16984,7 +16145,7 @@ Licence: MIT
 Repository: https://github.com/prosemirror/prosemirror-keymap
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-model 1.25.12
@@ -16993,7 +16154,7 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-model
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-schema-list 1.5.1
@@ -17002,7 +16163,7 @@ Licence: MIT
 Repository: https://github.com/prosemirror/prosemirror-schema-list
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-state 1.4.4
@@ -17011,7 +16172,7 @@ Licence: MIT
 Repository: https://github.com/prosemirror/prosemirror-state
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-tables 1.8.5
@@ -17049,7 +16210,7 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-transform
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
 
 ==============================================================================
 prosemirror-view 1.42.6
@@ -17058,7 +16219,42 @@ Licence: MIT
 Repository: https://code.haverbeke.berlin/prosemirror/prosemirror-view
 In: Docker image: web app
 
-LICENSE: see [S80] below.
+LICENSE: see [S75] below.
+
+==============================================================================
+proto-parser 0.0.9
+==============================================================================
+Licence: ISC
+Homepage: https://github.com/lancewuz/proto-parser
+In: Docker image: server
+
+The package ships no licence file. The licence section of its README and the standard
+text of its licence follow, with the copyright holder from the author field of its
+package.json.
+
+--- README.md (licence section) ----------------------------------------------
+
+## License
+
+[MIT](https://github.com/microsoft/vscode/blob/master/LICENSE.txt)
+
+--- ISC (standard text) ------------------------------------------------------
+
+ISC License
+
+Copyright (c) lancewuz
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ==============================================================================
 quick-format-unescaped 4.0.4
@@ -17102,7 +16298,7 @@ In: CLI
 license: see [S61] below.
 
 ==============================================================================
-react 19.3.0
+react 19.3.1
 ==============================================================================
 Licence: MIT
 Homepage: https://react.dev/
@@ -17112,7 +16308,7 @@ In: Docker image: server; Docker image: web app; CLI
 LICENSE: see [S31] below.
 
 ==============================================================================
-react-aria 3.52.1
+react-aria 3.53.1
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum
@@ -17121,7 +16317,7 @@ In: Docker image: web app
 LICENSE: see [S48] below.
 
 ==============================================================================
-react-aria-components 1.21.1
+react-aria-components 1.22.1
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum
@@ -17130,7 +16326,7 @@ In: Docker image: web app
 LICENSE: see [S48] below.
 
 ==============================================================================
-react-dom 19.3.0
+react-dom 19.3.1
 ==============================================================================
 Licence: MIT
 Homepage: https://react.dev/
@@ -17181,7 +16377,7 @@ In: CLI
 LICENSE: see [S31] below.
 
 ==============================================================================
-react-stately 3.50.0
+react-stately 3.51.0
 ==============================================================================
 Licence: Apache-2.0
 Repository: https://github.com/adobe/react-spectrum
@@ -17221,72 +16417,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-rehype-minify-whitespace 6.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/rehypejs/rehype-minify/tree/main/packages/rehype-minify-whitespace
-In: Docker image: server
-
-license: see [S73] below.
-
-==============================================================================
-rehype-parse 9.0.1
-==============================================================================
-Licence: MIT
-Homepage: https://github.com/rehypejs/rehype
-Repository: https://github.com/rehypejs/rehype/tree/main/packages/rehype-parse
-In: Docker image: server
-
-license: see [S73] below.
-
-==============================================================================
-rehype-remark 10.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/rehypejs/rehype-remark
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-rehype-sanitize 6.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/rehypejs/rehype-sanitize
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-remark-gfm 4.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/remarkjs/remark-gfm
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-remark-parse 11.0.0
-==============================================================================
-Licence: MIT
-Homepage: https://remark.js.org
-Repository: https://github.com/remarkjs/remark/tree/main/packages/remark-parse
-In: Docker image: server
-
-license: see [S81] below.
-
-==============================================================================
-remark-stringify 11.0.0
-==============================================================================
-Licence: MIT
-Homepage: https://remark.js.org
-Repository: https://github.com/remarkjs/remark/tree/main/packages/remark-stringify
-In: Docker image: server
-
-license: see [S81] below.
-
-==============================================================================
 restore-cursor 4.0.0
 ==============================================================================
 Licence: MIT
@@ -17296,7 +16426,7 @@ In: CLI
 license: see [S61] below.
 
 ==============================================================================
-rolldown 1.2.12, 1.2.19
+rolldown 1.3.4
 ==============================================================================
 Licence: MIT
 Homepage: https://rolldown.rs/
@@ -17367,7 +16497,7 @@ Licence: MIT
 Repository: https://github.com/h3js/rou3
 In: Docker image: server; Docker image: web app
 
-LICENSE: see [S64] below.
+LICENSE: see [S63] below.
 
 ==============================================================================
 safe-buffer 5.2.1
@@ -17452,7 +16582,7 @@ In: Docker image: server; Docker image: web app; CLI
 LICENSE: see [S31] below.
 
 ==============================================================================
-selderee 0.11.0
+selderee 0.12.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/mxxii/selderee
@@ -17493,7 +16623,7 @@ Homepage: https://github.com/lxsmnsyc/seroval/tree/main/packages/seroval
 Repository: https://github.com/lxsmnsyc/seroval
 In: Docker image: web app
 
-LICENSE: see [S82] below.
+LICENSE: see [S76] below.
 
 ==============================================================================
 seroval-plugins 1.6.8
@@ -17503,10 +16633,10 @@ Homepage: https://github.com/lxsmnsyc/seroval/tree/main/packages/plugins
 Repository: https://github.com/lxsmnsyc/seroval
 In: Docker image: web app
 
-LICENSE: see [S82] below.
+LICENSE: see [S76] below.
 
 ==============================================================================
-set-cookie-parser 3.1.0, 3.1.2
+set-cookie-parser 3.1.2, 4.0.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/nfriedly/set-cookie-parser
@@ -17573,7 +16703,7 @@ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ==============================================================================
-sisteransi 1.0.5
+sisteransi 2.0.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/terkelg/sisteransi
@@ -17624,7 +16754,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-smol-toml 1.9.0
+smol-toml 1.9.1
 ==============================================================================
 Licence: BSD-3-Clause
 Repository: https://github.com/squirrelchat/smol-toml
@@ -17690,15 +16820,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-space-separated-tokens 2.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/space-separated-tokens
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
 split2 4.2.0
 ==============================================================================
 Licence: ISC
@@ -17759,7 +16880,7 @@ Licence: MIT
 Repository: https://github.com/mscdex/streamsearch
 In: Docker image: server
 
-LICENSE: see [S63] below.
+LICENSE: see [S62] below.
 
 ==============================================================================
 string-byte-length 3.0.1
@@ -17769,7 +16890,7 @@ Homepage: https://www.github.com/ehmicky/string-byte-length
 Repository: https://github.com/ehmicky/string-byte-length
 In: Docker image: server
 
-LICENSE: see [S72] below.
+LICENSE: see [S69] below.
 
 ==============================================================================
 string-byte-slice 3.0.1
@@ -17779,7 +16900,7 @@ Homepage: https://www.github.com/ehmicky/string-byte-slice
 Repository: https://github.com/ehmicky/string-byte-slice
 In: Docker image: server
 
-LICENSE: see [S72] below.
+LICENSE: see [S69] below.
 
 ==============================================================================
 string-width 8.3.0
@@ -17800,7 +16921,7 @@ In: CLI
 license: see [S61] below.
 
 ==============================================================================
-strtok3 10.3.5
+strtok3 10.8.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/Borewit/strtok3
@@ -18071,7 +17192,7 @@ In: Docker image: server
    limitations under the License.
 
 ==============================================================================
-tabbable 6.5.0
+tabbable 6.5.2
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/focus-trap/tabbable#readme
@@ -18112,10 +17233,11 @@ In: Docker image: server; CLI
 license: see [S61] below.
 
 ==============================================================================
-tailwind-merge 3.5.0, 3.7.0
+tailwind-merge 3.7.1
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/dcastil/tailwind-merge
+Repository: https://github.com/dcastil/tailwind-merge/tree/HEAD/packages/tailwind-merge
 In: Docker image: server; Docker image: web app
 
 --- LICENSE.md ---------------------------------------------------------------
@@ -18143,7 +17265,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-tailwindcss 4.3.3
+tailwindcss 4.3.5
 ==============================================================================
 Licence: MIT
 Homepage: https://tailwindcss.com
@@ -18191,10 +17313,10 @@ Homepage: https://github.com/mcollina/thread-stream#readme
 Repository: https://github.com/mcollina/thread-stream
 In: Docker image: server
 
-LICENSE: see [S77] below.
+LICENSE: see [S72] below.
 
 ==============================================================================
-token-types 6.1.2
+token-types 6.1.2, 6.2.0
 ==============================================================================
 Licence: MIT
 Repository: https://github.com/Borewit/token-types
@@ -18213,46 +17335,6 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-trim-trailing-lines 2.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/trim-trailing-lines
-In: Docker image: server
-
-license: see [S75] below.
-
-==============================================================================
-trough 2.2.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/trough
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-==============================================================================
 truncate-json 3.0.1
 ==============================================================================
 Licence: MIT
@@ -18260,7 +17342,7 @@ Homepage: https://www.github.com/ehmicky/truncate-json
 Repository: https://github.com/ehmicky/truncate-json
 In: Docker image: server
 
-LICENSE: see [S72] below.
+LICENSE: see [S69] below.
 
 ==============================================================================
 tslib 2.8.1
@@ -18292,7 +17374,7 @@ Licence: (MIT OR CC0-1.0)
 Repository: https://github.com/sindresorhus/type-fest
 In: Docker image: server; CLI
 
-license-cc0: see [S71] below.
+license-cc0: see [S68] below.
 
 license-mit: see [S61] below.
 
@@ -18306,7 +17388,7 @@ In: Docker image: server
 license: see [S61] below.
 
 ==============================================================================
-unhead 2.1.17
+unhead 3.5.4
 ==============================================================================
 Licence: MIT
 Homepage: https://unhead.unjs.io
@@ -18314,93 +17396,6 @@ Repository: https://github.com/unjs/unhead/tree/HEAD/packages/unhead
 In: Docker image: server
 
 LICENSE: see [S57] below.
-
-==============================================================================
-unified 11.0.5
-==============================================================================
-Licence: MIT
-Homepage: https://unifiedjs.com
-Repository: https://github.com/unifiedjs/unified
-In: Docker image: server
-
-license: see [S83] below.
-
-==============================================================================
-unist-util-find-after 5.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-find-after
-In: Docker image: server
-
-license: see [S62] below.
-
-==============================================================================
-unist-util-is 6.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-is
-In: Docker image: server
-
---- license ------------------------------------------------------------------
-
-(The MIT license)
-
-Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-unist-util-position 5.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-position
-In: Docker image: server
-
-license: see [S62] below.
-
-==============================================================================
-unist-util-stringify-position 4.0.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-stringify-position
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-unist-util-visit 5.1.0
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-visit
-In: Docker image: server
-
-license: see [S62] below.
-
-==============================================================================
-unist-util-visit-parents 6.0.2
-==============================================================================
-Licence: MIT
-Repository: https://github.com/syntax-tree/unist-util-visit-parents
-In: Docker image: server
-
-license: see [S66] below.
 
 ==============================================================================
 use-sync-external-store 1.7.0
@@ -18412,34 +17407,7 @@ In: Docker image: web app
 LICENSE: see [S31] below.
 
 ==============================================================================
-vfile 6.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/vfile/vfile
-In: Docker image: server
-
-license: see [S83] below.
-
-==============================================================================
-vfile-location 5.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/vfile/vfile-location
-In: Docker image: server
-
-license: see [S66] below.
-
-==============================================================================
-vfile-message 4.0.3
-==============================================================================
-Licence: MIT
-Repository: https://github.com/vfile/vfile-message
-In: Docker image: server
-
-license: see [S67] below.
-
-==============================================================================
-vite 8.3.6
+vite 8.4.0
 ==============================================================================
 Licence: MIT
 Homepage: https://vite.dev
@@ -18771,6 +17739,33 @@ Repository: https://github.com/cacjs/cac
 > The MIT License (MIT)
 >
 > Copyright (c) EGOIST <0x142857@gmail.com> (https://github.com/egoist)
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.
+>
+> ---
+>
+> src/mri.ts is forked from mri (https://github.com/lukeed/mri),
+> distributed under the following license:
+>
+> The MIT License (MIT)
+>
+> Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 >
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal
@@ -20566,7 +19561,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-vue 3.5.43
+vue 3.5.46
 ==============================================================================
 Licence: MIT
 Homepage: https://vuejs.org/
@@ -20576,38 +19571,7 @@ In: Docker image: server
 LICENSE: see [S58] below.
 
 ==============================================================================
-vue-demi 0.14.10
-==============================================================================
-Licence: MIT
-Repository: https://github.com/antfu/vue-demi
-In: Docker image: server
-
---- LICENSE ------------------------------------------------------------------
-
-MIT License
-
-Copyright (c) 2020-present, Anthony Fu
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-==============================================================================
-vue-sonner 1.3.2
+vue-sonner 2.0.9
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/xiaoluoboding/vue-sonner
@@ -20645,16 +19609,7 @@ Homepage: https://github.com/marijnh/w3c-keyname#readme
 Repository: https://github.com/marijnh/w3c-keyname
 In: Docker image: server; Docker image: web app
 
-LICENSE: see [S79] below.
-
-==============================================================================
-web-namespaces 2.0.1
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/web-namespaces
-In: Docker image: server
-
-license: see [S66] below.
+LICENSE: see [S74] below.
 
 ==============================================================================
 web-push 3.6.7
@@ -21067,7 +20022,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 workbox-expiration 7.4.1
@@ -21077,7 +20032,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 workbox-precaching 7.4.1
@@ -21087,7 +20042,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 workbox-routing 7.4.1
@@ -21097,7 +20052,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 workbox-strategies 7.4.1
@@ -21107,7 +20062,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 workbox-window 7.4.1
@@ -21117,7 +20072,7 @@ Homepage: https://github.com/GoogleChrome/workbox
 Repository: https://github.com/googlechrome/workbox
 In: Docker image: web app
 
-LICENSE: see [S84] below.
+LICENSE: see [S77] below.
 
 ==============================================================================
 wrap-ansi 10.0.2
@@ -21220,7 +20175,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-zustand 5.0.15
+zustand 5.1.0
 ==============================================================================
 Licence: MIT
 Homepage: https://github.com/pmndrs/zustand
@@ -21249,15 +20204,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-==============================================================================
-zwitch 2.0.4
-==============================================================================
-Licence: MIT
-Repository: https://github.com/wooorm/zwitch
-In: Docker image: server
-
-license: see [S66] below.
 
 ==============================================================================
 SHARED LICENCE TEXTS
@@ -22818,7 +21764,7 @@ for these implementations of WebM shall terminate as of the date such
 litigation is filed.
 
 ------------------------------------------------------------------------------
-[S8] used by uSockets (Bun), uWebSockets (Bun), @ai-sdk/provider, @ai-sdk/provider-utils, @ai-sdk/vue and 7 more
+[S8] used by uSockets (Bun), uWebSockets (Bun), @ai-sdk/provider, @ai-sdk/provider-utils, @ai-sdk/vue and 6 more
 ------------------------------------------------------------------------------
 
                                  Apache License
@@ -25141,7 +24087,7 @@ CC-BY-4.0. See https://creativecommons.org/licenses/by/4.0/legalcode for
 the full license text.
 
 ------------------------------------------------------------------------------
-[S51] used by @scalar/agent-chat, @scalar/api-client, @scalar/asyncapi-upgrader, @scalar/blocks, @scalar/client-side-rendering and 18 more
+[S51] used by @scalar/agent-chat, @scalar/api-client, @scalar/asyncapi-to-markdown, @scalar/asyncapi-upgrader, @scalar/blocks and 20 more
 ------------------------------------------------------------------------------
 
 MIT License
@@ -25193,12 +24139,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S53] used by @selderee/plugin-htmlparser2, leac, parseley, peberminta, selderee
+[S53] used by @selderee/plugin-htmlparser2, selderee
 ------------------------------------------------------------------------------
 
 MIT License
 
-Copyright (c) 2021-2022 KillyMXI <killy@mxii.eu.org>
+Copyright (c) 2021-2026 KillyMXI <killy@mxii.eu.org>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25402,7 +24348,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S61] used by ansi-escapes, ansi-regex, ansi-styles, auto-bind, chalk and 24 more
+[S61] used by ansi-escapes, ansi-regex, ansi-styles, auto-bind, chalk and 21 more
 ------------------------------------------------------------------------------
 
 MIT License
@@ -25416,34 +24362,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S62] used by bail, ccount, mdast-util-to-string, unist-util-find-after, unist-util-position and 1 more
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S63] used by busboy, streamsearch
+[S62] used by busboy, streamsearch
 ------------------------------------------------------------------------------
 
 Copyright Brian White. All rights reserved.
@@ -25467,7 +24386,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S64] used by citty, defu, rou3
+[S63] used by citty, defu, rou3
 ------------------------------------------------------------------------------
 
 MIT License
@@ -25493,7 +24412,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S65] used by class-variance-authority, cva
+[S64] used by class-variance-authority, cva
 ------------------------------------------------------------------------------
 
                                  Apache License
@@ -25688,61 +24607,7 @@ SOFTWARE.
    limitations under the License.
 
 ------------------------------------------------------------------------------
-[S66] used by comma-separated-tokens, hast-util-embedded, hast-util-has-property, hast-util-is-element, hast-util-parse-selector and 9 more
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S67] used by decode-named-character-reference, hast-util-from-parse5, hast-util-sanitize, hastscript, markdown-table and 27 more
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S68] used by domelementtype, domhandler, domutils, entities
+[S65] used by domelementtype, domhandler, domutils, entities
 ------------------------------------------------------------------------------
 
 Copyright (c) Felix Böhm
@@ -25758,7 +24623,7 @@ THIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRE
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------------
-[S69] used by escape-string-regexp, mimic-fn
+[S66] used by escape-string-regexp, mimic-fn
 ------------------------------------------------------------------------------
 
 MIT License
@@ -25772,7 +24637,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S70] used by fast-string-truncated-width, fast-string-width
+[S67] used by fast-string-truncated-width, fast-string-width
 ------------------------------------------------------------------------------
 
 The MIT License (MIT)
@@ -25798,7 +24663,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S71] used by fractional-indexing, type-fest
+[S68] used by fractional-indexing, type-fest
 ------------------------------------------------------------------------------
 
 Creative Commons Legal Code
@@ -25924,7 +24789,7 @@ express Statement of Purpose.
     this CC0 or use of the Work.
 
 ------------------------------------------------------------------------------
-[S72] used by guess-json-indent, string-byte-length, string-byte-slice, truncate-json
+[S69] used by guess-json-indent, string-byte-length, string-byte-slice, truncate-json
 ------------------------------------------------------------------------------
 
 Copyright © 2025 ehmicky
@@ -25947,33 +24812,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S73] used by hast-util-is-body-ok-link, rehype-minify-whitespace, rehype-parse
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) Titus Wormer
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S74] used by jwa, jws
+[S70] used by jwa, jws
 ------------------------------------------------------------------------------
 
 Copyright (c) 2013 Brian J. Brennan
@@ -25995,61 +24834,33 @@ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TOR
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S75] used by longest-streak, trim-trailing-lines
+[S71] used by leac, parseley, peberminta
 ------------------------------------------------------------------------------
 
-(The MIT License)
+MIT License
 
-Copyright (c) 2015 Titus Wormer <mailto:tituswormer@gmail.com>
+Copyright (c) 2021-2025 KillyMXI <killy@mxii.eu.org>
 
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S76] used by mdast-util-gfm-autolink-literal, mdast-util-gfm-table, mdast-util-gfm-task-list-item, micromark-extension-gfm, micromark-extension-gfm-autolink-literal and 2 more
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2020 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S77] used by on-exit-leak-free, thread-stream
+[S72] used by on-exit-leak-free, thread-stream
 ------------------------------------------------------------------------------
 
 MIT License
@@ -26075,7 +24886,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S78] used by openapi-fetch, openapi-typescript-helpers
+[S73] used by openapi-fetch, openapi-typescript-helpers
 ------------------------------------------------------------------------------
 
 MIT License
@@ -26101,7 +24912,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S79] used by orderedmap, w3c-keyname
+[S74] used by orderedmap, w3c-keyname
 ------------------------------------------------------------------------------
 
 Copyright (C) 2016 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
@@ -26125,7 +24936,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S80] used by prosemirror-commands, prosemirror-dropcursor, prosemirror-gapcursor, prosemirror-history, prosemirror-inputrules and 6 more
+[S75] used by prosemirror-commands, prosemirror-dropcursor, prosemirror-gapcursor, prosemirror-history, prosemirror-inputrules and 6 more
 ------------------------------------------------------------------------------
 
 Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
@@ -26149,33 +24960,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S81] used by remark-parse, remark-stringify
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2014 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S82] used by seroval, seroval-plugins
+[S76] used by seroval, seroval-plugins
 ------------------------------------------------------------------------------
 
 MIT License Copyright (c) 2025 Alexis Munsayac <alexis.munsayac@gmail.com>
@@ -26187,33 +24972,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-[S83] used by unified, vfile
-------------------------------------------------------------------------------
-
-(The MIT License)
-
-Copyright (c) 2015 Titus Wormer <tituswormer@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-------------------------------------------------------------------------------
-[S84] used by workbox-core, workbox-expiration, workbox-precaching, workbox-routing, workbox-strategies and 1 more
+[S77] used by workbox-core, workbox-expiration, workbox-precaching, workbox-routing, workbox-strategies and 1 more
 ------------------------------------------------------------------------------
 
 Copyright 2018 Google LLC

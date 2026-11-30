@@ -240,7 +240,7 @@ function GuideNav({
               <li key={page.slug}>
                 <AriaLink
                   href={paths.helpPage(page.slug)}
-                  aria-current={active ? 'page' : undefined}
+                  {...(active ? { 'aria-current': 'page' as const } : {})}
                   className={cn(
                     linkClass,
                     'flex min-h-control cursor-default items-center px-3 py-1 text-sm',

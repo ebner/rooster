@@ -16,11 +16,17 @@
     "formatter": { "quoteStyle": "single", "semicolons": "always", "trailingCommas": "all" }
   },
   "css": { "parser": { "tailwindDirectives": true } },
+  "markdown": { "formatter": { "enabled": false } },
+  "yaml": { "formatter": { "enabled": false } },
   "linter": {
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "style": { "noDefaultExport": "error", "useImportType": "error" },
+      "style": {
+        "noDefaultExport": "error",
+        "useImportType": "error",
+        "noDescendingSpecificity": "off"
+      },
       "suspicious": { "noConsole": { "level": "error", "options": { "allow": ["error", "warn"] } } }
     }
   },
