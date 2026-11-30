@@ -22,11 +22,11 @@ En uppgift kan ha högst fem påminnelser från dig.
 
 Vilket tal som helst fungerar (`!90m`, `!2h`, `!3d`). Koden markeras som ett datum och tas bort när du trycker på Enter. Den kräver ett förfallodatum, så kombinera den med ett: `Skicka offerten fre 14:00 !1h`. Ett vanligt utropstecken är bara text, så *Kör!* förblir som det är.
 
-**I datumväljaren** väljer du **Påminnelse** (Alt+R). Där ser du uppgiftens påminnelser som etiketter (till exempel *1 tim före · fre 13:00*) och förval: **Vid förfallotiden** (uppgifter med klockslag), **15 min före**, **1 timme före**, **1 dag före**, **Samma dag kl. 09:00** (uppgifter utan klockslag) och **Anpassa…**, där du skriver en tid före, som `2h` eller `3d`, eller en tidpunkt, som `fre 14:00`. Väljaren stannar öppen medan du lägger till påminnelser; Esc eller ett klick utanför stänger den.
+**I datumväljaren** väljer du **Påminnelser** (Alt+R); raden visar din nästa påminnelse. Där ser du uppgiftens påminnelser som etiketter (till exempel *1 tim före · fre 13:00*) och förval: **Vid förfallotiden** (uppgifter med klockslag), **15 min före**, **1 timme före**, **1 dag före**, **Samma dag kl. 09:00** (uppgifter utan klockslag) och **Anpassa…**, där du skriver en tid före, som `2h` eller `3d`, eller en tidpunkt, som `fre 14:00`. Väljaren stannar öppen medan du lägger till påminnelser; Esc eller ett klick utanför stänger den.
 
-![Påminnelser i datumväljaren](../../screenshots/date-picker.desktop.light.png)
+![Delen Påminnelser i datumväljaren](../../screenshots/date-picker-reminders.desktop.light.png)
 
-**I detaljpanelen** visar raden **Påminnelser** under förfallodatumet när varje påminnelse kommer, och där finns **Lägg till påminnelse**.
+**I detaljpanelen** visar raden **Påminnelser** under förfallodatumet när varje påminnelse kommer, och där finns **Lägg till påminnelse**, som öppnar samma del för sig.
 
 Ta bort en påminnelse genom att ta bort dess etikett.
 

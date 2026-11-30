@@ -63,9 +63,15 @@ export function quickDateForEvent(event: ChordEvent): QuickDate | undefined {
   return quickDates.find((q) => q.code === event.code);
 }
 
-/** Alt+R (02 §7, P10): the picker's reminder section, matched by `event.code` like the chips. */
+const altOnly = (event: ChordEvent, code: string) =>
+  event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.code === code;
+
+/** Alt+R (02 §7, P10): the picker's Reminders panel, matched by `event.code` like the chips. */
 export function reminderChord(event: ChordEvent): boolean {
-  return (
-    event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.code === 'KeyR'
-  );
+  return altOnly(event, 'KeyR');
+}
+
+/** Alt+P (02 §7, ADR 0077): the picker's Repeat panel. */
+export function repeatChord(event: ChordEvent): boolean {
+  return altOnly(event, 'KeyP');
 }

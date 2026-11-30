@@ -41,7 +41,7 @@ This checklist is the part a machine can't judge: what a screen reader actually 
 5. `Ctrl+Z`. → "Undone: …", and the row is "not completed" again.
 6. `Ctrl+↓` moves the task. Its new position is announced once the list settles, and focus stays on the task.
 7. Drag handle by keyboard: Tab to "Move Call Bob, Drag handle", `Space`. → "Picked up Call Bob. Position x of y in Prio." Then `↓`. → "Call Bob is at position …". `Space` → "Moved to Prio, position …". `Esc` instead → "Drop cancelled."
-8. `D` on a row. → A "Due date" dialog, with focus in "Type a date". `Alt+R` opens Reminders and `Esc` closes the dialog, returning focus to the row.
+8. `D` on a row. → A "Due date" dialog, with focus in "Type a date". `Tab` reaches the "Repeat" and "Reminders" buttons, which read their value ("Weekly on Wednesday", the next reminder). `Alt+P` opens the Repeat panel: focus on the current preset, read as a checked menu item; `↓` moves without saving, `Enter` saves and closes. `Alt+R` opens Reminders, and `Alt+R` again returns to the "Reminders" button. `Esc` closes the dialog, returning focus to the row. In the pane, "Repeat" opens a "Repeat" dialog with only the presets.
 9. `Delete` on a row. → "Task deleted" with Undo. `Ctrl+Z` brings the task back.
 
 ## 4. Detail pane, palette, inbox, settings (VoiceOver macOS, NVDA)

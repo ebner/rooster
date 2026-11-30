@@ -136,7 +136,9 @@ test('FR-REC-4 deleting a repeating task asks; "this task" keeps the series', as
   expect((await myList(page, orgId)).tasks.some((t) => t.title === 'Morning standup')).toBe(false);
 });
 
-test('the picker: Repeat presets and Alt+R reminders; the pane lists them', async ({ page }) => {
+test('the picker: Alt+R reminders and Repeat presets as panels; the pane lists them', async ({
+  page,
+}) => {
   const { orgId, home } = await signInPersonal(page, 'rec.picker');
   const today = await todayOf(page);
   await createTask(page, orgId, { title: 'Pay the rent', dueDate: addDays(today, 3) });
@@ -145,17 +147,22 @@ test('the picker: Repeat presets and Alt+R reminders; the pane lists them', asyn
   await page.keyboard.press('d');
   const dialog = page.getByRole('dialog', { name: 'Due date' });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('button', { name: 'Repeat' }).click();
-  await dialog.getByText(/^Monthly on the /).click();
+  // ADR 0077: Alt+R swaps the date page for the Reminders panel; adding keeps it open.
   await page.keyboard.press('Alt+r');
   const reminders = dialog.getByTestId('reminder-section');
   await expect(reminders).toBeVisible();
+  await expect(dialog.getByTestId('date-page')).toBeHidden();
   await reminders.getByRole('button', { name: '1 day before' }).click();
   await expect(reminders.getByTestId('reminder-chip')).toContainText('1 day before');
-  if (shots) await page.screenshot({ path: `${shots}/1440-picker-repeat-reminders.png` });
-  // Enter in the date input commits the repeat with the date. Repeating from a later day, the
-  // task waits in Upcoming until then (ADR 0068).
-  await dialog.getByRole('textbox', { name: 'Type a date' }).press('Enter');
+  if (shots) await page.screenshot({ path: `${shots}/1440-picker-reminders.png` });
+  // Back to the date page, then the Repeat row: a preset is saved at once and closes the picker.
+  // Repeating from a later day, the task waits in Recurring until then (ADR 0068).
+  await page.keyboard.press('Alt+r');
+  await expect(dialog.getByRole('button', { name: 'Reminders' })).toBeFocused();
+  await dialog.getByRole('button', { name: 'Repeat' }).click();
+  await expect(dialog.getByRole('menuitemradio').first()).toBeFocused();
+  if (shots) await page.screenshot({ path: `${shots}/1440-picker-repeat.png` });
+  await dialog.getByRole('menuitemradio', { name: /^Monthly on the / }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByText(/^“Pay the rent” is in Recurring until /)).toBeVisible();
   await page.getByTestId('upcoming-header').getByRole('heading', { name: 'Recurring' }).click();
@@ -172,6 +179,15 @@ test('the picker: Repeat presets and Alt+R reminders; the pane lists them', asyn
     '1 day before',
   );
   if (shots) await pane.screenshot({ path: `${shots}/1440-pane-repeat-reminders.png` });
+  // The pane's Repeat line opens the panel on its own: no calendar, no way back.
+  await pane.getByTestId('pane-repeat').click();
+  const repeat = page.getByRole('dialog', { name: 'Repeat' });
+  await expect(repeat.getByRole('menuitemradio', { name: /^Monthly on the / })).toBeFocused();
+  await expect(repeat.getByRole('grid')).toHaveCount(0);
+  await expect(repeat.getByRole('button', { name: 'Back to the date' })).toHaveCount(0);
+  await repeat.getByRole('button', { name: 'Stop repeating' }).click();
+  await expect(repeat).toHaveCount(0);
+  await expect(pane.getByTestId('pane-repeat')).toContainText('Doesn’t repeat');
 });
 
 test('AC-10.4 the `!1h` token sets a reminder; the bell is only its owner’s', async ({

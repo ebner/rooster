@@ -256,6 +256,7 @@
     "lightboxClose": "Close the image",
     "toggleRead": "Mark as read or unread",
     "markAllRead": "Mark all read",
+    "dateRepeat": "Repeat",
     "dateReminder": "Reminders"
   },
   "dev": {

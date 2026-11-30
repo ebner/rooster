@@ -25,7 +25,7 @@ Tidszon, veckans första dag, datumformat och tidsformat ställer du in under In
 
 Klicka i datumcellen, eller tryck på **D** (eller **Tab+D** medan du redigerar), för att öppna datumväljaren.
 
-![Datumväljaren med Upprepa och Påminnelser](../../screenshots/date-picker.desktop.light.png)
+![Datumväljaren](../../screenshots/date-picker.desktop.light.png)
 
 1. **Skriv ett datum** i rutan överst. Under rutan ser du vad du får, eller *Det förstod jag inte*. Tryck på Enter för att välja det.
 2. Eller använd ett snabbval: **Idag** (Alt+T), **Imorgon** (Alt+M), **Nästa vecka** (Alt+W), **I helgen** (Alt+E) eller **Inget datum** (Alt+0). På Mac är Alt ⌥.
@@ -35,8 +35,10 @@ När du väljer ett datum stängs väljaren direkt. Under kalendern finns:
 
 - **Tid**, som lägger till ett klockslag med förslag var 15:e minut.
 - **Startdatum**, som gör kalendern till ett intervall: välj först startdatum, sedan förfallodatum. Du kan också skriva ett intervall, som `10–12 okt`. Startdatumet kan inte ligga efter förfallodatumet.
-- **Upprepa**, som gör uppgiften återkommande (se nedan).
-- **Påminnelse** (Alt+R), som lägger till påminnelser ([Påminnelser](./reminders.md)).
+- **Upprepa** (Alt+P), som visar hur uppgiften upprepas och öppnar delen Upprepa (se nedan).
+- **Påminnelser** (Alt+R), som visar din nästa påminnelse och öppnar delen Påminnelser ([Påminnelser](./reminders.md)).
+
+En sådan del tar kalenderns plats i väljaren. **‹**, eller samma tangent igen, tar dig tillbaka till datumet.
 
 Så länge Tid eller Startdatum är öppet stannar väljaren kvar tills du trycker på Enter eller klickar utanför. Esc stänger utan att ändra något.
 
@@ -79,8 +81,11 @@ En återkommande uppgift skapar nästa uppgift i serien när du markerar den som
 
 ### Ställ in upprepning
 
-- I datumväljaren eller på raden **Upprepa** i panelen väljer du ett förval: varje dag, varje vardag, varje vecka på förfallodagens veckodag, varje månad på samma dag eller varje år på samma datum.
-- Välj **Anpassa…** för allt annat: var N:e dag, vecka, månad eller år; valda veckodagar; en dag i månaden eller den första, andra, tredje, fjärde eller sista veckodagen; **Räkna från när den blir klar**; och när serien **Slutar**: **Aldrig**, **Ett visst datum** eller **Efter ett antal gånger**.
+- Välj **Upprepa** (Alt+P) i datumväljaren, eller klicka på raden **Upprepa** i detaljpanelen. Välj sedan ett förval: varje dag, varje vardag, varje vecka på förfallodagens veckodag, varje månad på samma dag eller varje år på samma datum. Det sparas direkt. Saknar uppgiften förfallodatum får den den första dag från och med idag som passar.
+- Välj **Anpassa…** för allt annat: var N:e dag, vecka, månad eller år; valda veckodagar; en dag i månaden eller den första, andra, tredje, fjärde eller sista veckodagen; **Räkna från när den blir klar**; och när serien **Slutar**: **Aldrig**, **Ett visst datum** eller **Efter ett antal gånger**. Tryck på **Klar** för att spara (ett klick utanför sparar också; Esc gör det inte).
+
+![Delen Upprepa i datumväljaren](../../screenshots/date-picker-repeat.desktop.light.png)
+
 - Eller skriv det sist i namnet:
 
 | Svenska | Engelska |
@@ -113,5 +118,5 @@ Idag och Kommande 7 dagar går efter datum, så där syns en återkommande uppgi
 
 ### Avsluta eller ta bort
 
-- Ta bort upprepningen med **Sluta upprepa**, eller ta bort förfallodatumet: båda avslutar serien.
+- Ta bort upprepningen med **Sluta upprepa** (krysset överst i delen Upprepa), eller ta bort förfallodatumet: båda avslutar serien.
 - När du tar bort en återkommande uppgift får du välja. **Ta bort den här uppgiften** tar bara bort den här, och serien fortsätter med nästa datum. **Ta bort den här och kommande** tar bort den och avslutar serien.

@@ -273,6 +273,8 @@ See 02 §7.
   - Range in-between: `--color-bg-selected` (amber-50) fill.
   - Weekend columns: muted text.
 - Quick chips are buttons in `secondary` size `sm`, with the key hint in `Kbd`.
+- Summary rows (ADR 0077): full width, `h-control`, `rounded-sm`, hover `bg-subtle`: a 16 px icon in `text-muted`, the label in `text-sm` `text-text`, the value right-aligned in `text-sm` `text-secondary` (truncated), the `Kbd` hint and a 16 px chevron in `icon-subtle`.
+- A panel's header: an `IconButton` "‹" (absent when the panel is opened on its own), the name in `text-sm` 500, and the panel's action at the end. The Repeat presets are an inline `Menu` with the check on the current item.
 
 ### 3.5 Buttons
 

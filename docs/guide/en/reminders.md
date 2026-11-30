@@ -22,11 +22,11 @@ A task can have up to five of your reminders.
 
 Any number works (`!90m`, `!2h`, `!3d`). The token is highlighted like a date and removed when you press Enter. It needs a due date, so combine it with one: `Send the quote fri 14:00 !1h`. A plain exclamation mark is just text, so *Ship it!* stays as it is.
 
-**In the date picker,** choose **Reminder** (Alt+R). The section lists the task's reminders as chips (for example *1 h before · Fri 13:00*) and offers presets: **At due time** (tasks with a time), **15 min before**, **1 hour before**, **1 day before**, **On the day at 09:00** (tasks without a time) and **Custom…**, where you type an offset like `2h` or `3d`, or a moment like `fri 14:00`. The picker stays open while you add reminders; Esc or a click outside closes it.
+**In the date picker,** choose **Reminders** (Alt+R); the row shows your next reminder. The panel lists the task's reminders as chips (for example *1 h before · Fri 13:00*) and offers presets: **At due time** (tasks with a time), **15 min before**, **1 hour before**, **1 day before**, **On the day at 09:00** (tasks without a time) and **Custom…**, where you type an offset like `2h` or `3d`, or a moment like `fri 14:00`. The picker stays open while you add reminders; Esc or a click outside closes it.
 
-![The date picker's Reminders section](../../screenshots/date-picker.desktop.light.png)
+![The Reminders panel of the date picker](../../screenshots/date-picker-reminders.desktop.light.png)
 
-**In the detail pane,** the **Reminders** line under the due date shows when each reminder will go off, with **Add reminder**.
+**In the detail pane,** the **Reminders** line under the due date shows when each reminder will go off, with **Add reminder**, which opens the same panel on its own.
 
 To remove a reminder, remove its chip.
 

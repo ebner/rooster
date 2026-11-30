@@ -137,6 +137,7 @@ Every keyboard shortcut in rooster. Press ? in the app to see them at any time; 
 | Next week | <kbd>⌥W</kbd> | <kbd>Alt+W</kbd> |
 | Weekend | <kbd>⌥E</kbd> | <kbd>Alt+E</kbd> |
 | No date | <kbd>⌥0</kbd> | <kbd>Alt+0</kbd> |
+| Repeat | <kbd>⌥P</kbd> | <kbd>Alt+P</kbd> |
 | Reminders | <kbd>⌥R</kbd> | <kbd>Alt+R</kbd> |
 
 ## Inbox

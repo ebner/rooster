@@ -51,28 +51,10 @@ test('desktop screens', async ({ page, demo, request }, testInfo) => {
     await page.keyboard.press('Escape');
   });
 
-  await run.take('date-picker', async () => {
-    // The open popover with Repeat and Reminders is taller than 900 px: a tall window, and the
-    // picture cropped to the row and the popover.
-    await page.setViewportSize({ width: 1440, height: 1600 });
-    await reset(page, `${org}/my`);
-    await row(page, 'Send invoices for September').locator('[data-focus-target]').focus();
-    await page.keyboard.press('d');
+  // ADR 0077: the date page with its Repeat and Reminders rows, then each panel. Each picture is
+  // cropped to the row and the popover.
+  const pickerShot = async (name: string) => {
     const dialog = page.getByRole('dialog', { name: 'Due date' });
-    await expect(dialog).toBeVisible();
-    // As a user would: pick a repeat preset, then open the reminders (Alt+R). Esc afterwards
-    // leaves the task unchanged.
-    await dialog.getByRole('button', { name: 'Repeat' }).click();
-    await dialog
-      .getByText(/^Weekly on /)
-      .first()
-      .click();
-    // A task that has reminders opens with them shown; Alt+R would close them again.
-    await page.waitForTimeout(300);
-    if (!(await dialog.getByTestId('reminder-section').isVisible())) {
-      await page.keyboard.press('Alt+r');
-    }
-    await expect(dialog.getByTestId('reminder-section')).toBeVisible();
     await page.waitForTimeout(300);
     const a = await row(page, 'Send invoices for September').boundingBox();
     const b = await dialog.boundingBox();
@@ -80,7 +62,7 @@ test('desktop screens', async ({ page, demo, request }, testInfo) => {
     const pad = 24;
     const x = Math.max(0, Math.min(a.x, b.x) - pad);
     const y = Math.max(0, Math.min(a.y, b.y) - pad);
-    await shot(page, testInfo, 'date-picker', {
+    await shot(page, testInfo, name, {
       clip: {
         x,
         y,
@@ -88,6 +70,41 @@ test('desktop screens', async ({ page, demo, request }, testInfo) => {
         height: Math.max(a.y + a.height, b.y + b.height) + pad - y,
       },
     });
+  };
+  const openPicker = async () => {
+    await page.setViewportSize({ width: 1440, height: 1200 });
+    await reset(page, `${org}/my`);
+    await row(page, 'Send invoices for September').locator('[data-focus-target]').focus();
+    await page.keyboard.press('d');
+    const dialog = page.getByRole('dialog', { name: 'Due date' });
+    await expect(dialog).toBeVisible();
+    // The Reminders row names the next reminder once the row's data has it.
+    await expect(dialog.getByTestId('reminder-row')).toContainText(/\d/);
+    return dialog;
+  };
+
+  await run.take('date-picker', async () => {
+    await openPicker();
+    await pickerShot('date-picker');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 1440, height: 900 });
+  });
+
+  await run.take('date-picker-repeat', async () => {
+    const dialog = await openPicker();
+    await dialog.getByTestId('repeat-row').click();
+    // The focus ring would sit on the first preset: hover the one a user would pick instead.
+    await dialog.getByRole('menuitemradio', { name: /^Monthly on the / }).hover();
+    await pickerShot('date-picker-repeat');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 1440, height: 900 });
+  });
+
+  await run.take('date-picker-reminders', async () => {
+    const dialog = await openPicker();
+    await page.keyboard.press('Alt+r');
+    await expect(dialog.getByTestId('reminder-chip').first()).toBeVisible();
+    await pickerShot('date-picker-reminders');
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width: 1440, height: 900 });
   });

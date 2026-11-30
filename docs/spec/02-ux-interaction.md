@@ -276,16 +276,18 @@ The **cheat sheet** (`?`) is generated from the same keymap registry that dispat
   1. A text input with autofocus and the placeholder "Type a date… (e.g. fri, next week, 12 oct)". A live preview below it reads "→ Fri, Oct 10" or "Can't understand that".
   2. Quick chips: Today · Tomorrow · Next week · Weekend · No date. Each chip has the hint **Alt+T, Alt+M, Alt+W, Alt+E, Alt+0** (⌥ on macOS, matched by `event.code`). Plain letters always go to the text input.
   3. A month calendar with ←/→ month navigation. Today is ringed and the selected date is filled with the accent. Arrow keys move the day when the calendar has focus. The week starts on the user's setting.
-  4. Footer toggles: "+ Time" (reveals an HH:MM input with 15-minute suggestions), "+ Start date" (switches the calendar to range mode), and (P10) "↻ Repeat" (presets plus Custom) and "🔔 Reminder" (**Alt+R**).
-  5. (P10, FR-REM) **Reminder section:** the task's reminders as removable chips ("1 h before · Fri 13:00"), then presets: *At due time* (timed tasks), *15 min before*, *1 hour before*, *1 day before*, *On the day at 09:00* (all-day tasks; the user's default reminder time), and *Custom…* (an offset, or a date and time). The input also accepts the title tokens (`15m`, `1h`, `1d`, `due`) and phrases like "fri 14:00". Without a due date only absolute reminders are offered. Choosing a reminder keeps the popover open, like the Time sub-mode; Esc or a click outside closes it.
+  4. Footer toggles: "+ Time" (reveals an HH:MM input with 15-minute suggestions) and "+ Start date" (switches the calendar to range mode).
+  5. (P10, ADR 0077) Two always-visible **summary rows**: "↻ Repeat" with the rule ("Weekly on Wednesday", **Alt+P**) and "🔔 Reminders" with the next pending reminder ("Tomorrow 15:00", **Alt+R**), each ending in a chevron. A row or its chord swaps the date page for that **panel** at the same width; the panel's header has "‹" (back), its name and, on Repeat, "Stop repeating". The chord again, or "‹", goes back to the date page, whose draft is kept. Focus moves to the panel's first control and back to the row.
+  6. (P10) **Repeat panel:** the presets for the due date (FR-REC-1) as a single-choice menu with a check on the current one, then *Custom…*. Choosing a preset saves it with the date at once and closes the popover; without a date it also sets the first occurrence. *Custom…* opens the editor (interval and unit, weekdays, day of the month or nth/last weekday, Count from completion, Ends); its changes are a draft saved by **Done** or a click outside. *Stop repeating* saves at once.
+  7. (P10, FR-REM) **Reminders panel:** the task's reminders as removable chips ("1 h before · Fri 13:00"), then presets: *At due time* (timed tasks), *15 min before*, *1 hour before*, *1 day before*, *On the day at 09:00* (all-day tasks; the user's default reminder time), and *Custom…* (an offset, or a date and time). The input also accepts the title tokens (`15m`, `1h`, `1d`, `due`) and phrases like "fri 14:00". Without a due date only absolute reminders are offered. Choosing a reminder keeps the popover open, like the Time sub-mode; Esc or a click outside closes it.
 - **Commit rules:**
   - Clicking a calendar day, clicking a chip, or pressing Enter in the input with a valid parse **sets the date and closes the popover** immediately.
-  - Exception: when the Time or Start date sub-mode is active, the popover stays open until Enter or a click outside.
+  - Exception: when the Time or Start date sub-mode is active, the popover stays open until Enter or a click outside. A repeat preset saves and closes (item 6).
   - Esc closes without changes.
 - **Clearing:** the "No date" chip, or Backspace/Delete on a **focused date cell** (with undo). See "Focus wins" in §6. Clearing the date also pauses relative reminders (FR-REM-2); the undo toast says so, and undo restores the date and with it the reminders.
 - **Detail pane:** an X next to the due date clears it like "No date" (ADR 0064).
-- **Detail pane (P10):** a "Reminders" line under the due date lists the user's reminders with their resolved times and an "Add reminder" button that opens the same reminder section.
-- **Phone (P10):** the date sheet has the same reminder section, below the calendar.
+- **Detail pane (P10):** a "Reminders" line under the due date lists the user's reminders with their resolved times and an "Add reminder" button. It and the "Repeat" line open their panel **on its own** (ADR 0077): anchored to the button, without the date page or "‹".
+- **Phone (P10):** the date sheet lists Repeat and Reminders as rows that open the same panels inside the sheet; the full picker in the sheet has the same summary rows.
 
 ## 8. Natural-language dates
 

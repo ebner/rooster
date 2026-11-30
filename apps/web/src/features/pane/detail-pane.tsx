@@ -887,7 +887,7 @@ function PaneContent({
                   className="justify-start"
                   repeatable
                   renderReminders={renderReminders}
-                  showReminders={(detail.data?.reminders?.length ?? 0) > 0}
+                  nextReminderAt={task.nextReminderAt}
                 />
                 {task.dueDate && <RemoveDue onPress={clearDue} />}
               </div>
@@ -944,7 +944,6 @@ function PaneContent({
                   repeatable
                   renderReminders={renderReminders}
                   initialSection={dateSection}
-                  showReminders={dateSection === 'reminder'}
                 />
               </Suspense>
             )}

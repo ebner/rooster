@@ -165,7 +165,7 @@ const rangeSamples: readonly RangeSample[] = [
 const timedDue = sampleDue('2026-10-09', '14:00');
 const allDayDue = sampleDue('2026-10-12');
 
-/** P10: the picker's Repeat and Reminder sections, and the reminder chips in every state. */
+/** P10: the picker's Repeat and Reminders panels (ADR 0077), and the reminder chips in every state. */
 function RepeatReminderGroup({ locale }: { locale: Locale }) {
   const { t } = useTranslation('dates');
   const ctx = sampleDateContext(locale);
@@ -219,7 +219,20 @@ function RepeatReminderGroup({ locale }: { locale: Locale }) {
                 onRemove={noop}
               />
             )}
-            showReminders
+            nextReminderAt={dueInstant('2026-10-09', '08:00', sampleZone)}
+          />
+        </div>
+      </Specimen>
+      <Specimen label={t('dev.state.repeatPanel')}>
+        <div className={cn(popoverSurface, datePopoverClass)}>
+          <DatePanel
+            value={weekly}
+            ctx={ctx}
+            onCommit={noop}
+            onCancel={noop}
+            autoFocus={false}
+            repeatable
+            initialSection="repeat"
           />
         </div>
       </Specimen>
@@ -234,6 +247,8 @@ function RepeatReminderGroup({ locale }: { locale: Locale }) {
             dueDate="2026-10-30"
             ctx={ctx}
             onChange={noop}
+            onChoose={noop}
+            onDone={noop}
             defaultCustom
           />
         </div>
@@ -245,6 +260,8 @@ function RepeatReminderGroup({ locale }: { locale: Locale }) {
             dueDate="2026-10-12"
             ctx={ctx}
             onChange={noop}
+            onChoose={noop}
+            onDone={noop}
             defaultCustom
           />
         </div>

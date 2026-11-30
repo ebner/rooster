@@ -7,10 +7,10 @@ import {
   resolveFireAt,
 } from '@rooster/core/reminders';
 import type { Reminder } from '@rooster/core/schemas';
-import { Bell, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, iconStrokeWidth } from '../../ui/button';
+import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
 import { formatInstant } from './date-text';
 import { parsePickerInput } from './parser';
@@ -44,7 +44,8 @@ type CustomParse =
   | { ok: false; error: 'invalid' | 'needsDue' | 'past' };
 
 /**
- * The date picker's "🔔 Reminder" section (02 §7, FR-REM-1/4): chips for the user's reminders,
+ * The date picker's Reminders panel content (02 §7 item 7, FR-REM-1/4; the panel's header is
+ * the picker's): chips for the user's reminders,
  * then presets (at due time or on the day, 15 min, 1 hour, 1 day before) and Custom…, which
  * takes `15m`/`1h`/`1d`/`due` or a date and time ("fri 14:00"). Without a due date only
  * absolute reminders are offered. Adding one keeps the picker open.
@@ -126,6 +127,19 @@ export function ReminderSection({
     if (autoFocus && loaded) firstPreset.current?.focus();
   }, [autoFocus, loaded]);
 
+  // A preset that was just added turns disabled and drops focus to the page, where the picker's
+  // keys (Esc, Alt+R) no longer reach it: keep focus in the panel.
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const active = document.activeElement;
+    if (active && active !== document.body) return;
+    const section = sectionRef.current;
+    const next =
+      section?.querySelector<HTMLElement>('fieldset button:not([disabled])') ??
+      section?.querySelector<HTMLElement>('button:not([disabled])');
+    next?.focus();
+  }, [items]);
+
   const addCustom = () => {
     if (!parsed?.ok || full) return;
     onAdd(parsed.spec);
@@ -142,18 +156,11 @@ export function ReminderSection({
 
   return (
     <section
+      ref={sectionRef}
       aria-label={t('reminder.label')}
       className="flex flex-col gap-2"
       data-testid="reminder-section"
     >
-      <div className="flex items-center gap-1">
-        <Bell
-          className="size-4 shrink-0 text-text-muted"
-          strokeWidth={iconStrokeWidth}
-          aria-hidden
-        />
-        <span className="flex-1 ps-1 text-sm font-medium text-text">{t('reminder.label')}</span>
-      </div>
       {items === undefined ? (
         <p className="text-sm text-text-muted">{t('reminder.loading')}</p>
       ) : (

@@ -11,7 +11,8 @@
     "preview": "→ {date}",
     "invalid": "Det förstod jag inte",
     "quick": "Snabbval",
-    "rangePlaceholder": "Skriv ett intervall… (t.ex. 10–12 okt)"
+    "rangePlaceholder": "Skriv ett intervall… (t.ex. 10–12 okt)",
+    "back": "Tillbaka till datumet"
   },
   "chip": {
     "today": "Idag",
@@ -142,7 +143,8 @@
       "rangeSet": "Intervall valt",
       "rangePickStart": "Välj start",
       "rangeTyped": "Skrivet intervall",
-      "repeatPreset": "Varje vecka, med påminnelser",
+      "repeatPreset": "Datumsidan: raderna Upprepa och Påminnelser",
+      "repeatPanel": "Upprepa för sig (detaljpanelens rad Upprepa)",
       "repeatCustom": "Anpassad: sista fredagen varannan månad, 4 gånger",
       "repeatWeekdays": "Anpassad: varannan vecka på måndag och torsdag",
       "remindersTimed": "Uppgift med klockslag: chips, förval, egen ”2h”",
@@ -156,7 +158,6 @@
   },
   "repeat": {
     "label": "Upprepa",
-    "add": "Upprepa",
     "remove": "Sluta upprepa",
     "none": "Upprepas inte",
     "presets": "Hur ofta",
@@ -208,13 +209,13 @@
     "endCount": "Efter ett antal gånger",
     "untilLabel": "Sista datum",
     "untilPlaceholder": "Skriv ett datum… (t.ex. 31 dec)",
-    "countLabel": "Gånger"
+    "countLabel": "Gånger",
+    "done": "Klar"
   },
   "reminder": {
     "label": "Påminnelser",
     "add": "Lägg till",
     "addReminder": "Lägg till påminnelse",
-    "toggle": "Påminnelse",
     "loading": "Hämtar påminnelser…",
     "presets": "Påminn mig",
     "atDue": "Vid förfallotiden",

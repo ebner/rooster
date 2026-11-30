@@ -2,6 +2,10 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
+## Unreleased
+
+- **En mindre datumväljare där Upprepa är lätt att hitta.** Datumväljaren växer inte längre med Upprepa och Påminnelser under kalendern. Två rader under kalendern visar hur uppgiften upprepas och när din nästa påminnelse kommer; var och en öppnar sin egen del i väljaren (**Alt+P** för Upprepa, **Alt+R** för Påminnelser), och **‹** tar dig tillbaka till datumet. Ett förval för upprepning sparas så fort du väljer det. I detaljpanelen öppnar raden **Upprepa** och **Lägg till påminnelse** bara den delen. Se [Datum och återkommande uppgifter](./dates-and-repeats.md#ställ-in-upprepning).
+
 ## 1.11.4
 
 _2026-11-18_

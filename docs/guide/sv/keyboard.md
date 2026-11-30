@@ -137,6 +137,7 @@ Alla kortkommandon i rooster. Tryck på ? i appen för att se dem när som helst
 | Nästa vecka | <kbd>⌥W</kbd> | <kbd>Alt+W</kbd> |
 | Helgen | <kbd>⌥E</kbd> | <kbd>Alt+E</kbd> |
 | Inget datum | <kbd>⌥0</kbd> | <kbd>Alt+0</kbd> |
+| Upprepa | <kbd>⌥P</kbd> | <kbd>Alt+P</kbd> |
 | Påminnelser | <kbd>⌥R</kbd> | <kbd>Alt+R</kbd> |
 
 ## Inkorg

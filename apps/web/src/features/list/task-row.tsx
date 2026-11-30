@@ -475,7 +475,7 @@ export const TaskRow = memo(function TaskRow({ row, compact = false }: TaskRowPr
             ctx={dateCtx}
             repeatable
             renderReminders={renderReminders}
-            showReminders={task.nextReminderAt != null}
+            nextReminderAt={task.nextReminderAt}
             // Phones give the title the room of the fixed date column (labels stay right-aligned).
             className="max-tablet:w-auto"
             completed={done}

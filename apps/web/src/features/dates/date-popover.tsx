@@ -1,11 +1,22 @@
 import { diffDays, type IsoDate } from '@rooster/core/dates';
 import { firstOccurrence } from '@rooster/core/recurrence';
-import { Bell, CalendarRange, Plus, Repeat, X } from 'lucide-react';
+import {
+  Bell,
+  CalendarRange,
+  ChevronLeft,
+  ChevronRight,
+  type LucideIcon,
+  Plus,
+  Repeat,
+  X,
+} from 'lucide-react';
 import {
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -20,7 +31,7 @@ import { Input } from '../../ui/input';
 import { Kbd } from '../../ui/kbd';
 import { Popover } from '../../ui/popover';
 import { CalendarGrid, type PickMethod, type CalendarRange as Range } from './calendar-grid';
-import { toDueValue, toLocalDue, useDateText } from './date-text';
+import { formatInstant, type LocalDue, toDueValue, toLocalDue, useDateText } from './date-text';
 import { type ParsedDate, type ParsedRange, parsePickerInput, parseRangeInput } from './parser';
 import {
   type QuickDateId,
@@ -28,7 +39,9 @@ import {
   quickDates,
   quickDateValue,
   reminderChord,
+  repeatChord,
 } from './quick-dates';
+import { useRuleText } from './recurrence-text';
 import { type RepeatChoice, RepeatSection, repeatChoiceOf, repeatFields } from './repeat-section';
 import { parseTimeInput, TimeField } from './time-field';
 import { type DueValue, sameDue, type ViewerDateContext } from './types';
@@ -36,14 +49,16 @@ import { type DueValue, sameDue, type ViewerDateContext } from './types';
 /** 03 §3.4: the popover is 320 px wide with 12 px padding; tall sections scroll inside it. */
 export const datePopoverClass = 'w-date-popover overflow-y-auto p-3';
 
-/** A section of the picker below the calendar (P10). */
+/** A panel of the picker besides the date page (P10, ADR 0077). */
 export type DateSection = 'repeat' | 'reminder';
+
+type Page = 'date' | DateSection;
 
 /** What the reminder slot gets from the picker (P10, 02 §7 item 5). */
 export interface ReminderSlotProps {
   /** The due the reminders resolve against: the draft, or the task's value. */
   due: DueValue;
-  /** Focus the section's first control (Alt+R, "Add reminder"). */
+  /** Focus the panel's first control once the reminders are known. */
   autoFocus: boolean;
   /**
    * Saves the date draft now, without closing, so that a relative reminder added next
@@ -73,22 +88,89 @@ export interface DatePanelProps {
   defaultRangeMode?: boolean | undefined;
   /** Kitchen sink: force the key-hint platform. */
   platform?: Platform | undefined;
-  /** P10: offer "↻ Repeat" (single tasks; not the bulk bar). */
+  /** P10: offer the "↻ Repeat" panel (single tasks; not the bulk bar). */
   repeatable?: boolean | undefined;
   /**
-   * P10: the "🔔 Reminder" section's content (the task's reminders and presets). Without it
+   * P10: the "🔔 Reminders" panel's content (the task's reminders and presets). Without it
    * the picker offers no reminders (the bulk bar, the kitchen sink's plain picker).
    */
   renderReminders?: ((slot: ReminderSlotProps) => ReactNode) | undefined;
-  /** P10: open with this section shown and focused ("Repeat" row, "Add reminder"). */
+  /**
+   * P10: show only this panel, without the date page or "‹" (ADR 0077): the pane's Repeat
+   * line and "Add reminder", the phone sheet's rows.
+   */
   initialSection?: DateSection | undefined;
-  /** P10: show the reminder section from the start (the task has reminders). */
-  showReminders?: boolean | undefined;
+  /** P10: the viewer's next pending reminder, shown on the Reminders row. */
+  nextReminderAt?: number | null | undefined;
   /** P10: saves a value without closing (see `ReminderSlotProps.applyDraft`). */
   onApply?: ((next: DueValue | null) => void) | undefined;
 }
 
 type RangeStep = 'start' | 'due';
+
+/** The stored rule of a task, which a repeat draft is compared with. */
+interface StoredRepeat {
+  recurrence?: string | null | undefined;
+  recurrenceBasis?: DueValue['recurrenceBasis'];
+}
+
+/**
+ * A value with a repeat applied (P10): the stored rule for its date, or `recurrence: null` when
+ * a stored repeat was removed. Without a repeat either way the fields are left out, so the
+ * series is untouched.
+ */
+function applyRepeat(
+  next: DueValue | null,
+  stored: StoredRepeat,
+  repeat: RepeatChoice | null,
+  repeatable: boolean,
+): DueValue | null {
+  if (next === null || !next.dueDate || !repeatable) return next;
+  const fields = repeat ? repeatFields(repeat, next.dueDate) : null;
+  if (fields) return { ...next, ...fields };
+  return stored.recurrence ? { ...next, recurrence: null, recurrenceBasis: null } : next;
+}
+
+interface DraftParts {
+  stored: StoredRepeat;
+  initial: LocalDue | null;
+  initialStart: IsoDate | null;
+  timezone: string;
+  today: IsoDate;
+  repeatable: boolean;
+  date: IsoDate | null;
+  time: string | null;
+  /** The start date, while range mode holds one. */
+  start: IsoDate | null;
+  repeat: RepeatChoice | null;
+}
+
+/** What a draft stands for: undefined when nothing changed, null for "no date". */
+function draftValue(d: DraftParts): DueValue | null | undefined {
+  const date = d.date ?? (d.time ? d.today : null);
+  const repeatOf = (day: IsoDate | null) => (d.repeat && day ? repeatFields(d.repeat, day) : null);
+  const sameRepeat =
+    !d.repeatable ||
+    ((repeatOf(date)?.recurrence ?? null) === (d.stored.recurrence ?? null) &&
+      (repeatOf(date)?.recurrenceBasis ?? null) ===
+        (d.stored.recurrence ? (d.stored.recurrenceBasis ?? 'due') : null));
+  // A start waiting for its due date only counts when the due date already fits.
+  const start = date && d.start && diffDays(d.start, date) < 0 ? d.start : null;
+  const unchanged =
+    date === (d.initial?.date ?? null) &&
+    d.time === (d.initial?.time ?? null) &&
+    start === d.initialStart &&
+    sameRepeat;
+  if (unchanged) return undefined;
+  return date
+    ? applyRepeat(
+        toDueValue({ date, time: d.time }, d.timezone, d.start),
+        d.stored,
+        d.repeat,
+        d.repeatable,
+      )
+    : null;
+}
 
 /** What the text input holds: one date, or a start–due range. */
 type Parsed = ({ kind: 'date' } & ParsedDate) | ({ kind: 'range' } & ParsedRange);
@@ -97,6 +179,11 @@ type Parsed = ({ kind: 'date' } & ParsedDate) | ({ kind: 'range' } & ParsedRange
  * The picker body (02 §7) without the overlay: text input with live preview, quick
  * chips with Alt chords, month calendar, and the "+ Time" / "+ Start date" footer.
  * `DatePopover` anchors it; the kitchen sink renders it statically.
+ *
+ * Repeat and Reminders (P10, ADR 0077) are panels: a summary row under the footer (or Alt+P,
+ * Alt+R) swaps the date page for the panel, and "‹" or the chord again comes back. The date
+ * page stays mounted meanwhile, so its draft survives. With `initialSection` the panel is shown
+ * on its own. A repeat preset saves at once; Custom… is a draft saved by Done or a click outside.
  *
  * Range mode ("+ Start date", FR-DATE-2): the calendar picks two days, the start and
  * then the due date (reversed picks are swapped), shown with the days between tinted;
@@ -116,11 +203,12 @@ export function DatePanel({
   repeatable = false,
   renderReminders,
   initialSection,
-  showReminders = false,
+  nextReminderAt,
   onApply,
 }: DatePanelProps) {
   const { t } = useTranslation('dates', { lng: ctx.locale });
   const text = useDateText(ctx);
+  const ruleText = useRuleText(ctx);
   // The value this picker session started from (the caller may re-render underneath).
   const [initial] = useState(() => toLocalDue(value, ctx.timezone));
   const [initialStart] = useState(() =>
@@ -150,14 +238,13 @@ export function DatePanel({
       : null,
   );
   const [repeat, setRepeat] = useState<RepeatChoice | null>(initialRepeat);
-  const [repeatOpen, setRepeatOpen] = useState(
-    repeatable && (initialRepeat !== null || initialSection === 'repeat'),
-  );
-  const [reminderOpen, setReminderOpen] = useState(
-    Boolean(renderReminders) && (showReminders || initialSection === 'reminder'),
-  );
-  /** The section the user just opened, which takes focus. */
-  const [focusSection, setFocusSection] = useState<DateSection | null>(initialSection ?? null);
+  /** A panel shown alone has no date page to return to. */
+  const alone = initialSection !== undefined;
+  const [page, setPage] = useState<Page>(initialSection ?? 'date');
+  /** The summary row to focus when a panel returns to the date page. */
+  const returnFocus = useRef<DateSection | null>(null);
+  const repeatRow = useRef<HTMLButtonElement>(null);
+  const reminderRow = useRef<HTMLButtonElement>(null);
 
   const parseCtx = useMemo(
     () => ({
@@ -192,49 +279,57 @@ export function DatePanel({
     panelRef.current?.querySelector<HTMLElement>('[role="grid"] [tabindex="0"]')?.focus();
   }, [rangeMode]);
 
-  /**
-   * The value with the repeat draft applied (P10): the stored rule for the value's date, or
-   * `recurrence: null` when a repeat was removed. Without a repeat either way the fields are
-   * left out, so the series is untouched.
-   */
-  const withRepeat = (next: DueValue | null): DueValue | null => {
-    if (next === null || !next.dueDate || !repeatable) return next;
-    const fields = repeat ? repeatFields(repeat, next.dueDate) : null;
-    if (fields) return { ...next, ...fields };
-    return value.recurrence ? { ...next, recurrence: null, recurrenceBasis: null } : next;
-  };
+  const stored = useMemo(
+    (): StoredRepeat => ({
+      recurrence: value.recurrence,
+      recurrenceBasis: value.recurrenceBasis,
+    }),
+    [value.recurrence, value.recurrenceBasis],
+  );
+  const withRepeat = (next: DueValue | null) => applyRepeat(next, stored, repeat, repeatable);
+  /** The draft with another date or repeat: what saving now would send. */
+  const draftWith = (date: IsoDate | null, nextRepeat: RepeatChoice | null) =>
+    draftValue({
+      stored,
+      initial,
+      initialStart,
+      timezone: ctx.timezone,
+      today: ctx.today,
+      repeatable,
+      date,
+      time: draftTime,
+      start: rangeMode ? draftStart : null,
+      repeat: nextRepeat,
+    });
 
-  const draft = useMemo((): DueValue | null | undefined => {
-    const date = draftDate ?? (draftTime ? ctx.today : null);
-    // A start waiting for its due date only counts when the due date already fits.
-    const start = rangeMode ? draftStart : null;
-    const repeatOf = (d: IsoDate | null) => (repeat && d ? repeatFields(repeat, d) : null);
-    const sameRepeat =
-      !repeatable ||
-      ((repeatOf(date)?.recurrence ?? null) === (value.recurrence ?? null) &&
-        (repeatOf(date)?.recurrenceBasis ?? null) ===
-          (value.recurrence ? (value.recurrenceBasis ?? 'due') : null));
-    const unchanged =
-      date === (initial?.date ?? null) &&
-      draftTime === (initial?.time ?? null) &&
-      (date && start && diffDays(start, date) < 0 ? start : null) === initialStart &&
-      sameRepeat;
-    if (unchanged) return undefined;
-    return date ? withRepeat(toDueValue({ date, time: draftTime }, ctx.timezone, start)) : null;
-  }, [
-    draftDate,
-    draftTime,
-    draftStart,
-    rangeMode,
-    initial,
-    initialStart,
-    ctx.today,
-    ctx.timezone,
-    repeat,
-    value.recurrence,
-    value.recurrenceBasis,
-    repeatable,
-  ]);
+  const draft = useMemo(
+    () =>
+      draftValue({
+        stored,
+        initial,
+        initialStart,
+        timezone: ctx.timezone,
+        today: ctx.today,
+        repeatable,
+        date: draftDate,
+        time: draftTime,
+        start: rangeMode ? draftStart : null,
+        repeat,
+      }),
+    [
+      stored,
+      initial,
+      initialStart,
+      ctx.timezone,
+      ctx.today,
+      repeatable,
+      draftDate,
+      draftTime,
+      rangeMode,
+      draftStart,
+      repeat,
+    ],
+  );
 
   useEffect(() => {
     onDraftChange?.(draft);
@@ -312,13 +407,21 @@ export function DatePanel({
   };
 
   const onKeyDownCapture = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (renderReminders && reminderChord(event)) {
-      // Alt+R (02 §7): opens the reminder section, or closes it again.
+    // Alt+R and Alt+P (02 §7): open the panel, or go back to the date page.
+    const chord: DateSection | null =
+      renderReminders && reminderChord(event)
+        ? 'reminder'
+        : repeatable && repeatChord(event)
+          ? 'repeat'
+          : null;
+    if (chord) {
       event.preventDefault();
       event.stopPropagation();
-      toggleReminders();
+      togglePage(chord);
       return;
     }
+    // The quick chips belong to the date page.
+    if (page !== 'date') return;
     const quick = quickDateForEvent(event);
     if (!quick) return;
     event.preventDefault();
@@ -341,34 +444,48 @@ export function DatePanel({
     setDraftStart(null);
   };
 
-  /** A repeat change (P10). Without a date the series starts on its first occurrence. */
-  const changeRepeat = (next: RepeatChoice | null) => {
+  /** The first day a new series falls on, for a task without a date. */
+  const firstDateOf = (choice: RepeatChoice): IsoDate | null => {
+    const fromToday = repeatFields(choice, ctx.today);
+    return fromToday
+      ? firstOccurrence(fromToday.recurrence, fromToday.recurrenceBasis, ctx.today)
+      : null;
+  };
+
+  /** A Custom… edit (P10): a draft. Without a date the series starts on its first occurrence. */
+  const changeRepeat = (next: RepeatChoice) => {
     setRepeat(next);
-    if (!next) {
-      setRepeatOpen(false);
-      return;
-    }
-    if (draftDate === null) {
-      const today = repeatFields(next, ctx.today);
-      const first = today
-        ? firstOccurrence(today.recurrence, today.recurrenceBasis, ctx.today)
-        : null;
-      if (first) {
-        setDraftDate(first);
-        setFocusedDate(first);
-      }
+    if (draftDate !== null) return;
+    const first = firstDateOf(next);
+    if (first) {
+      setDraftDate(first);
+      setFocusedDate(first);
     }
   };
 
-  const openRepeat = () => {
-    setRepeatOpen(true);
-    setFocusSection('repeat');
+  /** A preset or "Stop repeating": saved at once with the date draft, and the picker closes. */
+  const chooseRepeat = (next: RepeatChoice | null) => {
+    const saved = draftWith(draftDate ?? (next ? firstDateOf(next) : null), next);
+    onCommit(saved === undefined ? value : saved);
   };
 
-  const toggleReminders = () => {
-    setReminderOpen((open) => !open);
-    setFocusSection('reminder');
+  const togglePage = (section: DateSection) => {
+    if (page === section) back();
+    else if (!alone) setPage(section);
   };
+
+  const back = () => {
+    if (alone || page === 'date') return;
+    returnFocus.current = page;
+    setPage('date');
+  };
+
+  // Back on the date page, focus returns to the row that opened the panel.
+  useEffect(() => {
+    if (page !== 'date' || !returnFocus.current) return;
+    (returnFocus.current === 'repeat' ? repeatRow : reminderRow).current?.focus();
+    returnFocus.current = null;
+  }, [page]);
 
   const applyDraft = () => {
     if (draft !== undefined) onApply?.(draft);
@@ -408,14 +525,15 @@ export function DatePanel({
                 ? text.range(text.short(draftStart), text.short(draftDate, draftTime))
                 : t('startDate.pickStart');
 
-  return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: keyboard routing for the whole picker
-    <div
-      ref={panelRef}
-      className="flex flex-col gap-3"
-      onKeyDown={onKeyDown}
-      onKeyDownCapture={onKeyDownCapture}
-    >
+  const repeatDate = draftDate ?? initial?.date ?? ctx.today;
+  const repeatStored = repeat ? repeatFields(repeat, repeatDate) : null;
+  const repeatSummary = repeatStored
+    ? ruleText(repeatStored.recurrence, repeatStored.recurrenceBasis)
+    : '';
+  const reminderSummary = nextReminderAt == null ? '' : formatInstant(nextReminderAt, ctx);
+
+  const datePage = (
+    <>
       <div className="flex flex-col gap-1">
         <Input
           aria-label={t('popover.inputLabel')}
@@ -517,49 +635,178 @@ export function DatePanel({
           </Button>
         )}
       </div>
-      {(repeatable && !repeatOpen) || (renderReminders && !reminderOpen) ? (
-        <div className="-mt-1 flex items-center gap-2">
-          {repeatable && !repeatOpen && (
-            <Button variant="ghost" size="sm" icon={Repeat} onPress={openRepeat}>
-              {t('repeat.add')}
-            </Button>
+      {(repeatable || renderReminders) && (
+        <div className="-mt-2 flex flex-col">
+          {repeatable && (
+            <SummaryRow
+              ref={repeatRow}
+              icon={Repeat}
+              label={t('repeat.label')}
+              value={repeatSummary}
+              shortcut="Alt+P"
+              platform={platform}
+              onPress={() => setPage('repeat')}
+              testId="repeat-row"
+            />
           )}
-          {renderReminders && !reminderOpen && (
-            <Button
-              variant="ghost"
-              size="sm"
+          {renderReminders && (
+            <SummaryRow
+              ref={reminderRow}
               icon={Bell}
-              onPress={toggleReminders}
-              className="ms-auto"
-              aria-keyshortcuts="Alt+R"
-            >
-              {t('reminder.toggle')}
-              <Kbd shortcut="Alt+R" {...(platform ? { platform } : {})} />
-            </Button>
+              label={t('reminder.label')}
+              value={reminderSummary}
+              shortcut="Alt+R"
+              platform={platform}
+              onPress={() => setPage('reminder')}
+              testId="reminder-row"
+            />
           )}
         </div>
-      ) : null}
-      {repeatOpen && (
-        <div className="border-t border-border pt-3">
+      )}
+    </>
+  );
+
+  return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: keyboard routing for the whole picker
+    <div ref={panelRef} onKeyDown={onKeyDown} onKeyDownCapture={onKeyDownCapture}>
+      {!alone && (
+        <div className="flex flex-col gap-3" hidden={page !== 'date'} data-testid="date-page">
+          {datePage}
+        </div>
+      )}
+      {page === 'repeat' && repeatable && (
+        <div className="flex flex-col gap-2" data-testid="repeat-panel">
+          <PanelHeader
+            icon={Repeat}
+            title={t('repeat.label')}
+            onBack={alone ? undefined : back}
+            backLabel={t('popover.back')}
+            action={
+              repeat ? (
+                <IconButton
+                  size="sm"
+                  icon={X}
+                  aria-label={t('repeat.remove')}
+                  onPress={() => chooseRepeat(null)}
+                />
+              ) : null
+            }
+          />
           <RepeatSection
             choice={repeat}
-            dueDate={draftDate ?? initial?.date ?? ctx.today}
+            dueDate={repeatDate}
             ctx={ctx}
             onChange={changeRepeat}
-            autoFocus={focusSection === 'repeat'}
+            onChoose={chooseRepeat}
+            onDone={commitDraft}
+            autoFocus
           />
         </div>
       )}
-      {renderReminders && reminderOpen && (
-        <div className="border-t border-border pt-3">
+      {page === 'reminder' && renderReminders && (
+        <div className="flex flex-col gap-2" data-testid="reminder-panel">
+          <PanelHeader
+            icon={Bell}
+            title={t('reminder.label')}
+            onBack={alone ? undefined : back}
+            backLabel={t('popover.back')}
+          />
           {renderReminders({
             due:
               draft === undefined ? value : (draft ?? { ...value, dueDate: null, dueTime: null }),
-            autoFocus: focusSection === 'reminder',
+            autoFocus: true,
             applyDraft,
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+interface SummaryRowProps {
+  icon: LucideIcon;
+  label: string;
+  /** What is set ("Weekly on Wednesday"); empty when nothing is. */
+  value: string;
+  shortcut: string;
+  platform: Platform | undefined;
+  onPress: () => void;
+  testId: string;
+  ref: Ref<HTMLButtonElement>;
+}
+
+/** A date-page row that opens a panel (ADR 0077): icon, name, what is set, key hint, chevron. */
+function SummaryRow({
+  icon: Icon,
+  label,
+  value,
+  shortcut,
+  platform,
+  onPress,
+  testId,
+  ref,
+}: SummaryRowProps) {
+  const valueId = useId();
+  return (
+    // A native button: React Aria's drops aria-keyshortcuts.
+    <button
+      type="button"
+      ref={ref}
+      onClick={onPress}
+      aria-label={label}
+      {...(value ? { 'aria-describedby': valueId } : {})}
+      aria-keyshortcuts={shortcut}
+      data-testid={testId}
+      className={cn(
+        'flex h-control w-full cursor-default items-center gap-2 rounded-sm px-2 text-sm outline-none',
+        'pointer-coarse:h-hit-touch hover:bg-bg-subtle active:bg-bg-muted',
+        'outline-offset-2 focus-visible:outline-2 focus-visible:outline-border-focus',
+      )}
+    >
+      <Icon className="size-4 shrink-0 text-text-muted" strokeWidth={iconStrokeWidth} aria-hidden />
+      <span className="shrink-0 text-text">{label}</span>
+      <span id={valueId} className="min-w-0 flex-1 truncate text-end text-text-secondary">
+        {value}
+      </span>
+      <Kbd shortcut={shortcut} {...(platform ? { platform } : {})} />
+      <ChevronRight
+        className="size-4 shrink-0 text-icon-subtle rtl:rotate-180"
+        strokeWidth={iconStrokeWidth}
+        aria-hidden
+      />
+    </button>
+  );
+}
+
+interface PanelHeaderProps {
+  icon: LucideIcon;
+  title: string;
+  /** "‹" back to the date page; absent when the panel is shown on its own. */
+  onBack: (() => void) | undefined;
+  backLabel: string;
+  action?: ReactNode;
+}
+
+function PanelHeader({ icon: Icon, title, onBack, backLabel, action }: PanelHeaderProps) {
+  return (
+    <div className="flex min-h-control-sm items-center gap-1">
+      {onBack ? (
+        <IconButton
+          size="sm"
+          icon={ChevronLeft}
+          aria-label={backLabel}
+          onPress={onBack}
+          className="rtl:[&>svg]:rotate-180"
+        />
+      ) : (
+        <Icon
+          className="ms-1 size-4 shrink-0 text-text-muted"
+          strokeWidth={iconStrokeWidth}
+          aria-hidden
+        />
+      )}
+      <h2 className="flex-1 ps-1 text-sm font-medium text-text">{title}</h2>
+      {action}
     </div>
   );
 }
@@ -582,7 +829,7 @@ export interface DatePopoverProps {
   repeatable?: boolean | undefined;
   renderReminders?: DatePanelProps['renderReminders'];
   initialSection?: DateSection | undefined;
-  showReminders?: boolean | undefined;
+  nextReminderAt?: number | null | undefined;
 }
 
 /**
@@ -601,7 +848,7 @@ export function DatePopover({
   repeatable,
   renderReminders,
   initialSection,
-  showReminders,
+  nextReminderAt,
 }: DatePopoverProps) {
   const { t } = useTranslation('dates', { lng: ctx.locale });
   const pending = useRef<DueValue | null | undefined>(undefined);
@@ -619,7 +866,13 @@ export function DatePopover({
       onOpenChange={(open) => (open ? onOpenChange(true) : finish(pending.current))}
       placement={placement}
       className={datePopoverClass}
-      aria-label={t('popover.title')}
+      aria-label={t(
+        initialSection === 'repeat'
+          ? 'repeat.label'
+          : initialSection === 'reminder'
+            ? 'reminder.label'
+            : 'popover.title',
+      )}
     >
       <DatePanel
         value={value}
@@ -632,7 +885,7 @@ export function DatePopover({
         repeatable={repeatable}
         renderReminders={renderReminders}
         initialSection={initialSection}
-        showReminders={showReminders}
+        nextReminderAt={nextReminderAt}
         onApply={(next) => {
           if (!sameDue(next, value)) onChange(next);
         }}

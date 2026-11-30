@@ -106,7 +106,7 @@ const crops: Record<string, { left: number; top: number; width: number; height: 
   'project-view.desktop': { left: 280, top: 0, width: 1140, height: 600 },
   'inbox.desktop': { left: 280, top: 0, width: 1140, height: 640 },
   'device-consent.desktop': { left: 400, top: 40, width: 640, height: 820 },
-  'date-picker.desktop': { left: 715, top: 56, width: 397, height: 870 },
+  'date-picker.desktop': { left: 715, top: 62, width: 397, height: 694 },
 };
 const images = new Map<string, ImageSet>();
 await Promise.all(

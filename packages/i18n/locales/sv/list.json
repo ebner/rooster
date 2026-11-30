@@ -256,6 +256,7 @@
     "lightboxClose": "Stäng bilden",
     "toggleRead": "Markera som läst eller oläst",
     "markAllRead": "Markera alla som lästa",
+    "dateRepeat": "Upprepa",
     "dateReminder": "Påminnelser"
   },
   "dev": {

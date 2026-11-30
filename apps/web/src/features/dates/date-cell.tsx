@@ -40,12 +40,12 @@ export interface DateCellProps {
    * the icon then appears on row hover and focus-within without re-rendering.
    */
   rowHovered?: boolean | undefined;
-  /** P10: the picker offers "↻ Repeat" (see `DatePanelProps`). */
+  /** P10: the picker offers the Repeat panel (see `DatePanelProps`). */
   repeatable?: boolean | undefined;
-  /** P10: the picker's reminder section (see `DatePanelProps.renderReminders`). */
+  /** P10: the picker's Reminders panel (see `DatePanelProps.renderReminders`). */
   renderReminders?: DatePanelProps['renderReminders'];
-  /** P10: open the reminder section from the start (the viewer has reminders on the task). */
-  showReminders?: boolean | undefined;
+  /** P10: the viewer's next pending reminder, for the Reminders row. */
+  nextReminderAt?: number | null | undefined;
   /** Extra description for screen readers, e.g. the id of the row's title. */
   'aria-describedby'?: string | undefined;
   /** Kitchen sink: render a state statically ("hover", "focus"). */
@@ -73,7 +73,7 @@ export function DateCell({
   rowHovered = false,
   repeatable,
   renderReminders,
-  showReminders,
+  nextReminderAt,
   'aria-describedby': describedBy,
   'data-force': force,
   className,
@@ -183,7 +183,7 @@ export function DateCell({
             ctx={ctx}
             repeatable={repeatable}
             renderReminders={renderReminders}
-            showReminders={showReminders}
+            nextReminderAt={nextReminderAt}
           />
         </Suspense>
       )}

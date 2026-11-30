@@ -11,7 +11,8 @@
     "preview": "→ {date}",
     "invalid": "Can't understand that",
     "quick": "Quick dates",
-    "rangePlaceholder": "Type a range… (e.g. oct 10 - 12)"
+    "rangePlaceholder": "Type a range… (e.g. oct 10 - 12)",
+    "back": "Back to the date"
   },
   "chip": {
     "today": "Today",
@@ -142,7 +143,8 @@
       "rangeSet": "Range set",
       "rangePickStart": "Pick start",
       "rangeTyped": "Typed range",
-      "repeatPreset": "Weekly, with reminders",
+      "repeatPreset": "Date page: Repeat and Reminders rows",
+      "repeatPanel": "Repeat panel on its own (the pane's Repeat line)",
       "repeatCustom": "Custom: every 2 months on the last Friday, 4 times",
       "repeatWeekdays": "Custom: every 2 weeks on Mon and Thu",
       "remindersTimed": "Timed task: chips, presets, custom “2h”",
@@ -156,7 +158,6 @@
   },
   "repeat": {
     "label": "Repeat",
-    "add": "Repeat",
     "remove": "Stop repeating",
     "none": "Doesn’t repeat",
     "presets": "How often",
@@ -208,13 +209,13 @@
     "endCount": "After a number of times",
     "untilLabel": "Last date",
     "untilPlaceholder": "Type a date… (e.g. 31 dec)",
-    "countLabel": "Times"
+    "countLabel": "Times",
+    "done": "Done"
   },
   "reminder": {
     "label": "Reminders",
     "add": "Add",
     "addReminder": "Add reminder",
-    "toggle": "Reminder",
     "loading": "Loading reminders…",
     "presets": "Remind me",
     "atDue": "At due time",

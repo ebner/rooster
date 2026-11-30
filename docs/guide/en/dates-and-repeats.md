@@ -25,7 +25,7 @@ Your time zone, the first day of the week, the date format and the time format a
 
 Click the date cell, or press **D** (or **Tab+D** while editing), to open the date picker.
 
-![The date picker with Repeat and Reminders](../../screenshots/date-picker.desktop.light.png)
+![The date picker](../../screenshots/date-picker.desktop.light.png)
 
 1. **Type a date** in the box at the top. A preview below it shows what you'll get, or *Can't understand that*. Press Enter to set it.
 2. Or use a quick chip: **Today** (Alt+T), **Tomorrow** (Alt+M), **Next week** (Alt+W), **Weekend** (Alt+E) or **No date** (Alt+0). On a Mac, Alt is ⌥.
@@ -35,8 +35,10 @@ Choosing a date closes the picker straight away. Below the calendar:
 
 - **Time** adds a due time, with suggestions every 15 minutes.
 - **Start date** switches the calendar to a range: pick the start, then the due date. You can also type a range, such as `oct 10 - 12`. The start date can't be after the due date.
-- **Repeat** makes the task repeat (see below).
-- **Reminder** (Alt+R) adds reminders ([Reminders](./reminders.md)).
+- **Repeat** (Alt+P) shows how the task repeats, and opens the Repeat panel (see below).
+- **Reminders** (Alt+R) shows your next reminder, and opens the Reminders panel ([Reminders](./reminders.md)).
+
+A panel takes the calendar's place in the picker. **‹**, or the same key again, takes you back to the date.
 
 While Time or Start date is open, the picker stays open until you press Enter or click outside. Esc closes it without changes.
 
@@ -79,8 +81,11 @@ A repeating task makes its next instance when you complete it.
 
 ### Set a repeat
 
-- In the date picker or the pane's **Repeat** line, choose a preset: daily, every weekday, weekly on the due date's weekday, monthly on its day, or yearly on its date.
-- Choose **Custom…** for anything else: every N days, weeks, months or years; chosen weekdays; on a day of the month or the first, second, third, fourth or last weekday; **Count from completion**; and when it **Ends**: **Never**, **On a date** or **After a number of times**.
+- In the date picker choose **Repeat** (Alt+P), or click the **Repeat** line in the detail pane. Then choose a preset: daily, every weekday, weekly on the due date's weekday, monthly on its day, or yearly on its date. It's saved straight away. Without a due date, the task gets the first matching day from today.
+- Choose **Custom…** for anything else: every N days, weeks, months or years; chosen weekdays; on a day of the month or the first, second, third, fourth or last weekday; **Count from completion**; and when it **Ends**: **Never**, **On a date** or **After a number of times**. Press **Done** to save it (a click outside saves it too; Esc doesn't).
+
+![The Repeat panel of the date picker](../../screenshots/date-picker-repeat.desktop.light.png)
+
 - Or type it at the end of the title:
 
 | English | Swedish |
@@ -113,5 +118,5 @@ Today and Next 7 days are by date, so they show a repeating task on its day and 
 
 ### Stop or delete
 
-- Remove the repeat with **Stop repeating**, or remove the due date: either ends the series.
+- Remove the repeat with **Stop repeating** (the × at the top of the Repeat panel), or remove the due date: either ends the series.
 - Deleting a repeating task asks what you mean. **Delete this task** removes only this one, and the series continues with the next date. **Delete this and following** removes it and ends the series.

@@ -73,13 +73,15 @@ describe('QuickDateSheet (02 §13.2)', () => {
     expect(screen.getByTestId('repeat-section')).toBeTruthy();
   });
 
-  test('a repeat chosen in the sheet is saved by a tap on the scrim', () => {
+  test('a repeat preset chosen in the sheet is saved at once (ADR 0077)', () => {
     const { onCommit } = setup();
     fireEvent.click(screen.getByRole('button', { name: 'open' }));
     fireEvent.click(screen.getByRole('button', { name: /^Repeat/ }));
+    // The panel on its own: no date page behind it, no way back.
+    expect(screen.queryByTestId('date-page')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to the date' })).toBeNull();
     const section = screen.getByTestId('repeat-section');
-    fireEvent.click(within(section).getByRole('radio', { name: 'Daily' }));
-    tapScrim();
+    fireEvent.click(within(section).getByRole('menuitemradio', { name: 'Daily' }));
     expect(onCommit).toHaveBeenCalledExactlyOnceWith({
       ...due,
       recurrence: 'FREQ=DAILY',
@@ -88,35 +90,57 @@ describe('QuickDateSheet (02 §13.2)', () => {
     expect(screen.queryByTestId('bottom-sheet')).toBeNull();
   });
 
-  test('"Stop repeating" is saved by a tap on the scrim; Esc discards a draft', () => {
+  function Repeating({ onCommit }: { onCommit: (next: DueValue | null) => void }) {
+    const [open, setOpen] = useState(true);
+    return (
+      <QuickDateSheet
+        isOpen={open}
+        onOpenChange={setOpen}
+        value={{ ...due, recurrence: 'FREQ=DAILY', recurrenceBasis: 'due' }}
+        ctx={en}
+        onCommit={onCommit}
+        repeatable
+        initialSection="repeat"
+      />
+    );
+  }
+
+  test('"Stop repeating" is saved at once', () => {
     const onCommit = vi.fn<(next: DueValue | null) => void>();
-    function Repeating() {
-      const [open, setOpen] = useState(true);
-      return (
-        <QuickDateSheet
-          isOpen={open}
-          onOpenChange={setOpen}
-          value={{ ...due, recurrence: 'FREQ=DAILY', recurrenceBasis: 'due' }}
-          ctx={en}
-          onCommit={onCommit}
-          repeatable
-          initialSection="repeat"
-        />
-      );
-    }
-    const { unmount } = render(<Repeating />);
+    render(<Repeating onCommit={onCommit} />);
     fireEvent.click(screen.getByRole('button', { name: 'Stop repeating' }));
-    tapScrim();
     expect(onCommit).toHaveBeenCalledExactlyOnceWith({
       ...due,
       recurrence: null,
       recurrenceBasis: null,
     });
+    expect(screen.queryByTestId('bottom-sheet')).toBeNull();
+  });
+
+  test('a Custom… draft is saved by a tap on the scrim; Esc discards it', () => {
+    const onCommit = vi.fn<(next: DueValue | null) => void>();
+    const editEvery = () => {
+      fireEvent.click(screen.getByRole('menuitemradio', { name: 'Custom…' }));
+      const every = within(screen.getByTestId('repeat-custom')).getByRole('textbox', {
+        name: 'Every',
+      });
+      fireEvent.change(every, { target: { value: '2' } });
+      fireEvent.blur(every);
+    };
+    const { unmount } = render(<Repeating onCommit={onCommit} />);
+    editEvery();
+    expect(onCommit).not.toHaveBeenCalled();
+    tapScrim();
+    expect(onCommit).toHaveBeenCalledExactlyOnceWith({
+      ...due,
+      recurrence: 'FREQ=DAILY;INTERVAL=2',
+      recurrenceBasis: 'due',
+    });
     unmount();
 
     onCommit.mockClear();
-    render(<Repeating />);
-    fireEvent.click(screen.getByRole('button', { name: 'Stop repeating' }));
+    render(<Repeating onCommit={onCommit} />);
+    editEvery();
     fireEvent.keyDown(screen.getByTestId('bottom-sheet'), { key: 'Escape' });
     expect(screen.queryByTestId('bottom-sheet')).toBeNull();
     expect(onCommit).not.toHaveBeenCalled();

@@ -14,8 +14,7 @@ import {
   type Weekday,
   weekdayCode,
 } from '@rooster/core/recurrence';
-import { Repeat, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Input as AriaInput,
   Group,
@@ -28,9 +27,9 @@ import {
 } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
-import { iconStrokeWidth } from '../../ui/button';
-import { IconButton } from '../../ui/icon-button';
+import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
+import { Menu, MenuItem } from '../../ui/menu';
 import { Select } from '../../ui/select';
 import { useDateText } from './date-text';
 import { parsePickerInput } from './parser';
@@ -201,24 +200,32 @@ export interface RepeatSectionProps {
   /** The due date the rule anchors on: the draft's, or today when the task has none yet. */
   dueDate: IsoDate;
   ctx: ViewerDateContext;
-  onChange: (next: RepeatChoice | null) => void;
+  /** A Custom… edit: a draft, saved by Done or a click outside. */
+  onChange: (next: RepeatChoice) => void;
+  /** A preset was chosen: the picker saves it at once and closes (ADR 0077). */
+  onChoose: (next: RepeatChoice) => void;
+  /** Done under Custom…: save the draft and close. */
+  onDone: () => void;
   /** Kitchen sink: open the custom editor. */
   defaultCustom?: boolean | undefined;
-  /** Focus the selected option on mount (the "↻ Repeat" toggle opens the section). */
+  /** Focus the current option on mount (the panel opened). */
   autoFocus?: boolean | undefined;
 }
 
 /**
- * The date picker's "↻ Repeat" section (02 §7, FR-REC-1): the presets for the due date
- * (core `recurrencePresets`) and Custom… with frequency, interval, weekdays, monthly day or
- * nth/last weekday, an end (never, a date, a count) and the "after completion" basis. Every
- * change is a draft; the picker commits it with the date.
+ * The date picker's Repeat panel content (02 §7 item 6, FR-REC-1): the presets for the due
+ * date (core `recurrencePresets`) as a single-choice menu, and Custom… with frequency,
+ * interval, weekdays, monthly day or nth/last weekday, an end (never, a date, a count) and the
+ * "after completion" basis. A preset is saved at once; the arrow keys only move between them,
+ * which is why this is a menu and not a radio group. Custom edits are a draft.
  */
 export function RepeatSection({
   choice,
   dueDate,
   ctx,
   onChange,
+  onChoose,
+  onDone,
   defaultCustom = false,
   autoFocus = false,
 }: RepeatSectionProps) {
@@ -242,69 +249,76 @@ export function RepeatSection({
     onChange({ kind: 'custom', rule: ruleOf(next, dueDate), basis: next.basis });
   };
 
+  const summary = (() => {
+    const stored = choice ? repeatFields(choice, dueDate) : null;
+    return stored ? ruleText(stored.recurrence, stored.recurrenceBasis) : '';
+  })();
+
+  // The current option, or the first one, takes focus when the panel opens. Not through the
+  // menu's own autoFocus: that focuses the menu before its items exist (they render a frame
+  // later), and then no item is focused.
+  const sectionRef = useRef<HTMLElement>(null);
+  const [focusOnMount] = useState(autoFocus);
+  useEffect(() => {
+    if (!focusOnMount) return;
+    let frame = 0;
+    let tries = 0;
+    const focusCurrent = () => {
+      const items = sectionRef.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]');
+      const item =
+        [...(items ?? [])].find((el) => el.getAttribute('aria-checked') === 'true') ?? items?.[0];
+      if (item) item.focus();
+      else if (tries++ < 10) frame = requestAnimationFrame(focusCurrent);
+    };
+    focusCurrent();
+    return () => cancelAnimationFrame(frame);
+  }, [focusOnMount]);
+
   return (
     <section
+      ref={sectionRef}
       aria-label={t('repeat.label')}
       className="flex flex-col gap-2"
       data-testid="repeat-section"
     >
-      <div className="flex items-center gap-1">
-        <Repeat
-          className="size-4 shrink-0 text-text-muted"
-          strokeWidth={iconStrokeWidth}
-          aria-hidden
-        />
-        <span className="flex-1 ps-1 text-sm font-medium text-text">{t('repeat.label')}</span>
-        <IconButton
-          size="sm"
-          icon={X}
-          aria-label={t('repeat.remove')}
-          onPress={() => onChange(null)}
-        />
-      </div>
-      <RadioGroup
+      <Menu
         aria-label={t('repeat.presets')}
-        value={selected}
-        onChange={(id) => {
-          if (id === 'custom') {
+        selectionMode="single"
+        selectedKeys={selected ? [selected] : []}
+        // Otherwise Esc would clear the selection instead of reaching the picker (02 §7).
+        disallowEmptySelection
+        onAction={(key) => {
+          if (key === 'custom') {
             setCustom(true);
             onChange({ kind: 'custom', rule: ruleOf(fields, dueDate), basis: fields.basis });
             return;
           }
-          setCustom(false);
-          setChosenEnd(null);
-          onChange({ kind: 'preset', id: id as RecurrencePresetId });
+          onChoose({ kind: 'preset', id: key as RecurrencePresetId });
         }}
-        className="flex flex-col"
       >
-        {presets.map((preset, i) => (
-          <Radio
-            key={preset.id}
-            value={preset.id}
-            className={radioClass}
-            autoFocus={autoFocus && (selected === preset.id || (selected === '' && i === 0))}
-          >
-            <span className={radioDot} aria-hidden />
+        {presets.map((preset) => (
+          <MenuItem key={preset.id} id={preset.id}>
             {ruleText(preset.rule)}
-          </Radio>
+          </MenuItem>
         ))}
-        <Radio value="custom" className={radioClass} autoFocus={autoFocus && selected === 'custom'}>
-          <span className={radioDot} aria-hidden />
-          {t('repeat.custom')}
-        </Radio>
-      </RadioGroup>
-      {custom && <CustomEditor fields={fields} dueDate={dueDate} ctx={ctx} onChange={setFields} />}
-      {custom && choice && (
-        <p
-          className="px-1 text-sm text-text-secondary"
-          aria-live="polite"
-          data-testid="repeat-summary"
-        >
-          {(() => {
-            const stored = repeatFields(choice, dueDate);
-            return stored ? ruleText(stored.recurrence, stored.recurrenceBasis) : '';
-          })()}
-        </p>
+        <MenuItem id="custom">{t('repeat.custom')}</MenuItem>
+      </Menu>
+      {custom && (
+        <>
+          <CustomEditor fields={fields} dueDate={dueDate} ctx={ctx} onChange={setFields} />
+          <div className="flex items-center gap-2">
+            <p
+              className="min-w-0 flex-1 px-1 text-sm text-text-secondary"
+              aria-live="polite"
+              data-testid="repeat-summary"
+            >
+              {summary}
+            </p>
+            <Button size="sm" variant="primary" onPress={onDone} isDisabled={!choice}>
+              {t('repeat.done')}
+            </Button>
+          </div>
+        </>
       )}
     </section>
   );

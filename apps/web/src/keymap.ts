@@ -213,7 +213,8 @@ export const keymap = {
   dateNextWeek: { keys: ['Alt+W'], scope: 'picker', section: 'dates' },
   dateWeekend: { keys: ['Alt+E'], scope: 'picker', section: 'dates' },
   dateNone: { keys: ['Alt+0'], scope: 'picker', section: 'dates' },
-  // P10 (02 §7): opens the picker's reminder section.
+  // P10 (02 §7, ADR 0077): open the picker's Repeat and Reminders panels, or go back.
+  dateRepeat: { keys: ['Alt+P'], scope: 'picker', section: 'dates' },
   dateReminder: { keys: ['Alt+R'], scope: 'picker', section: 'dates' },
 
   // Palette-only commands (no keys; the palette registers their handlers).
