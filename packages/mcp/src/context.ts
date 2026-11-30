@@ -385,9 +385,16 @@ export class CallContext {
     return out;
   }
 
-  /** The user's today, for the summaries of date views. */
-  async today(): Promise<{ today: string; timezone: string }> {
+  /**
+   * The user's today, for the summaries of date views, and their lead time for recurring tasks
+   * (ADR 0078; a server from before it holds them until their day).
+   */
+  async today(): Promise<{ today: string; timezone: string; recurringLeadDays: number }> {
     const me = await this.me();
-    return { today: todayIn(me.timezone, this.now()), timezone: me.timezone };
+    return {
+      today: todayIn(me.timezone, this.now()),
+      timezone: me.timezone,
+      recurringLeadDays: me.prefs?.recurringLeadDays ?? 0,
+    };
   }
 }

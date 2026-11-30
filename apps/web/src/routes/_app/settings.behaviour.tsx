@@ -26,6 +26,7 @@ function BehaviourRoute() {
         swipeRight: prefs.swipeRight,
         defaultOrgId: prefs.defaultOrgId,
         startPage: prefs.startPage,
+        recurringLeadDays: prefs.recurringLeadDays,
       }}
       onChange={(patch: Partial<BehaviourSettings>) =>
         update

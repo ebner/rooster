@@ -45,6 +45,11 @@ export interface ViewerDateContext {
   timeFormat: TimeFormat;
   /** The viewer's IANA zone; new times are stored with it as `dueTz`. */
   timezone: string;
+  /**
+   * ADR 0078 (`prefs.recurringLeadDays`): how many days before its day a recurring task is back
+   * in its group in My tasks; until then it waits in Recurring.
+   */
+  recurringLeadDays: number;
 }
 
 /** True when both describe the same due date, time, start date and repeat. */

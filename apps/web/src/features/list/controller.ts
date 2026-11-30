@@ -426,7 +426,10 @@ export class ListController {
       this.hasUpcoming() &&
       task !== undefined &&
       Boolean(task.placement) &&
-      isUpcoming(task, this.deps.dateContext().today)
+      isUpcoming(task, {
+        today: this.deps.dateContext().today,
+        leadDays: this.deps.dateContext().recurringLeadDays,
+      })
     );
   }
 
@@ -504,7 +507,8 @@ export class ListController {
         sent.length === 1
           ? this.t('upcoming.movedOne', {
               title: first.title,
-              date: upcomingDayLabel(first, this.deps.dateContext(), true),
+              // "… is in Recurring until Mon": the day it is back in its group.
+              date: upcomingDayLabel(first, this.deps.dateContext(), true, true),
             })
           : this.t('upcoming.movedMany', { count: sent.length }),
     });

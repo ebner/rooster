@@ -47,6 +47,10 @@ function addDays(date: string, n: number): string {
 
 async function signInPersonal(page: Page, name: string) {
   await signInAs(page, uniqueEmail(name));
+  // Held until the day itself (ADR 0068); the default lead time (ADR 0078) is a week.
+  expect(
+    (await apiCall(page, 'PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 0 } })).status(),
+  ).toBe(200);
   const orgId = await personalOrg(page);
   const home = page.url();
   return { orgId, home };

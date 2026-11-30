@@ -70,6 +70,7 @@ export const prefsExample = {
   emailMode: 'batch',
   defaultOrgId: null,
   startPage: 'last',
+  recurringLeadDays: 7,
 };
 
 export const meExample = {

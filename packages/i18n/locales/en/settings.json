@@ -212,6 +212,12 @@
       "seconds": "{seconds, number} s",
       "untilReload": "Until reload"
     },
+    "recurringTitle": "Recurring tasks",
+    "recurringLead": {
+      "label": "Back in their group",
+      "body": "A recurring task waits in Recurring at the end of My tasks, and is back in its group this long before its day. Today and Next 7 days always show it by date.",
+      "before": "{days, plural, =0 {On the day} =7 {1 week before} =14 {2 weeks before} one {# day before} other {# days before}}"
+    },
     "swipeTitle": "Swipe actions",
     "swipeBody": "On phones, swipe a task right or left to act on it at once.",
     "swipeRight": "Swipe right",

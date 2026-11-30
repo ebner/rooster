@@ -1,7 +1,7 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { dueState, isValidIsoDate } from '@rooster/core/dates';
 import { isValidSlug } from '@rooster/core/schemas/org';
-import { isUpcoming, upcomingDay } from '@rooster/core/upcoming';
+import { isUpcoming, type UpcomingWindow, upcomingDay } from '@rooster/core/upcoming';
 import type { Group, Member, Org, Tag, Task } from './context.ts';
 
 /**
@@ -126,23 +126,26 @@ export interface RowContext {
   members?: ReadonlyMap<string, Member> | undefined;
   meId: string;
   today: string;
+  /** The user's `recurringLeadDays` (ADR 0078): when a held recurring task is back. */
+  recurringLeadDays: number;
   timezone: string;
   nowMs: number;
 }
 
 /**
- * Whether the user's My tasks holds the task in its Recurring section on `today` (ADR 0068): an open,
- * top-level recurring task whose day (start date, else due date) hasn't come. Responses are
- * only type-cast, so a rule that is not a string or a day that is not a date never counts.
+ * Whether the user's My tasks holds the task in its Recurring section (ADR 0068, 0078): an open,
+ * top-level recurring task whose day (start date, else due date) is more than the user's lead
+ * time away. Responses are only type-cast, so a rule that is not a string or a day that is not a
+ * date never counts.
  */
 export function heldUpcoming(
   task: Pick<Task, 'parentId' | 'recurrence' | 'startDate' | 'dueDate' | 'completedAt'>,
-  today: string,
+  window: UpcomingWindow,
 ): boolean {
   return (
     typeof task.recurrence === 'string' &&
     canonical.date(upcomingDay(task)) !== null &&
-    isUpcoming(task, today)
+    isUpcoming(task, window)
   );
 }
 
@@ -185,7 +188,9 @@ export function taskRow(task: Task, ctx: RowContext): Record<string, unknown> {
     row.repeat = task.recurrence;
     if (task.recurrenceBasis === 'completion') row.repeatFrom = 'completion';
   }
-  if (heldUpcoming(task, ctx.today)) row.upcoming = true;
+  if (heldUpcoming(task, { today: ctx.today, leadDays: ctx.recurringLeadDays })) {
+    row.upcoming = true;
+  }
   const nextReminder = isoInstant(task.nextReminderAt);
   if (nextReminder !== null) row.nextReminder = nextReminder;
   if (task.completedAt !== null) row.completed = true;

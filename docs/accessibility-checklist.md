@@ -66,7 +66,7 @@ This checklist is the part a machine can't judge: what a screen reader actually 
 4. "New task" (the floating button) → an edit field with the accessory bar ("Date", "Next", …) above the keyboard.
 5. Long-press a row with a double-tap-and-hold. → Selection mode: "1 selected" is announced. The bulk toolbar ("Bulk actions for 1 task") replaces the bottom nav, and its buttons read "Complete", "Date", "Move to", "Tag", "Delete". "Done" leaves selection mode.
 6. Due date sheet: each choice reads its label and date ("Tomorrow, Sat 11 Oct").
-7. Settings → Behaviour: the swipe action pickers read their current value.
+7. Settings → Behaviour: the swipe action pickers and "Back in their group" read their current value ("1 week before").
 
 ## 7. Sidebar sections, All organisations and views (VoiceOver macOS, NVDA; 1.11)
 

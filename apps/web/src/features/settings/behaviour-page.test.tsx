@@ -6,6 +6,7 @@ import {
   BehaviourPage,
   type BehaviourSettings,
   hideDelayValues,
+  leadDayValues,
   shownDefaultOrg,
 } from './behaviour-page';
 
@@ -96,6 +97,18 @@ describe('Settings → Behaviour: All organisations (ADR 0073 A4, A6)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Default organisation/ }));
     fireEvent.click(await screen.findByRole('option', { name: 'Personal' }));
     expect(onChange).toHaveBeenCalledWith({ defaultOrgId: null });
+  });
+
+  test('ADR 0078: Back in their group shows a week by default and saves the lead time', async () => {
+    const onChange = renderPage();
+    const field = screen.getByRole('button', { name: /Back in their group/ });
+    expect(field.textContent).toContain('1 week before');
+    fireEvent.click(field);
+    fireEvent.click(await screen.findByRole('option', { name: 'On the day' }));
+    expect(onChange).toHaveBeenCalledWith({ recurringLeadDays: 0 });
+    // A value set through the API stays a choice of its own.
+    expect(leadDayValues(5)).toEqual([0, 1, 3, 5, 7, 14]);
+    expect(leadDayValues(7)).toEqual([0, 1, 3, 7, 14]);
   });
 
   test('an org the user left shows as Personal', () => {

@@ -30,7 +30,7 @@ export const timeZoneSchema = z
   .string()
   .refine(isValidTimeZone, { error: 'Expected an IANA timezone such as Europe/Stockholm' });
 
-import { DEFAULT_PREFS, START_PAGES, SWIPE_ACTIONS } from '../limits.ts';
+import { DEFAULT_PREFS, RECURRING_LEAD_DAYS_MAX, START_PAGES, SWIPE_ACTIONS } from '../limits.ts';
 
 export { DEFAULT_PREFS, START_PAGES, SWIPE_ACTIONS } from '../limits.ts';
 export const swipeActionSchema = z.enum(SWIPE_ACTIONS);
@@ -60,6 +60,11 @@ export const prefsSchema = z.object({
   defaultOrgId: idSchema.nullable(),
   /** Phase 13 (ADR 0073 A6): Settings → Behaviour, "Open rooster on". */
   startPage: startPageSchema,
+  /**
+   * Settings → Behaviour (ADR 0078, amends 0068): a recurring task is back in its group this many days
+   * before its day; until then it waits in My tasks' Recurring section.
+   */
+  recurringLeadDays: z.int().min(0).max(RECURRING_LEAD_DAYS_MAX),
 });
 
 export const prefsPatchSchema = prefsSchema.partial();

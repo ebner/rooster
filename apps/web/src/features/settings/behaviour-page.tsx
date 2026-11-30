@@ -1,4 +1,4 @@
-import { START_PAGES, SWIPE_ACTIONS } from '@rooster/core/limits';
+import { RECURRING_LEAD_DAYS, START_PAGES, SWIPE_ACTIONS } from '@rooster/core/limits';
 import type { StartPage, SwipeAction } from '@rooster/core/schemas';
 import { Switch, Text } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,8 @@ export interface BehaviourSettings {
   defaultOrgId?: string | null;
   /** ADR 0073 A6: "Open rooster on". */
   startPage?: StartPage;
+  /** ADR 0078: how many days before its day a recurring task is back in its group. */
+  recurringLeadDays?: number;
 }
 
 export type BehaviourOrg = Pick<Org, 'id' | 'name' | 'isPersonal'>;
@@ -146,6 +148,16 @@ export function hideDelayValues(current: number): number[] {
   return values;
 }
 
+/** The lead-time choices, with a value set elsewhere (the API) kept as its own option. */
+export function leadDayValues(current: number): number[] {
+  const values: number[] = [...RECURRING_LEAD_DAYS];
+  if (!values.includes(current)) {
+    values.push(current);
+    values.sort((a, b) => a - b);
+  }
+  return values;
+}
+
 /**
  * The org the select shows for `defaultOrgId`: that org while the user is in it, else the
  * personal one (as `defaultOrgOf` resolves it for new tasks).
@@ -208,7 +220,8 @@ function AllOrgsSettings({
 /**
  * Settings → Behaviour (FR-SET-2): All organisations' default organisation and start page
  * (with two orgs or more; ADR 0073), dates in task names (02 §8), how long a completed task
- * stays (02 §3.6), and the phone's swipe actions, one per direction (02 §13.2). Each change is
+ * stays (02 §3.6), when a recurring task is back in its group (ADR 0078), and the phone's swipe
+ * actions, one per direction (02 §13.2). Each change is
  * saved to `user.prefs` at once.
  */
 export function BehaviourPage({ value, onChange, orgs, 'data-force': force }: BehaviourPageProps) {
@@ -240,6 +253,19 @@ export function BehaviourPage({ value, onChange, orgs, 'data-force': force }: Be
           }))}
           value={hideValue}
           onChange={(next) => onChange({ completeHideMs: Number(next) })}
+        />
+      </SettingsSection>
+      <SettingsSection title={t('behaviour.recurringTitle')}>
+        <Select
+          label={t('behaviour.recurringLead.label')}
+          description={t('behaviour.recurringLead.body')}
+          options={leadDayValues(value.recurringLeadDays ?? 7).map((days) => ({
+            id: String(days),
+            label: t('behaviour.recurringLead.before', { days }),
+          }))}
+          value={String(value.recurringLeadDays ?? 7)}
+          onChange={(next) => onChange({ recurringLeadDays: Number(next) })}
+          className="max-w-pane-min"
         />
       </SettingsSection>
       <SettingsSection title={t('behaviour.swipeTitle')} description={t('behaviour.swipeBody')}>

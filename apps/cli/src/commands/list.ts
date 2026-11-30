@@ -206,7 +206,7 @@ async function listMy(
       const tree: Section['rows'] = [];
       subtree(task, 0, tree, new Set());
       tasks.push(...tree.map((r) => r.task));
-      if (inUpcoming(task, ctx.today)) {
+      if (inUpcoming(task, ctx)) {
         upcoming.add(task.id);
         held.push({ task, group, rows: tree });
       } else rows.push(...tree);

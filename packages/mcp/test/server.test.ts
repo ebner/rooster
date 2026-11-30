@@ -427,12 +427,26 @@ describe('ADR 0068: Upcoming', () => {
     // The group each one goes back to stays on the row.
     expect(rows[5]?.group).toBe('Prio');
     expect(texts(result)[0]?.text).toContain(
-      '6 task(s) in acme, view my (the last 2 in Recurring until their day).',
+      '6 task(s) in acme, view my (the last 2 in Recurring until shortly before their day).',
     );
     const tools = (await mcp.listTools()).tools;
     expect(tools.find((t) => t.name === 'list_tasks')?.description).toContain(
       'never move them to bring them back',
     );
+  });
+
+  it("ADR 0078: the user's lead time brings them back early", async () => {
+    const { mcp } = await start({
+      ...baseRoutes(tasks),
+      'GET /api/v1/me': {
+        ...ME,
+        prefs: { ...(ME as { prefs?: object }).prefs, recurringLeadDays: 28 },
+      },
+    });
+    const result = await mcp.callTool({ name: 'list_tasks', arguments: {} });
+    const rows = dataOf(result).tasks as { upcoming?: boolean }[];
+    expect(rows.some((r) => r.upcoming)).toBe(false);
+    expect(texts(result)[0]?.text).not.toContain('Recurring');
   });
 
   it('the marker is on every row of such a task, not only in My tasks', async () => {

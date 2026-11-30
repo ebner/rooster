@@ -6,6 +6,9 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+- **Recurring tasks are back in their group a week before their day** (ADR 0078, amending 0068). A new pref, `prefs.recurringLeadDays` (0–28, default 7; Settings → Behaviour → "Back in their group"), sets how many days early; 0 is the old behaviour. The web list and badge, the TUI, `rooster ls` and MCP read it from `/me` (an older server means 0).
+
 ### Fixed
 - **Accessible names contain the visible label** (WCAG 2.5.3, axe-core 4.14's `label-content-name-mismatch`), so voice control can use what's on screen: "Send test to iOS", "Allow again: Google", "Delete permanently: <task>", "Group in My tasks: Inbox", the weekday toggles ("Mo, Monday"), an attachment without a preview ("Open <file>, no preview"); attachment download links are named by their row (file, size, uploader, date). Avatar initials are drawn as generated content, so a control's label (the person's or organisation's name) no longer misses them.
 - Tests: `@axe-core/playwright` 4.14.1.

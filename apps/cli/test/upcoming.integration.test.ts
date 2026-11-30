@@ -66,6 +66,10 @@ async function seed(): Promise<Seeded> {
   const cli = cliHarness();
   const login = await cli.run(['login', '--with-token', '--server', server.url], { stdin: token });
   expect(login.code).toBe(0);
+  // These tests hold a task until its day itself (ADR 0068); the default lead time is a week.
+  expect((await user.api('PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 0 } })).status).toBe(
+    200,
+  );
   const { data: me } = await user.api<{ timezone: string }>('GET', '/api/v1/me');
   const day = todayIn(me.timezone, Date.now());
   const group = await user.api<{ group: { id: string } }>('POST', '/api/v1/orgs/personal/groups', {
@@ -207,6 +211,21 @@ describe('ADR 0068: rooster ls', () => {
     // The smart views go by date: Review is in the week, held back or not.
     expect(stripAnsi((await cli.run(['week'])).stdout)).toContain('Review');
     expect((await cli.run(['today', '--upcoming'])).code).toBe(2);
+  });
+
+  it("ADR 0078: the user's lead time brings them back early, set through the API", async () => {
+    const { cli, user } = await seed();
+    // Gym starts in 2 days, Review is due tomorrow, Plants in 3 days: a 2-day lead holds Plants.
+    expect(
+      (await user.api('PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 2 } })).status,
+    ).toBe(200);
+    const two = stripAnsi((await cli.run(['ls'])).stdout);
+    expect(two).toContain('1 task in Recurring not shown (add --upcoming)');
+    // The default, a week, holds none of them.
+    expect(
+      (await user.api('PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 7 } })).status,
+    ).toBe(200);
+    expect(stripAnsi((await cli.run(['ls'])).stdout)).not.toContain('Recurring');
   });
 
   it('on its day a task is back in its group, at its own position', async () => {
@@ -369,7 +388,9 @@ describe('ADR 0068: MCP (in process, over a PAT)', () => {
         ['Gym', true],
         ['Plants', true],
       ]);
-      expect(result.content[0]?.text).toContain('(the last 3 in Recurring until their day)');
+      expect(result.content[0]?.text).toContain(
+        '(the last 3 in Recurring until shortly before their day)',
+      );
 
       const today = (await mcp.callTool({ name: 'list_tasks', arguments: { view: 'today' } })) as {
         structuredContent: { tasks: { title: string }[] };

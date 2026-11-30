@@ -33,7 +33,8 @@ async function setup(tasks: Record<number, FixtureTask[]>) {
     return send(op, org);
   };
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  queryClient.setQueryData(queryKeys.me, fixtureMe);
+  // Held until the day itself (ADR 0068); the lead time (ADR 0078) has its own test.
+  queryClient.setQueryData(queryKeys.me, { ...fixtureMe, prefs: { recurringLeadDays: 0 } });
   render(
     <QueryClientProvider client={queryClient}>
       <ListTransportContext.Provider value={transport}>

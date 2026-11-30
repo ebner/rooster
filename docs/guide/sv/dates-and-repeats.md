@@ -112,7 +112,9 @@ Nästa uppgift i serien skapas åt samma person, i samma grupp, direkt under den
 
 ### Delen Återkommande
 
-En återkommande uppgift visas inte i sin grupp förrän på sin dag: startdatumet om den har ett, annars förfallodatumet. Fram till dess finns den under **↻ Återkommande**, en hopfälld del längst ner i Mina uppgifter, sorterad efter datum. Varje uppgift där visar vilken grupp den går tillbaka till. Klicka eller tryck på **Återkommande** för att se vad som väntar. På sin dag är uppgiften tillbaka i sin grupp, på den plats du gav den.
+En återkommande uppgift visas inte i sin grupp förrän en vecka före sin dag: startdatumet om den har ett, annars förfallodatumet. Fram till dess finns den under **↻ Återkommande**, en hopfälld del längst ner i Mina uppgifter, sorterad efter datum. Varje uppgift där visar vilken grupp den går tillbaka till: den den skapades i, om du inte har flyttat den. Klicka eller tryck på **Återkommande** för att se vad som väntar. En vecka före sin dag är uppgiften tillbaka i sin grupp, på den plats du gav den.
+
+Vill du ändra hur tidigt väljer du **Tillbaka i sin grupp** under Inställningar → Beteende: samma dag, 1 dag, 3 dagar, 1 vecka (standard) eller 2 veckor före.
 
 Idag och Kommande 7 dagar går efter datum, så där syns en återkommande uppgift på sin dag och veckan före, precis som förut. Vill du ha tillbaka en uppgift tidigare ger du den ett tidigare datum. Uppgifter under Återkommande kan markeras som klara, redigeras och öppnas, men inte flyttas.
 

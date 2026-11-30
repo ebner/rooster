@@ -1,6 +1,6 @@
 import { diffDays, formatRelative } from '@rooster/core/dates';
 import type { Task } from '@rooster/core/schemas';
-import { upcomingDay } from '@rooster/core/upcoming';
+import { returnDay, upcomingDay } from '@rooster/core/upcoming';
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { onSessionDataCleared } from '../../data/session-events';
@@ -58,10 +58,15 @@ export function useUpcomingOpen(userId: string, orgId: string): boolean {
  */
 export function upcomingDayLabel(
   task: Pick<Task, 'startDate' | 'dueDate'>,
-  ctx: Pick<ViewerDateContext, 'today' | 'locale' | 'dateFormat' | 'timeFormat'>,
+  ctx: Pick<
+    ViewerDateContext,
+    'today' | 'locale' | 'dateFormat' | 'timeFormat' | 'recurringLeadDays'
+  >,
   inline = false,
+  /** The day it is back in its group (ADR 0078), not its own day. */
+  back = false,
 ): string {
-  const day = upcomingDay(task);
+  const day = back ? returnDay(task, ctx.recurringLeadDays) : upcomingDay(task);
   if (day === null) return '';
   const label = formatRelative({ dueDate: day }, ctx);
   return inline && Math.abs(diffDays(day, ctx.today)) <= 1

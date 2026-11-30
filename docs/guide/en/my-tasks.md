@@ -22,7 +22,7 @@ The **Inbox** is a special group pinned at the top. It collects tasks that arriv
 
 ### Recurring
 
-**↻ Recurring** is a collapsed section at the end of the list. It holds repeating tasks whose day hasn't come yet, so a weekly task doesn't sit in your *Today* group all week. On its day a task goes back to its own group. See [The Recurring section](./dates-and-repeats.md#the-recurring-section).
+**↻ Recurring** is a collapsed section at the end of the list. It holds repeating tasks whose day is more than a week away (you can change how long in Settings → Behaviour), so a monthly task doesn't sit in your *Today* group all month. A week before its day a task goes back to its own group. See [The Recurring section](./dates-and-repeats.md#the-recurring-section).
 
 ## Add and edit tasks
 

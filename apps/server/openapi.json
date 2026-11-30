@@ -1761,7 +1761,8 @@
             "digestTime": "07:00",
             "emailMode": "batch",
             "defaultOrgId": null,
-            "startPage": "last"
+            "startPage": "last",
+            "recurringLeadDays": 7
           },
           "isAdmin": false,
           "orgs": [
@@ -1854,6 +1855,11 @@
               "last",
               "all-today"
             ]
+          },
+          "recurringLeadDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 28
           }
         },
         "required": [
@@ -1866,7 +1872,8 @@
           "digestTime",
           "emailMode",
           "defaultOrgId",
-          "startPage"
+          "startPage",
+          "recurringLeadDays"
         ],
         "example": {
           "parseTitleDates": true,
@@ -1878,7 +1885,8 @@
           "digestTime": "07:00",
           "emailMode": "batch",
           "defaultOrgId": null,
-          "startPage": "last"
+          "startPage": "last",
+          "recurringLeadDays": 7
         }
       },
       "Org": {
@@ -2073,6 +2081,11 @@
                   "last",
                   "all-today"
                 ]
+              },
+              "recurringLeadDays": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 28
               }
             },
             "description": "Merged into the stored prefs: send only the keys that change."

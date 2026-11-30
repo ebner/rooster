@@ -59,6 +59,13 @@ export const SWIPE_ACTIONS = ['complete', 'date', 'move', 'delete', 'none'] as c
  */
 export const START_PAGES = ['last', 'all-today'] as const;
 
+/**
+ * ADR 0078 (amends 0068): how many days before its day a recurring task is back in its group
+ * in My tasks (`prefs.recurringLeadDays`); the choices Settings → Behaviour offers.
+ */
+export const RECURRING_LEAD_DAYS = [0, 1, 3, 7, 14] as const;
+export const RECURRING_LEAD_DAYS_MAX = 28;
+
 export const DEFAULT_PREFS: Prefs = {
   parseTitleDates: true,
   completeHideMs: 1500,
@@ -70,4 +77,5 @@ export const DEFAULT_PREFS: Prefs = {
   emailMode: 'batch',
   defaultOrgId: null,
   startPage: 'last',
+  recurringLeadDays: 7,
 };

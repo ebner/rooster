@@ -218,7 +218,7 @@ export function createRoosterMcpServer(options: RoosterMcpOptions): McpServer {
     {
       title: 'List tasks',
       description:
-        'Tasks in a view, as compact rows (ref, title, due, group, tags). "my" is My tasks in group order; "today" includes overdue; "week" is the next 7 days; "everyone" lists every open task in a shared org. Any other value names one of the org\'s saved views (list_views) by name or id: its matching tasks, by person (the user first, then members alphabetically, then unassigned) and then by due date, exactly as the user sees the view; the built-in names win when a saved view has the same name, so use its id then. With allOrgs, "today", "week" and "overdue" span every organisation in one list (by due date, then the user\'s org order), and each row names its org. Rows marked upcoming are repeating tasks the user\'s list holds in its Recurring section until their day (listed last in "my"); they return to their group by themselves, so never move them to bring them back.',
+        'Tasks in a view, as compact rows (ref, title, due, group, tags). "my" is My tasks in group order; "today" includes overdue; "week" is the next 7 days; "everyone" lists every open task in a shared org. Any other value names one of the org\'s saved views (list_views) by name or id: its matching tasks, by person (the user first, then members alphabetically, then unassigned) and then by due date, exactly as the user sees the view; the built-in names win when a saved view has the same name, so use its id then. With allOrgs, "today", "week" and "overdue" span every organisation in one list (by due date, then the user\'s org order), and each row names its org. Rows marked upcoming are repeating tasks the user\'s list holds in its Recurring section until shortly before their day (the user\'s lead time, a week by default; listed last in "my"); they return to their group by themselves, so never move them to bring them back.',
       inputSchema: z.object({
         org: orgArg,
         view: z
@@ -298,10 +298,12 @@ export function createRoosterMcpServer(options: RoosterMcpOptions): McpServer {
         tasks = tasks.slice(0, MAX_ROWS);
         truncated = true;
       }
-      const { today, timezone } = await ctx.today();
-      const upcoming = view === 'my' ? tasks.filter((task) => heldUpcoming(task, today)).length : 0;
+      const { today, timezone, recurringLeadDays } = await ctx.today();
+      const window = { today, leadDays: recurringLeadDays };
+      const upcoming =
+        view === 'my' ? tasks.filter((task) => heldUpcoming(task, window)).length : 0;
       return toolResult(
-        `${tasks.length} task(s) in ${orgText(org)}, view ${view}${upcoming > 0 ? ` (the last ${upcoming} in Recurring until their day)` : ''}${truncated ? ' (truncated; narrow with group or tag)' : ''}. Today is ${canonical.date(today) ?? 'unknown'} (${canonical.zone(timezone) ?? 'unknown zone'}).`,
+        `${tasks.length} task(s) in ${orgText(org)}, view ${view}${upcoming > 0 ? ` (the last ${upcoming} in Recurring until shortly before their day)` : ''}${truncated ? ' (truncated; narrow with group or tag)' : ''}. Today is ${canonical.date(today) ?? 'unknown'} (${canonical.zone(timezone) ?? 'unknown zone'}).`,
         {
           org: org.slug,
           view,
@@ -963,7 +965,7 @@ export function createRoosterMcpServer(options: RoosterMcpOptions): McpServer {
       {
         title: 'My tasks',
         description:
-          "A Markdown rendering of the user's My tasks in one org, by group, then Recurring: repeating tasks held there until their day.",
+          "A Markdown rendering of the user's My tasks in one org, by group, then Recurring: repeating tasks held there until shortly before their day (the user's lead time).",
         mimeType: 'text/markdown',
       },
       async (uri, variables) => {
@@ -993,7 +995,7 @@ async function rowContext(
   withMembers: boolean,
 ): Promise<RowContext> {
   const me = await ctx.me();
-  const { today, timezone } = await ctx.today();
+  const { today, timezone, recurringLeadDays } = await ctx.today();
   const groups = org === undefined ? [] : await ctx.groups(org.id).catch(() => []);
   const tags = org === undefined ? [] : await ctx.tags(org.id).catch(() => []);
   const members =
@@ -1007,6 +1009,7 @@ async function rowContext(
     members: new Map(members.map((m) => [m.userId, m])),
     meId: me.id,
     today,
+    recurringLeadDays,
     timezone,
     nowMs: ctx.now(),
   };
@@ -1014,7 +1017,8 @@ async function rowContext(
 
 /**
  * My tasks: the placed tasks of my list in group order, then position; then Recurring, the
- * repeating tasks held out of their groups until their day, by day (ADR 0068).
+ * repeating tasks held out of their groups until the user's lead time before their day, by day
+ * (ADR 0068, 0078).
  */
 async function myTasks(
   ctx: CallContext,
@@ -1023,7 +1027,7 @@ async function myTasks(
 ): Promise<Task[]> {
   const groups = await ctx.groups(org.id);
   const { tasks } = await ctx.myList(org.id);
-  const { today } = await ctx.today();
+  const { today, recurringLeadDays } = await ctx.today();
   let tagId: string | null | undefined;
   if (filter.tag !== undefined) {
     const wanted = filter.tag.toLocaleLowerCase();
@@ -1046,7 +1050,7 @@ async function myTasks(
         compareKeys(a.placement?.position ?? '', b.placement?.position ?? '') ||
         compareKeys(a.id, b.id),
     );
-  const held = (task: Task) => heldUpcoming(task, today);
+  const held = (task: Task) => heldUpcoming(task, { today, leadDays: recurringLeadDays });
   return [...listed.filter((task) => !held(task)), ...listed.filter(held).sort(compareUpcoming)];
 }
 
@@ -1280,7 +1284,7 @@ async function myTasksMarkdown(ctx: CallContext, org: Org): Promise<string> {
   const byGroup = new Map<string, Task[]>();
   const upcoming: Task[] = [];
   for (const task of tasks) {
-    if (heldUpcoming(task, rows.today)) {
+    if (heldUpcoming(task, { today: rows.today, leadDays: rows.recurringLeadDays })) {
       upcoming.push(task);
       continue;
     }
@@ -1300,7 +1304,7 @@ async function myTasksMarkdown(ctx: CallContext, org: Org): Promise<string> {
       '',
       `## Recurring (${upcoming.length})`,
       '',
-      "_Repeating tasks held out of their groups until their day; each goes back to its group by itself. Don't move them to bring them back._",
+      "_Repeating tasks held out of their groups until shortly before their day; each goes back to its group by itself. Don't move them to bring them back._",
       '',
     );
     for (const task of upcoming) lines.push(markdownRow(task, rows));

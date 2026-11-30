@@ -29,13 +29,21 @@ export interface DateContext {
   locale: Locale;
   dateFormat: DateFormat;
   timeFormat: TimeFormat;
+  /** ADR 0078: how many days before its day a recurring task is back in its group. */
+  recurringLeadDays: number;
 }
 
 export function dateContext(
-  me: { timezone: string; dateFormat: DateFormat; timeFormat: TimeFormat },
+  me: {
+    timezone: string;
+    dateFormat: DateFormat;
+    timeFormat: TimeFormat;
+    prefs?: { recurringLeadDays?: number | undefined } | undefined;
+  },
   locale: Locale,
   nowMs: number,
 ): DateContext {
+  const lead = me.prefs?.recurringLeadDays;
   return {
     today: todayIn(me.timezone, nowMs),
     nowMs,
@@ -43,6 +51,8 @@ export function dateContext(
     locale,
     dateFormat: me.dateFormat,
     timeFormat: me.timeFormat,
+    // A server from before ADR 0078 holds them until their day. Responses are untrusted.
+    recurringLeadDays: Number.isInteger(lead) && (lead as number) >= 0 ? (lead as number) : 0,
   };
 }
 
@@ -223,12 +233,12 @@ export function inUpcoming(
     dueDate: string | null;
     completedAt: number | null;
   },
-  today: string,
+  dates: Pick<DateContext, 'today' | 'recurringLeadDays'>,
 ): boolean {
   return (
     typeof task.recurrence === 'string' &&
     isValidIsoDate(upcomingDay(task)) &&
-    isUpcoming(task, today)
+    isUpcoming(task, { today: dates.today, leadDays: dates.recurringLeadDays })
   );
 }
 

@@ -1,4 +1,5 @@
 import { todayIn } from '@rooster/core/dates';
+import { DEFAULT_PREFS } from '@rooster/core/limits';
 import { useEffect, useMemo, useState } from 'react';
 import { useDisplayPrefs, useMe } from '../../data/me';
 import type { ViewerDateContext } from './types';
@@ -46,7 +47,9 @@ export function useMinuteClock(): number {
  */
 export function useViewerDateContext(): ViewerDateContext {
   const prefs = useDisplayPrefs();
-  const weekStart = useMe().data?.user.weekStart ?? 1;
+  const me = useMe().data;
+  const weekStart = me?.user.weekStart ?? 1;
+  const recurringLeadDays = me?.prefs?.recurringLeadDays ?? DEFAULT_PREFS.recurringLeadDays;
   const nowMs = useMinuteClock();
   const today = todayIn(prefs.timezone, nowMs);
   return useMemo(
@@ -58,7 +61,8 @@ export function useViewerDateContext(): ViewerDateContext {
       dateFormat: prefs.dateFormat,
       timeFormat: prefs.timeFormat,
       timezone: prefs.timezone,
+      recurringLeadDays,
     }),
-    [today, nowMs, prefs, weekStart],
+    [today, nowMs, prefs, weekStart, recurringLeadDays],
   );
 }

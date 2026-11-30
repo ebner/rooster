@@ -20,6 +20,8 @@ const viewerTz = 'Europe/Stockholm';
 const nowMs = Date.UTC(2026, 9, 5, 8, 0);
 const today = todayIn(viewerTz, nowMs);
 const ctx: ViewContext = { today, nowMs, viewerTz, viewerId: ME, showCompleted: false };
+/** My tasks' count holds recurring tasks back until their day (ADR 0068). */
+const countCtx = { ...ctx, recurringLeadDays: 0 };
 
 const [p0, p1, p2, p3, p4] = generateNKeysBetween(null, null, 5) as [
   string,
@@ -231,7 +233,7 @@ describe('selectView (02 §10)', () => {
 
 describe('viewCounts', () => {
   it('counts open tasks only; my = placed rows of My tasks', () => {
-    expect(viewCounts(source(), ctx)).toEqual({
+    expect(viewCounts(source(), countCtx)).toEqual({
       my: 11,
       today: 10,
       week: 7,
@@ -241,7 +243,7 @@ describe('viewCounts', () => {
   });
 
   it('agrees with selectView for every smart view', () => {
-    const counts = viewCounts(source(), ctx);
+    const counts = viewCounts(source(), countCtx);
     for (const view of SMART_VIEWS) {
       const total = selectView(source(), view, ctx).reduce((n, s) => n + s.taskIds.length, 0);
       expect(total, view).toBe(counts[view]);
@@ -252,14 +254,16 @@ describe('viewCounts', () => {
     const weekly = 'FREQ=WEEKLY';
     const later = task('later', { ...at('home', p3), dueDate: '2026-10-08', recurrence: weekly });
     const due = task('due', { ...at('home', p4), dueDate: '2026-10-05', recurrence: weekly });
-    const counts = viewCounts(source([later, due]), ctx);
+    const counts = viewCounts(source([later, due]), countCtx);
     expect(counts.my).toBe(1);
     expect(counts.week).toBe(2);
     expect(counts.today).toBe(1);
+    // ADR 0078: with a lead time of 3 days, the one due in 3 days counts again.
+    expect(viewCounts(source([later, due]), { ...countCtx, recurringLeadDays: 3 }).my).toBe(2);
   });
 
   it('is all zeros for an empty org', () => {
-    expect(viewCounts(source([]), ctx)).toEqual({
+    expect(viewCounts(source([]), countCtx)).toEqual({
       my: 0,
       today: 0,
       week: 0,
@@ -310,7 +314,7 @@ describe('performance (AC-2.12 budget)', () => {
       expect(performance.now() - start, view).toBeLessThan(50);
     }
     const start = performance.now();
-    viewCounts(s, ctx);
+    viewCounts(s, countCtx);
     expect(performance.now() - start).toBeLessThan(50);
   });
 });

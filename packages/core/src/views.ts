@@ -252,14 +252,18 @@ function compareDue(a: Task, b: Task): number {
 /** Sidebar badges for one org; counts ignore `showCompleted` (always open tasks only). */
 export function viewCounts(
   source: ViewSource,
-  ctx: Omit<ViewContext, 'showCompleted'>,
+  ctx: Omit<ViewContext, 'showCompleted'> & { recurringLeadDays: number },
 ): ViewCounts {
   const counts: ViewCounts = { my: 0, today: 0, week: 0, overdue: 0, nodate: 0 };
   for (const task of Object.values(source.tasks)) {
     if (task.completedAt !== null || !isLive(task)) continue;
     // Rows of My tasks: placed in a group the source knows (the list renders per group), and
     // not waiting in Upcoming (ADR 0068).
-    if (task.placement && source.groups[task.placement.groupId] && !isUpcoming(task, ctx.today)) {
+    if (
+      task.placement &&
+      source.groups[task.placement.groupId] &&
+      !isUpcoming(task, { today: ctx.today, leadDays: ctx.recurringLeadDays })
+    ) {
       counts.my++;
     }
     if (task.assigneeId !== ctx.viewerId) continue;
@@ -364,7 +368,8 @@ export function allViewCounts(
 ): Pick<ViewCounts, AllView> {
   const total = { today: 0, week: 0, overdue: 0 };
   for (const { source } of sources) {
-    const counts = viewCounts(source, ctx);
+    // Only the date-based counts are summed; My tasks' (and its Recurring hold) doesn't apply.
+    const counts = viewCounts(source, { ...ctx, recurringLeadDays: 0 });
     total.today += counts.today;
     total.week += counts.week;
     total.overdue += counts.overdue;

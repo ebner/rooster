@@ -268,6 +268,7 @@ const DATES: DateContext = {
   locale: 'en',
   dateFormat: 'MMM d',
   timeFormat: '24h',
+  recurringLeadDays: 0,
 };
 
 const input = (patch: Partial<LinesInput> = {}): LinesInput => ({

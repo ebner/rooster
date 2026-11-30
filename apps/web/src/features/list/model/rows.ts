@@ -150,6 +150,8 @@ export interface RowOptions {
    * today leave their groups for the Upcoming section at the end.
    */
   today?: IsoDate | undefined;
+  /** ADR 0078: the viewer's lead time; a task is back in its group this many days early. */
+  recurringLeadDays?: number | undefined;
   /** The Upcoming section is folded (the default; a group drag folds it as well). */
   upcomingCollapsed?: boolean | undefined;
   /**
@@ -204,6 +206,7 @@ export function buildRows(state: ListState, options: RowOptions, cache?: RowCach
   const passes = (task: Task) =>
     filter.length === 0 || task.tagIds.some((id) => filter.includes(id));
   const { today } = options;
+  const lead = options.recurringLeadDays ?? 0;
   const pinned = options.inPlace ? cache?.get(options.inPlace) : undefined;
   const pinnedUpcoming = pinned?.kind === 'task' ? pinned.upcoming === true : undefined;
   /**
@@ -214,10 +217,10 @@ export function buildRows(state: ListState, options: RowOptions, cache?: RowCach
     today !== undefined &&
     (task.id === options.inPlace && pinnedUpcoming !== undefined
       ? pinnedUpcoming
-      : isUpcoming(task, today) ||
+      : isUpcoming(task, { today, leadDays: lead }) ||
         (task.completedAt !== null &&
           task.id in options.hiding &&
-          isUpcoming({ ...task, completedAt: null }, today)));
+          isUpcoming({ ...task, completedAt: null }, { today, leadDays: lead })));
 
   const inbox = inboxOf(state);
   const groups = normalGroups(state);

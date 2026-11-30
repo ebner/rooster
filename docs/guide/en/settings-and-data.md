@@ -5,7 +5,7 @@ Open **Settings** from the menu under your name at the bottom of the sidebar, wi
 | Section | What's there |
 |---|---|
 | **Profile** | Name, picture, language, time zone, date and time format, installing the app |
-| **Behaviour** | Default organisation and start page, dates in task names, how long completed tasks stay, swipe actions on phones |
+| **Behaviour** | Default organisation and start page, dates in task names, how long completed tasks stay, when recurring tasks are back in their group, swipe actions on phones |
 | **Notifications** | What reaches you where, push on this device, reminder and digest times |
 | **Calendar feed** | Your due dates in a calendar app |
 | **Security** | Signed-in devices, linked identities, connected apps and tokens |
@@ -27,6 +27,7 @@ Open **Settings** from the menu under your name at the bottom of the sidebar, wi
 - **Open rooster on:** **The last view** you had open in this browser (the default), or **All organisations · Today**.
 - **Recognise dates in task names:** with this on, typing "fri" or "tomorrow 14:00" in a task name gives the task that due date (see [Dates and repeating tasks](./dates-and-repeats.md)). Turn it off to keep names exactly as you type them.
 - **Hide completed tasks after:** how long a completed task stays in the list before it fades out: 1.5 s, 3 s, or **Until reload**, which keeps it until you leave the list or reload the page.
+- **Back in their group:** how long before its day a repeating task leaves **↻ Recurring** and is back in its group in My tasks: on the day, 1 day, 3 days, 1 week (the default) or 2 weeks before (see [The Recurring section](./dates-and-repeats.md#the-recurring-section)).
 - **Swipe actions:** choose what happens when you swipe a task right or left on a phone: Complete, Set date, Move to group, Delete, or Nothing. A preview shows what the swipe uncovers.
 
 ## Notifications and calendar feed

@@ -40,6 +40,10 @@ async function setup(): Promise<{ user: TestUser; cli: CliHarness; day: string }
   const cli = cliHarness();
   const login = await cli.run(['login', '--with-token', '--server', server.url], { stdin: token });
   expect(login.code).toBe(0);
+  // These tests hold a task until its day itself (ADR 0068); the default lead time is a week.
+  expect((await user.api('PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 0 } })).status).toBe(
+    200,
+  );
   const { data } = await user.api<{ timezone: string }>('GET', '/api/v1/me');
   return { user, cli, day: todayIn(data.timezone, Date.now()) };
 }

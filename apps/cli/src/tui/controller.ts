@@ -2,7 +2,7 @@ import { compareKeys } from '@rooster/core/ordering';
 import { type ListState, normalizeMyList, tasksInGroup } from '@rooster/core/reducers';
 import type { Group, Task } from '@rooster/core/schemas';
 import { parseSseInvalidate } from '@rooster/core/sse';
-import { upcomingDay } from '@rooster/core/upcoming';
+import { returnDay } from '@rooster/core/upcoming';
 import type { ViewCounts } from '@rooster/core/views';
 import {
   type Me,
@@ -1079,12 +1079,12 @@ export class TuiController {
 
   /** In My tasks, the task now waits in Upcoming rather than in its group (ADR 0068). */
   private leftForUpcoming(task: Task): boolean {
-    return this.state.view === 'my' && inUpcoming(task, this.state.dates.today);
+    return this.state.view === 'my' && inUpcoming(task, this.state.dates);
   }
 
-  /** "“Water plants” is in Recurring; back in its group: Mon" (ADR 0068). */
+  /** "“Water plants” is in Recurring; back in its group: Mon" (ADR 0068, 0078). */
   private upcomingNotice(task: Task): string {
-    const day = upcomingDay(task);
+    const day = returnDay(task, this.state.dates.recurringLeadDays);
     return this.t('msg.toUpcoming', {
       title: clean(task.title),
       day: day === null ? '' : dayLabel(day, this.state.dates),
@@ -1900,7 +1900,7 @@ export class TuiController {
       if (after !== null) await this.patchTask(id, { ...after });
       created = await this.addReminders(id, offsets);
     };
-    const wasUpcoming = inUpcoming(task, this.state.dates.today);
+    const wasUpcoming = inUpcoming(task, this.state.dates);
     void this.mutate(send, {
       ...(shown === null ? {} : { local: this.localTask(task, shown) }),
       // A date that sends the task to Upcoming takes it out of its group: say where it went.

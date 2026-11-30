@@ -1,4 +1,4 @@
-import type { IsoDate } from './dates/index.ts';
+import { addDays, type IsoDate } from './dates/index.ts';
 import { compareKeys } from './ordering.ts';
 import type { Task } from './schemas/index.ts';
 
@@ -22,15 +22,33 @@ export function upcomingDay(task: Pick<Task, 'startDate' | 'dueDate'>): IsoDate 
 }
 
 /**
- * Whether the task belongs in Upcoming on `today` (the viewer's today, in their timezone):
- * open, not deleted, top-level, recurring, and its day (`upcomingDay`) is after today. A
- * completed instance stays where it was, and a recurring subtask stays under its parent.
+ * When a waiting task is back in its group (ADR 0078, amending 0068): the viewer's today (in
+ * their timezone) and their `recurringLeadDays` pref, the days before its day that it returns.
  */
-export function isUpcoming(task: UpcomingFields, today: IsoDate): boolean {
+export interface UpcomingWindow {
+  today: IsoDate;
+  leadDays: number;
+}
+
+/** The day a waiting task is back in its group: its day, `leadDays` early. */
+export function returnDay(
+  task: Pick<Task, 'startDate' | 'dueDate'>,
+  leadDays: number,
+): IsoDate | null {
+  const day = upcomingDay(task);
+  return day === null ? null : addDays(day, -leadDays);
+}
+
+/**
+ * Whether the task waits in Recurring now: open, not deleted, top-level, recurring, and its day
+ * (`upcomingDay`) more than `leadDays` after today. A completed instance stays where it was, and
+ * a recurring subtask stays under its parent.
+ */
+export function isUpcoming(task: UpcomingFields, window: UpcomingWindow): boolean {
   if (task.completedAt !== null || (task.deletedAt ?? null) !== null) return false;
   if (task.parentId !== null || !task.recurrence) return false;
-  const day = upcomingDay(task);
-  return day !== null && day > today;
+  const back = returnDay(task, window.leadDays);
+  return back !== null && back > window.today;
 }
 
 /**

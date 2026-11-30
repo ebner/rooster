@@ -212,6 +212,12 @@
       "seconds": "{seconds, number} s",
       "untilReload": "Tills sidan laddas om"
     },
+    "recurringTitle": "Återkommande uppgifter",
+    "recurringLead": {
+      "label": "Tillbaka i sin grupp",
+      "body": "En återkommande uppgift väntar under Återkommande längst ner i Mina uppgifter och är tillbaka i sin grupp så här långt före sin dag. Idag och Kommande 7 dagar visar den alltid efter datum.",
+      "before": "{days, plural, =0 {Samma dag} =7 {1 vecka före} =14 {2 veckor före} one {# dag före} other {# dagar före}}"
+    },
     "swipeTitle": "Svepgester",
     "swipeBody": "Svep en uppgift åt höger eller vänster på mobilen för att direkt göra något med den.",
     "swipeRight": "Svep åt höger",

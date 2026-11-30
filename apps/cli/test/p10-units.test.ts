@@ -35,6 +35,7 @@ const ctx = (locale: 'en' | 'sv' = 'en'): DateContext => ({
   locale,
   dateFormat: locale === 'en' ? 'MMM d' : 'd MMM',
   timeFormat: '24h',
+  recurringLeadDays: 0,
 });
 
 describe('--remind values (P10, 07 §4)', () => {

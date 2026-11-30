@@ -437,6 +437,15 @@ describe('ADR 0068 Upcoming', () => {
     });
   });
 
+  test('ADR 0078: with a lead time the task is back in its group that many days early', () => {
+    // Due in 7 days: held with a 6-day lead, back in its group with a week.
+    const s = state([task('a', 'g1', 'a0'), weekly('w', 'g1', 'a1')]);
+    expect(ids(buildRows(s, open({ recurringLeadDays: 6 })))).toContain('upcoming');
+    const week = ids(buildRows(s, open({ recurringLeadDays: 7 })));
+    expect(week).not.toContain('upcoming');
+    expect(week.slice(0, 3)).toEqual(['group:g1', 'a', 'w']);
+  });
+
   test('folded by default; hidden entirely with nothing upcoming; no change without today', () => {
     const s = state([weekly('w', 'g1', 'a0')]);
     expect(ids(buildRows(s, options({ today }))).slice(-2)).toEqual(['add-group', 'upcoming']);

@@ -112,7 +112,9 @@ The next instance is made for the same person, in the same group, directly below
 
 ### The Recurring section
 
-A repeating task isn't shown in its group until its day: its start date if it has one, otherwise its due date. Until then it's listed under **↻ Recurring**, a collapsed section at the end of My tasks, sorted by date. Each task there shows the group it goes back to. Click or tap **Recurring** to see what's coming. On its day the task is back in its group, in the place you gave it.
+A repeating task isn't shown in its group until a week before its day: its start date if it has one, otherwise its due date. Until then it's listed under **↻ Recurring**, a collapsed section at the end of My tasks, sorted by date. Each task there shows the group it goes back to: the one it was created in, unless you moved it. Click or tap **Recurring** to see what's coming. A week before its day the task is back in its group, in the place you gave it.
+
+To change how early, use **Back in their group** in Settings → Behaviour: on the day, 1 day, 3 days, 1 week (the default) or 2 weeks before.
 
 Today and Next 7 days are by date, so they show a repeating task on its day and in the week before it, as always. To bring a task back early, give it an earlier date. Tasks in Recurring can be completed, edited and opened, but not moved.
 

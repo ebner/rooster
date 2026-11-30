@@ -57,6 +57,10 @@ function moveRequests(page: Page): Request[] {
 /** Today: Alpha, a weekly "Water the plants" due today, Beta. */
 async function setup(page: Page, name: string) {
   await signInAs(page, uniqueEmail(name));
+  // Held until the day itself (ADR 0068); the default lead time (ADR 0078) is a week.
+  expect(
+    (await apiCall(page, 'PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 0 } })).status(),
+  ).toBe(200);
   const orgId = await personalOrg(page);
   const today = await groupId(page, orgId, 'Today');
   const me = (await (await apiCall(page, 'GET', '/api/v1/me')).json()) as { timezone: string };

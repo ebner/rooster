@@ -27,6 +27,8 @@ interface CountsClock {
   today: string;
   nowMs: number;
   viewerTz: string;
+  /** ADR 0078: My tasks' count leaves out what waits in Recurring. */
+  recurringLeadDays: number;
 }
 
 const CountsClockContext = createContext<CountsClock | null>(null);
@@ -164,8 +166,16 @@ export function LiveViewCounts({ children }: { children: ReactNode }) {
   const date = useViewerDateContext();
   const clock = useMemo<CountsClock | null>(
     () =>
-      viewerId ? { viewerId, today: date.today, nowMs: date.nowMs, viewerTz: date.timezone } : null,
-    [viewerId, date.today, date.nowMs, date.timezone],
+      viewerId
+        ? {
+            viewerId,
+            today: date.today,
+            nowMs: date.nowMs,
+            viewerTz: date.timezone,
+            recurringLeadDays: date.recurringLeadDays,
+          }
+        : null,
+    [viewerId, date.today, date.nowMs, date.timezone, date.recurringLeadDays],
   );
   return (
     <CountsClockContext.Provider value={clock}>

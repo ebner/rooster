@@ -22,7 +22,7 @@ Grupperna är personliga. Två personer i samma organisation har var sina gruppe
 
 ### Återkommande
 
-**↻ Återkommande** är en hopfälld del längst ner i listan. Där ligger återkommande uppgifter vars dag inte har kommit än, så att en veckouppgift inte står i din grupp *Idag* hela veckan. På sin dag flyttar uppgiften tillbaka till sin egen grupp. Se [Delen Återkommande](./dates-and-repeats.md#delen-återkommande).
+**↻ Återkommande** är en hopfälld del längst ner i listan. Där ligger återkommande uppgifter vars dag ligger mer än en vecka bort (hur länge ändrar du under Inställningar → Beteende), så att en månadsuppgift inte står i din grupp *Idag* hela månaden. En vecka före sin dag flyttar uppgiften tillbaka till sin egen grupp. Se [Delen Återkommande](./dates-and-repeats.md#delen-återkommande).
 
 ## Lägga till och redigera uppgifter
 

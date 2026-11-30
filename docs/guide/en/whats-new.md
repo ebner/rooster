@@ -2,6 +2,11 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
+## Unreleased
+
+- **Repeating tasks show up in their group a week ahead.** A repeating task used to wait under ↻ Recurring until its very day, so one due tomorrow was missing from its group. Now it's back in its group a week before its day. Choose how early (or on the day, as before) with **Back in their group** in Settings → Behaviour. See [The Recurring section](./dates-and-repeats.md#the-recurring-section).
+- **Clearer names for screen readers and voice control.** Buttons and links now say what they show, for example "Send test to iOS" and "Allow again: Google".
+
 ## 1.12.0
 
 _2026-11-30_

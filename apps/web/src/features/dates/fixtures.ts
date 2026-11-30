@@ -20,6 +20,8 @@ export function sampleDateContext(
     dateFormat: locale === 'sv' ? 'd MMM' : 'MMM d',
     timeFormat: locale === 'sv' ? '24h' : '12h',
     timezone: sampleZone,
+    // Held until the day itself, as before ADR 0078; tests of the lead time set it.
+    recurringLeadDays: 0,
     ...overrides,
   };
 }

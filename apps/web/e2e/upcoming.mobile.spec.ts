@@ -50,6 +50,10 @@ test('ADR 0068 Recurring on a phone: a tap opens it, its rows never lift, today 
   // Both phone projects start workers in the same millisecond: keep their users apart.
   const project = test.info().project.name.replaceAll('-', '.');
   await signInAs(page, uniqueEmail(`upcoming.${project}`));
+  // Held until the day itself (ADR 0068); the default lead time (ADR 0078) is a week.
+  expect(
+    (await apiCall(page, 'PATCH', '/api/v1/me', { prefs: { recurringLeadDays: 0 } })).status(),
+  ).toBe(200);
   const orgId = await personalOrg(page);
   const today = await groupId(page, orgId, 'Today');
   const me = (await (await apiCall(page, 'GET', '/api/v1/me')).json()) as { timezone: string };

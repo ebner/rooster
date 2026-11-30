@@ -1,6 +1,6 @@
 # ADR 0068: Recurring tasks wait for their day (the Recurring section)
 
-- Status: accepted
+- Status: accepted; amended by ADR 0078 (a lead time: back in the group `prefs.recurringLeadDays` days before the day, default 7)
 - Date: 2026-11-11
 - Amends: 01 FR-REC-3 (adds FR-REC-5), 02 §4 (groups), 07 §4 (`ls --upcoming`); refines ADR 0049 §4 (placement of the next instance)
 - Code: `packages/core/src/upcoming.ts`, `packages/core/src/views.ts` (`viewCounts.my`); web `apps/web/src/features/list/{model/rows.ts,upcoming.ts,upcoming-header.tsx,controller.ts}`; `apps/cli/src/commands/list.ts`, `apps/cli/src/tui/*`; `packages/mcp/src/{format,server,skill}.ts`

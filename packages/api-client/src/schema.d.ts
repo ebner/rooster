@@ -2591,7 +2591,8 @@ export interface components {
          *         "digestTime": "07:00",
          *         "emailMode": "batch",
          *         "defaultOrgId": null,
-         *         "startPage": "last"
+         *         "startPage": "last",
+         *         "recurringLeadDays": 7
          *       },
          *       "isAdmin": false,
          *       "orgs": [
@@ -2656,7 +2657,8 @@ export interface components {
          *       "digestTime": "07:00",
          *       "emailMode": "batch",
          *       "defaultOrgId": null,
-         *       "startPage": "last"
+         *       "startPage": "last",
+         *       "recurringLeadDays": 7
          *     }
          */
         Prefs: {
@@ -2674,6 +2676,7 @@ export interface components {
             defaultOrgId: string | null;
             /** @enum {string} */
             startPage: "last" | "all-today";
+            recurringLeadDays: number;
         };
         /**
          * @example {
@@ -2744,6 +2747,7 @@ export interface components {
                 defaultOrgId?: string | null;
                 /** @enum {string} */
                 startPage?: "last" | "all-today";
+                recurringLeadDays?: number;
             };
         };
         /**

@@ -34,6 +34,7 @@ const ctx: DateContext = {
   locale: 'en',
   dateFormat: 'MMM d',
   timeFormat: '24h',
+  recurringLeadDays: 0,
 };
 
 let seq = 40;

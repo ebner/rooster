@@ -285,6 +285,7 @@ const ListRows = memo(function ListRows({
         tagFilter,
         draftTask,
         today,
+        recurringLeadDays: dateCtx.recurringLeadDays,
         upcomingCollapsed: !upcomingOpen,
         inPlace: datePicker,
       },

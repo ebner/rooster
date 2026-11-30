@@ -125,8 +125,8 @@ const visibleIn = (input: Pick<LinesInput, 'showCompleted' | 'keep'>) => (task: 
 export const upcomingIn =
   (input: Pick<LinesInput, 'dates' | 'keep'>) =>
   (task: Task): boolean =>
-    inUpcoming(task, input.dates.today) ||
-    (input.keep.has(task.id) && inUpcoming({ ...task, completedAt: null }, input.dates.today));
+    inUpcoming(task, input.dates) ||
+    (input.keep.has(task.id) && inUpcoming({ ...task, completedAt: null }, input.dates));
 
 /** The subtasks under each parent that has no placement of its own, in sibling order. */
 function nestedChildren(tasks: Iterable<Task>): Map<string, Task[]> {
@@ -485,6 +485,7 @@ export function counts(list: ListState, viewerId: string, dates: DateContext): V
     today: dates.today,
     nowMs: dates.nowMs,
     viewerTz: dates.timezone,
+    recurringLeadDays: dates.recurringLeadDays,
   });
 }
 
