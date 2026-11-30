@@ -19,7 +19,7 @@
     "assignee": "Assigned to {name}"
   },
   "filter": {
-    "label": "Filter by due date and person",
+    "label": "{visible}: filter by due date and person",
     "button": "Due & people",
     "active": "{count, plural, one {# filter} other {# filters}}",
     "due": "Due",

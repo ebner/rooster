@@ -19,7 +19,7 @@
     "assignee": "Ansvarig: {name}"
   },
   "filter": {
-    "label": "Filtrera på datum och person",
+    "label": "{visible}: filtrera på datum och person",
     "button": "Datum och personer",
     "active": "{count, plural, one {# filter} other {# filter}}",
     "due": "Förfallodatum",

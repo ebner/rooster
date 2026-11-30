@@ -51,6 +51,7 @@ export function EveryoneFilterButton({
   const count = activeFilterCount(filters);
   const sorted = sortMembers(members, meId);
   const selectedMembers = filters.members.map((id) => id ?? unassignedKey);
+  const visible = count > 0 ? t('filter.active', { count }) : t('filter.button');
   return (
     <MenuTrigger>
       <Button
@@ -58,12 +59,11 @@ export function EveryoneFilterButton({
         size="sm"
         icon={SlidersHorizontal}
         data-testid="everyone-filter"
-        aria-label={t('filter.label')}
+        // The name starts with the visible label (WCAG 2.5.3, axe label-content-name-mismatch).
+        aria-label={t('filter.label', { visible })}
         className={cn(count > 0 && 'bg-bg-muted text-text')}
       >
-        <span className="max-tablet:sr-only">
-          {count > 0 ? t('filter.active', { count }) : t('filter.button')}
-        </span>
+        <span className="max-tablet:sr-only">{visible}</span>
       </Button>
       <MenuPopover placement="bottom end" className="min-w-date-cell">
         <Menu
