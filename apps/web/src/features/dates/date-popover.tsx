@@ -16,7 +16,6 @@ import {
   type Ref,
   type RefObject,
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -753,15 +752,12 @@ function SummaryRow({
   testId,
   ref,
 }: SummaryRowProps) {
-  const valueId = useId();
   return (
     // A native button: React Aria's drops aria-keyshortcuts.
     <button
       type="button"
       ref={ref}
       onClick={onPress}
-      aria-label={label}
-      {...(value ? { 'aria-describedby': valueId } : {})}
       aria-keyshortcuts={shortcut}
       data-testid={testId}
       className={cn(
@@ -772,10 +768,12 @@ function SummaryRow({
     >
       <Icon className="size-4 shrink-0 text-text-muted" strokeWidth={iconStrokeWidth} aria-hidden />
       <span className="shrink-0 text-text">{label}</span>
-      <span id={valueId} className="min-w-0 flex-1 truncate text-end text-text-secondary">
-        {value}
+      <span className="min-w-0 flex-1 truncate text-end text-text-secondary">{value}</span>
+      {/* The name is what the row shows ("Repeat Weekly on Wednesday", WCAG 2.5.3); the key is
+          in aria-keyshortcuts. */}
+      <span aria-hidden className="contents">
+        <Kbd shortcut={shortcut} {...(platform ? { platform } : {})} />
       </span>
-      <Kbd shortcut={shortcut} {...(platform ? { platform } : {})} />
       <ChevronRight
         className="size-4 shrink-0 text-icon-subtle rtl:rotate-180"
         strokeWidth={iconStrokeWidth}

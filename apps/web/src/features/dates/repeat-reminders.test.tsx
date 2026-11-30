@@ -64,7 +64,7 @@ function openRepeat() {
 describe('the picker’s Repeat panel (02 §7, FR-REC-1, ADR 0077)', () => {
   test('the summary row shows the rule and opens the panel in place of the date page', async () => {
     renderPanel({ ...sampleDue('2026-10-09'), recurrence: 'FREQ=WEEKLY;BYDAY=FR' });
-    const row = screen.getByRole('button', { name: 'Repeat' });
+    const row = screen.getByRole('button', { name: /^Repeat/ });
     expect(row.getAttribute('aria-keyshortcuts')).toBe('Alt+P');
     expect(row.textContent).toContain('Weekly on Friday');
     expect(screen.queryByTestId('repeat-section')).toBeNull();
@@ -78,7 +78,7 @@ describe('the picker’s Repeat panel (02 §7, FR-REC-1, ADR 0077)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back to the date' }));
     expect(screen.getByTestId('date-page').hidden).toBe(false);
     expect(screen.queryByTestId('repeat-section')).toBeNull();
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Repeat' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Repeat/ }));
   });
 
   test('Alt+P opens it and goes back; Alt+R switches to Reminders; chips stay on the date page', () => {
@@ -100,7 +100,7 @@ describe('the picker’s Repeat panel (02 §7, FR-REC-1, ADR 0077)', () => {
     expect(screen.getByTestId('reminders-slot')).toBeTruthy();
     fireEvent.keyDown(screen.getByTestId('reminders-slot'), altR);
     expect(screen.queryByTestId('reminders-slot')).toBeNull();
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Reminders' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: /^Reminders/ }));
   });
 
   test('a preset is saved at once, with the date page’s draft', () => {
@@ -281,7 +281,7 @@ describe('the picker’s Reminders panel (02 §7, FR-REM)', () => {
     });
     expect(screen.queryByTestId('reminder-section')).toBeNull();
     // The summary row names the next reminder.
-    expect(screen.getByRole('button', { name: 'Reminders' }).textContent).toContain(
+    expect(screen.getByRole('button', { name: /^Reminders/ }).textContent).toContain(
       'Tomorrow 1 PM',
     );
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Type a date' }), {
