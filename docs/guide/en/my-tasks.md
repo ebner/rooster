@@ -28,6 +28,7 @@ The **Inbox** is a special group pinned at the top. It collects tasks that arriv
 
 - **Enter** while editing adds a task below; **Shift+Enter** adds one above. While a row is only selected, **N** and **Shift+N** do the same, and **Q** (or Tab+Q) adds a task at the top of the first group.
 - **Add task** at the end of each group adds one there.
+- **Go straight on to the description:** press **Alt+Enter** (⌥+Enter on a Mac) or **Tab+R** instead of Enter. The task is created and opens in the detail pane with the cursor in its description.
 - **Give a new task a date** while you type its name: click the calendar on the right of the row, or press **Tab+D**. On a phone, tap the calendar or the **Date** button above the keyboard. Pick a date, carry on typing, and press Enter. You can also type the date into the name, such as `fri` ([Dates](./dates-and-repeats.md)).
 - Click a title to edit it. Changes are saved when you press Enter or Esc, move to another row or click elsewhere.
 - **Paste several lines** into an empty title, and a chip offers to create one task per line. Press Enter to accept, or Esc to paste the text as one line.
@@ -62,7 +63,7 @@ The pane shows one task in full: assignee, due date, repeat, reminders, group, t
 ![The detail pane with description, subtasks and comments](../../screenshots/task-pane.desktop.light.png)
 
 - **Open it:** click the row (not the title), press **O** (focus moves into the pane), **Space** (peek: the pane opens and focus stays in the list) or **Tab+Enter** (edit the pane's title).
-- While it is open, ↑ and ↓ in the list change which task it shows. A task you add while it is open shows in the pane as soon as you press Enter, so you can go on with its description (click it, or press Tab+R).
+- While it is open, ↑ and ↓ in the list change which task it shows. A task you add while it is open shows in the pane as soon as you press Enter, so you can go on with its description (click it, or press Tab+R or Alt+Enter).
 - **Description:** a rich editor that stores Markdown. Markdown shortcuts work as you type (`# `, `- `, `[] `, `**bold**`). Select text for a small formatting toolbar. **Ctrl+click** (⌘+click) opens a link; a plain click lets you edit its text. On a phone or tablet, tap a link to see its address: tap the address to open it, or edit or remove the link. Long descriptions fold after about 12 lines behind **Show more**. Tab+R jumps into the description.
 - **Toolbar:** **Mark complete**, **Copy link**, **Duplicate**, **Full screen** (Tab+X) and **More actions** (Delete task, Copy task ID, Open in new tab, Move to group, Move to organisation…).
 - Esc returns to the list; Esc again closes the pane. Each task has its own link, so you can bookmark or share it.

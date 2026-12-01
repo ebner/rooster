@@ -32,7 +32,7 @@ interface Nav {
 }
 
 /** TasksScreen without the router: the URL is a recorded list of navigations. */
-function Harness({ navs }: { navs: Nav[] }) {
+function Harness({ navs, shared = false }: { navs: Nav[]; shared?: boolean }) {
   const [taskId, setTaskId] = useState<string | null>(null);
   const ref = useRef<string | null>(null);
   ref.current = taskId;
@@ -53,7 +53,9 @@ function Harness({ navs }: { navs: Nav[] }) {
   return (
     <SplitView
       label="Task details"
-      list={<MyListView orgId={orgId} userId={userId} label="My tasks" pane={pane} />}
+      list={
+        <MyListView orgId={orgId} userId={userId} label="My tasks" pane={pane} shared={shared} />
+      }
       pane={
         taskId ? (
           <DetailPane
@@ -85,13 +87,13 @@ async function setup(options: Partial<FixtureOptions> = {}) {
   };
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   queryClient.setQueryData(queryKeys.me, fixtureMe);
-  queryClient.setQueryData(queryKeys.orgMembers(orgId), []);
+  queryClient.setQueryData(queryKeys.orgMembers(orgId), options.members ?? []);
   const navs: Nav[] = [];
   render(
     <QueryClientProvider client={queryClient}>
       <ListTransportContext.Provider value={transport}>
         <KeymapRoot />
-        <Harness navs={navs} />
+        <Harness navs={navs} shared={options.members !== undefined} />
         <ToastRegion />
       </ListTransportContext.Provider>
     </QueryClientProvider>,
@@ -234,6 +236,126 @@ describe('the pane and new tasks (ADR 0064)', () => {
     type('Delta');
     press('Escape');
     await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Delta'));
+  });
+
+  const inDescription = () =>
+    screen.getByTestId('description-field').contains(document.activeElement);
+
+  test('Alt+Enter while a new title is typed creates the task and opens its description (ADR 0079)', async () => {
+    const { sent } = await setup();
+    titleOf('Alpha').focus();
+    press('Enter');
+    press('Enter');
+    type('Gamma #work');
+    expect(screen.queryByTestId('pane-title')).toBeNull();
+    press('Enter', { altKey: true });
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Gamma'));
+    await waitFor(() => expect(inDescription()).toBe(true));
+    expect(sent.filter((op) => op.kind === 'task.create')).toHaveLength(1);
+    expect(sent.find((op) => op.kind === 'task.create')?.payload).toMatchObject({
+      title: 'Gamma',
+    });
+    // No new row below it: Alt+Enter is not Enter.
+    expect(within(list()).queryByRole('textbox')).toBeNull();
+  });
+
+  test('Tab+R while a new title is typed creates the task and opens its description', async () => {
+    const { sent } = await setup();
+    titleOf('Beta').focus();
+    press('Enter');
+    press('Enter');
+    type('Delta');
+    const draft = activeInput();
+    fireEvent.keyDown(draft, { key: 'Tab' });
+    fireEvent.keyDown(draft, { key: 'r' });
+    fireEvent.keyUp(draft, { key: 'Tab' });
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Delta'));
+    await waitFor(() => expect(inDescription()).toBe(true));
+    expect(sent.filter((op) => op.kind === 'task.create')).toHaveLength(1);
+  });
+
+  test('Alt+Enter with the pane open moves it from the shown task to the new one', async () => {
+    await setup();
+    fireEvent.click(rowOf('Alpha'));
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Alpha'));
+    await waitFor(() => expect(document.activeElement).toBe(titleOf('Alpha')));
+    press('Enter');
+    press('Enter');
+    type('Epsilon');
+    press('Enter', { altKey: true });
+    await waitFor(() =>
+      expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Epsilon'),
+    );
+    await waitFor(() => expect(inDescription()).toBe(true));
+  });
+
+  const anna = '01900000-0000-7000-8000-0000000000b1';
+  const members = [
+    { userId, name: 'Jannik Lunde', email: 'jannik@example.com', image: null, role: 'owner' },
+    {
+      userId: anna,
+      name: 'Anna Lindqvist',
+      email: 'anna@example.com',
+      image: null,
+      role: 'member',
+    },
+  ] as const;
+
+  test('Enter on a new task for someone else leaves the pane on the task it showed (ADR 0064)', async () => {
+    const { sent } = await setup({ members: [...members] });
+    fireEvent.click(rowOf('Alpha'));
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Alpha'));
+    await waitFor(() => expect(document.activeElement).toBe(titleOf('Alpha')));
+    press('Enter');
+    press('Enter');
+    type('Call the bank @An');
+    await screen.findByTestId('member-suggest');
+    press('Enter');
+    press('Enter');
+    await waitFor(() =>
+      expect(sent.find((op) => op.kind === 'task.create')?.payload).toMatchObject({
+        assigneeId: anna,
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Alpha');
+  });
+
+  test('Alt+Enter on a new task for someone else leaves the pane on the task it showed', async () => {
+    const { sent } = await setup({ members: [...members] });
+    fireEvent.click(rowOf('Alpha'));
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Alpha'));
+    await waitFor(() => expect(document.activeElement).toBe(titleOf('Alpha')));
+    press('Enter');
+    press('Enter');
+    // An open suggestion is taken first (ADR 0079 §3), then the task is created for Anna.
+    type('Call the bank @An');
+    await screen.findByTestId('member-suggest');
+    press('Enter', { altKey: true });
+    await waitFor(() =>
+      expect(sent.find((op) => op.kind === 'task.create')?.payload).toMatchObject({
+        assigneeId: anna,
+      }),
+    );
+    // The new task left this list: Alpha's description must not take the caret.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Alpha');
+    expect(inDescription()).toBe(false);
+  });
+
+  test('Alt+Enter in the pane title saves it and moves to the description', async () => {
+    const { sent } = await setup();
+    fireEvent.click(rowOf('Alpha'));
+    const title = (await screen.findByTestId('pane-title')) as HTMLTextAreaElement;
+    title.focus();
+    fireEvent.input(title, { target: { value: 'Alpha renamed' } });
+    press('Enter', { altKey: true });
+    await waitFor(() => expect(inDescription()).toBe(true));
+    await waitFor(() =>
+      expect(sent.find((op) => op.kind === 'task.patch')?.payload).toMatchObject({
+        title: 'Alpha renamed',
+      }),
+    );
   });
 
   test('the X next to the due date clears it like "No date"', async () => {

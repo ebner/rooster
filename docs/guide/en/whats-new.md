@@ -2,6 +2,10 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
+## Unreleased
+
+- **From a new task's name straight to its description.** Press **Alt+Enter** (⌥+Enter on a Mac) instead of Enter: the task is created and opens in the detail pane, ready for its description. Tab+R does the same, and now also works while you're still typing the name. See [Add and edit tasks](./my-tasks.md#add-and-edit-tasks).
+
 ## 1.13.0
 
 _2026-11-30_

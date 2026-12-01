@@ -698,14 +698,24 @@ export function ListViewCore({
   }, [cursor, selectedCount, controller]);
 
   // A task created while the pane is open takes the pane, so its details can be added at once.
-  // Its row keeps the draft's id: the cursor effect above never sees it become a task.
+  // Its row keeps the draft's id: the cursor effect above never sees it become a task. A pane
+  // key pressed on the draft's title (`openPane`) opens the pane on it whether it was open or
+  // not (ADR 0079). Either way only a task this list shows: one created for someone else has
+  // left it (ADR 0064), and its state still holds the task for a moment.
   const created = useListStore((s) => s.created);
+  const paneAfterCreate = useRef<{ id: string; focus: PaneFocusTarget | null } | null>(null);
   useEffect(() => {
     if (!created) return;
     useListStore.getState().set({ created: null });
+    const asked = paneAfterCreate.current?.id === created ? paneAfterCreate.current : null;
+    paneAfterCreate.current = null;
     const p = paneRef.current;
-    if (!p?.taskId() || selectedIds(useListStore.getState()).length > 1) return;
-    if (controller.task(created) && p.taskId() !== created) p.open(created, null);
+    if (!p) return;
+    if (!asked && (!p.taskId() || selectedIds(useListStore.getState()).length > 1)) return;
+    const shown = controller.rows().some((r) => r.kind === 'task' && !r.draft && r.id === created);
+    if (!shown) return;
+    if (asked) p.open(created, asked.focus);
+    else if (p.taskId() !== created) p.open(created, null);
   }, [created, controller]);
 
   // A different org or view starts with a clean slate (drafts and selection are per list).
@@ -770,10 +780,20 @@ export function ListViewCore({
 
   const openPane = (focus: PaneFocusTarget | null) => {
     if (!pane) return false;
+    const row = controller.cursorRow();
+    const draftId = row?.kind === 'task' && row.draft ? row.id : null;
+    const store = useListStore.getState();
+    if (draftId && store.created === draftId) {
+      // `withTitle` has just created the task from this draft (it keeps the draft's id). Its
+      // row comes with the next render, and the `created` effect opens the pane on it then.
+      // The edit ends here, as a blur would: the task row's own input would take focus back.
+      paneAfterCreate.current = { id: draftId, focus };
+      if (store.editing?.rowId === draftId) store.set({ editing: null, mode: 'navigate' });
+      return;
+    }
     // On a new row without a title yet (Enter just created the task above it), the keys reach
     // the task the open pane shows: the new task's description can be written right away.
-    const row = controller.cursorRow();
-    const id = cursorTask()?.id ?? (row?.kind === 'task' && row.draft ? pane.taskId() : null);
+    const id = cursorTask()?.id ?? (draftId ? pane.taskId() : null);
     if (!id) return false;
     pane.open(id, focus);
   };

@@ -109,7 +109,7 @@ Alla kortkommandon i rooster. Tryck på ? i appen för att se dem när som helst
 | Titta: visa eller dölj panelen | <kbd>Space</kbd> | <kbd>Space</kbd> |
 | Öppna panelen och redigera rubriken | <kbd>⇥↵</kbd> | <kbd>Tab+Enter</kbd> |
 | Panelen i helskärm | <kbd>⇥X</kbd> | <kbd>Tab+X</kbd> |
-| Redigera beskrivningen | <kbd>⇥R</kbd> | <kbd>Tab+R</kbd> |
+| Redigera beskrivningen | <kbd>⇥R</kbd> / <kbd>⌥↵</kbd> | <kbd>Tab+R</kbd> / <kbd>Alt+Enter</kbd> |
 | Skriv en kommentar | <kbd>⇥C</kbd> | <kbd>Tab+C</kbd> |
 | Skicka kommentar | <kbd>⌘↵</kbd> / <kbd>⇥↵</kbd> | <kbd>Ctrl+Enter</kbd> / <kbd>Tab+Enter</kbd> |
 | Bifoga filer | <kbd>⇥U</kbd> | <kbd>Tab+U</kbd> |

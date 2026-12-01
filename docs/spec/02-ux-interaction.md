@@ -85,7 +85,7 @@ This document defines **exact behaviour**. Visual styling (sizes, colours, type)
 | **Navigate** | a row is *selected* (highlighted background, no caret) | Esc from Edit; click on the row padding, checkbox gutter or date gap; ↑/↓ after Esc | Enter, F2 or I starts Edit (caret at the end). Other printable keys are shortcuts or ignored (§6). |
 | **Edit** | caret in the title input of a row | click on the title text; Enter, F2 or `I` in Navigate; creating a new task | Esc (commit, then Navigate); click outside (commit); ↑/↓ moves the caret to the adjacent row (stays in Edit) |
 
-The pane (if open) always shows the **selected** row (D-29). Moving the selection with the pane open updates the pane without a route push: the URL is updated with `replace`. A task created while the pane is open takes the pane as soon as its title is committed; from the empty draft that Enter leaves below it, O, Tab+Enter and Tab+R act on that task (ADR 0064).
+The pane (if open) always shows the **selected** row (D-29). Moving the selection with the pane open updates the pane without a route push: the URL is updated with `replace`. A task created while the pane is open takes the pane as soon as its title is committed; from the empty draft that Enter leaves below it, O, Tab+Enter, Tab+R and Alt+Enter act on that task (ADR 0064). Alt+Enter or Tab+R while a title is typed commits it and opens the pane on its description, open or not (ADR 0079).
 
 ### 3.3 Selection & multi-select
 
@@ -101,6 +101,7 @@ The pane (if open) always shows the **selected** row (D-29). Moving the selectio
 |---|---|
 | **Enter** in Edit, title non-empty | Commits the current title and inserts a new empty row **directly below** in the same group (or as a sibling subtask). The caret moves into it. Text after the caret is **not** split off. |
 | **Shift+Enter** in Edit | Same, but the new row goes **above**. |
+| **Alt+Enter** (or Tab+R) in Edit, title non-empty | Commits the title and opens the pane on the task with the caret in its description; no new row. A task that leaves the list (created for someone else) doesn't take the pane. Alt+Enter accepts an open autocomplete first (ADR 0079). |
 | Enter in Edit, title empty | No-op if the row is new. If it is an existing task whose title was deleted, the old title is restored and a hint "Title can't be empty" is shown. |
 | **N** / **Shift+N** in Navigate | New row below / above the selected row. |
 | Click **"+ Add task"** (or Enter on it) | New row at the end of that group. |
@@ -236,7 +237,7 @@ The Mac uses ⌘ where Ctrl is listed.
 | Tab+T | Add tag |
 | Tab+A / Tab+M | Assign (P6) / Move to group |
 | Tab+S | Add subtask (expands the parent, new subtask draft) |
-| Tab+R | Focus the description in the pane |
+| Tab+R / Alt+Enter | Focus the description in the pane; on a title being typed, commit it first (a new row's too: the task is created and the pane opens on it, ADR 0079) |
 | Tab+C | Focus the comment box (P6) |
 | Tab+Enter | Open the pane and focus its title |
 | Tab+X | Pane full screen |

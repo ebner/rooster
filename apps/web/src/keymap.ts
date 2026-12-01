@@ -161,7 +161,8 @@ export const keymap = {
   duplicate: { keys: ['Mod+D'], scope: 'list', section: 'editing', palette: 'task' },
   openPaneFocus: { keys: ['Tab+Enter'], scope: 'list', section: 'pane', palette: 'task' },
   paneFullScreen: { keys: ['Tab+X'], scope: 'list', section: 'pane' },
-  focusDescription: { keys: ['Tab+R'], scope: 'list', section: 'pane' },
+  // Alt+Enter: one keystroke from a title (a new row's, too) to its description (ADR 0079).
+  focusDescription: { keys: ['Tab+R', 'Alt+Enter'], scope: 'list', section: 'pane' },
   assign: { keys: ['Tab+A'], scope: 'list', section: 'editing', palette: 'task' },
   focusComment: { keys: ['Tab+C'], scope: 'list', section: 'pane', palette: 'task' },
   renameGroup: { keys: ['F2'], scope: 'navigate', section: 'groups' },

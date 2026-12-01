@@ -109,7 +109,7 @@ Every keyboard shortcut in rooster. Press ? in the app to see them at any time; 
 | Peek: show or hide the pane | <kbd>Space</kbd> | <kbd>Space</kbd> |
 | Open the pane and edit its title | <kbd>⇥↵</kbd> | <kbd>Tab+Enter</kbd> |
 | Pane full screen | <kbd>⇥X</kbd> | <kbd>Tab+X</kbd> |
-| Edit the description | <kbd>⇥R</kbd> | <kbd>Tab+R</kbd> |
+| Edit the description | <kbd>⇥R</kbd> / <kbd>⌥↵</kbd> | <kbd>Tab+R</kbd> / <kbd>Alt+Enter</kbd> |
 | Write a comment | <kbd>⇥C</kbd> | <kbd>Tab+C</kbd> |
 | Post comment | <kbd>⌘↵</kbd> / <kbd>⇥↵</kbd> | <kbd>Ctrl+Enter</kbd> / <kbd>Tab+Enter</kbd> |
 | Attach files | <kbd>⇥U</kbd> | <kbd>Tab+U</kbd> |

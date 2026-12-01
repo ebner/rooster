@@ -45,7 +45,7 @@ export function createAllPaneControls(deps: {
   return {
     taskId: deps.current,
     open: (id, focus) => {
-      if (focus) usePaneStore.getState().requestFocus(focus);
+      if (focus) usePaneStore.getState().requestFocus(focus, id);
       const current = deps.current();
       if (id === current) return;
       deps.setCurrent(id);

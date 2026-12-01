@@ -48,10 +48,11 @@ This checklist is the part a machine can't judge: what a screen reader actually 
 
 1. `O` on a task. → A complementary region named after the task, with focus on the title field. Read on: the description editor ("Description"), subtasks (a tree grid "Subtasks"), attachments (each file link reads its name, size, uploader and date, then "Delete"), comments and activity in order, and the comment box.
 2. `Esc`. → The pane closes, and focus is on the same row.
-3. `Ctrl+K`, type "dent". → "Search tasks and actions, combo box", and the results are announced as you arrow ("Book dentist, Today, Tomorrow"). `Enter` opens the task.
-4. `G I`. → Inbox: each notification reads actor, event, task and time. Comment excerpts are plain text (no `**`). `U` toggles read ("Mark as read" / "Mark as unread").
-5. `G S`. → Settings: the "Settings sections" navigation, then the section heading. In Profile, the "Week starts on" radio group changes with the arrow keys, and the change saves without a separate button.
-6. Admin (as an admin): every table has column headers, and "Back up now" reports "Backup created".
+3. In the list, `Enter` to edit a task's title, `Enter` again for a new row, type "Call the bank", then `Alt+Enter`. → The pane opens on "Call the bank" with focus in the description editor ("Description"), and no new empty row is left in the list.
+4. `Ctrl+K`, type "dent". → "Search tasks and actions, combo box", and the results are announced as you arrow ("Book dentist, Today, Tomorrow"). `Enter` opens the task.
+5. `G I`. → Inbox: each notification reads actor, event, task and time. Comment excerpts are plain text (no `**`). `U` toggles read ("Mark as read" / "Mark as unread").
+6. `G S`. → Settings: the "Settings sections" navigation, then the section heading. In Profile, the "Week starts on" radio group changes with the arrow keys, and the change saves without a separate button.
+7. Admin (as an admin): every table has column headers, and "Back up now" reports "Backup created".
 
 ## 5. Sync status (VoiceOver macOS or NVDA)
 

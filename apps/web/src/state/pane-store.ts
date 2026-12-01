@@ -51,8 +51,11 @@ export interface PaneState {
   fullScreen: boolean;
   /** The width the user resized the pane to (CSS px), or null for the scaled default. */
   width: number | null;
-  /** A pending focus request; `seq` makes repeated requests distinct. */
-  focus: { target: PaneFocusTarget; seq: number } | null;
+  /**
+   * A pending focus request; `seq` makes repeated requests distinct. `taskId` is the task it is
+   * for: a pane still showing another task (it switches with the next render) leaves it waiting.
+   */
+  focus: { target: PaneFocusTarget; seq: number; taskId?: string } | null;
   /** The task the pane last showed, so a group header selection keeps it (02 §3.2). */
   lastTaskId: string | null;
 }
@@ -60,7 +63,7 @@ export interface PaneState {
 export interface PaneActions {
   setFullScreen: (fullScreen: boolean) => void;
   setWidth: (width: number, persist?: boolean) => void;
-  requestFocus: (target: PaneFocusTarget) => void;
+  requestFocus: (target: PaneFocusTarget, taskId?: string) => void;
   clearFocus: () => void;
 }
 
@@ -83,9 +86,9 @@ export const usePaneStore = create<PaneState & PaneActions>()((set) => ({
       // Storage blocked: the width holds for this session.
     }
   },
-  requestFocus: (target) => {
+  requestFocus: (target, taskId) => {
     focusSeq += 1;
-    set({ focus: { target, seq: focusSeq } });
+    set({ focus: { target, seq: focusSeq, ...(taskId === undefined ? {} : { taskId }) } });
   },
   clearFocus: () => set({ focus: null }),
 }));

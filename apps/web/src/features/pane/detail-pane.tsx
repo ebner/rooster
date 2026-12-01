@@ -278,9 +278,11 @@ function PaneContent({
   // Focus requests (O / Tab+Enter: the title; Tab+R: the description), once the task is here.
   useEffect(() => {
     if (!focus || !task) return;
+    // Meant for the task the pane is switching to (a new task's Alt+Enter, ADR 0079).
+    if (focus.taskId !== undefined && focus.taskId !== taskId) return;
     applyFocus(focus.target);
     usePaneStore.getState().clearFocus();
-  }, [focus, task]);
+  }, [focus, task, taskId]);
 
   const applyFocus = (target: PaneFocusTarget) => {
     if (target === 'title') titleRef.current?.focus();

@@ -87,7 +87,8 @@ export function PaneTitle({ value, done, onCommit, onEscape, ref }: PaneTitlePro
       onBlur={commit}
       onKeyDown={(event) => {
         if (event.nativeEvent.isComposing) return;
-        if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey) {
+        // Alt+Enter is left to the keymap: it moves to the description (ADR 0079).
+        if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && !event.altKey) {
           event.preventDefault();
           if (!event.shiftKey) commit();
         } else if (event.key === 'Escape') {

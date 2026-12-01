@@ -463,7 +463,8 @@ export function TitleInput({
         return;
       }
       if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey) {
-        event.preventDefault();
+        // Alt+Enter takes the suggestion and goes on to the description (ADR 0079).
+        if (!event.altKey) event.preventDefault();
         acceptMember(memberSuggest.options[memberSuggest.active]);
         return;
       }
@@ -482,7 +483,8 @@ export function TitleInput({
         return;
       }
       if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey) {
-        event.preventDefault();
+        // Alt+Enter takes the suggestion and goes on to the description (ADR 0079).
+        if (!event.altKey) event.preventDefault();
         acceptOrg(orgSuggest.options[orgSuggest.active]);
         return;
       }
@@ -501,7 +503,8 @@ export function TitleInput({
         return;
       }
       if ((event.key === 'Enter' || event.key === 'Tab') && !event.shiftKey) {
-        event.preventDefault();
+        // Alt+Enter takes the suggestion and goes on to the description (ADR 0079).
+        if (!event.altKey) event.preventDefault();
         acceptSuggestion(suggest.options[suggest.active]);
         return;
       }

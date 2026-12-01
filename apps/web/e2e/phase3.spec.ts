@@ -404,6 +404,49 @@ test('Settings → Tags renames, recolours, merges and deletes tags', async ({ p
   expect(results.violations).toEqual([]);
 });
 
+test('Alt+Enter on a new title creates the task and opens its description, with no new row (ADR 0079)', async ({
+  page,
+}) => {
+  const { orgId, today } = await setup(page, 'p3.altenter');
+  await createTask(page, orgId, { title: 'Alpha', groupId: today });
+  await page.reload();
+  await row(page, 'Alpha').locator('[data-focus-target]').click();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Gamma');
+  await expect(page.getByTestId('pane-title')).toHaveCount(0);
+  await page.keyboard.press('Alt+Enter');
+  await expect(page.getByTestId('pane-title')).toHaveValue('Gamma');
+  const description = pane(page).getByTestId('description-field');
+  await expect(description.locator('[contenteditable="true"]')).toBeFocused();
+  await page.keyboard.type('Ask about the loan');
+  await expect(description).toContainText('Ask about the loan');
+  await expect(page.getByTestId('pane-title')).toHaveValue('Gamma');
+  await expect(page.locator('[data-list-input]')).toHaveCount(0);
+  await expect(page.getByTestId('task-row')).toHaveCount(2);
+});
+
+test('Alt+Enter on a new title with the pane open moves the pane to the new task and its description (ADR 0079)', async ({
+  page,
+}) => {
+  const { orgId, today } = await setup(page, 'p3.altenter-open');
+  await createTask(page, orgId, { title: 'Alpha', groupId: today });
+  await page.reload();
+  await clickRowBody(page, 'Alpha');
+  await expect(page.getByTestId('pane-title')).toHaveValue('Alpha');
+  await row(page, 'Alpha').locator('[data-focus-target]').click();
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Gamma');
+  await page.keyboard.press('Alt+Enter');
+  await expect(page.getByTestId('pane-title')).toHaveValue('Gamma');
+  const description = pane(page).getByTestId('description-field');
+  await expect(description.locator('[contenteditable="true"]')).toBeFocused();
+  await page.keyboard.type('Ask about the loan');
+  await expect(description).toContainText('Ask about the loan');
+  await expect(page.getByTestId('pane-title')).toHaveValue('Gamma');
+});
+
 test('a task created with the pane open takes the pane; the empty row below keeps the caret and goes when left (ADR 0064)', async ({
   page,
 }) => {
