@@ -2,7 +2,9 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
-## Unreleased
+## 1.14.0
+
+_2026-12-01_
 
 - **Från en ny uppgifts namn direkt till beskrivningen.** Tryck på **Alt+Enter** (⌥+Enter på en Mac) i stället för Enter: uppgiften skapas och öppnas i detaljpanelen, redo för en beskrivning. En ny rad visar tangenten när du har skrivit ett namn. Tab+R gör samma sak, och fungerar nu också medan du fortfarande skriver namnet. Se [Lägga till och redigera uppgifter](./my-tasks.md#lägga-till-och-redigera-uppgifter).
 
