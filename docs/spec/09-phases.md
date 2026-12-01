@@ -388,7 +388,7 @@ Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating
      4. confirm by listing today's tasks.
    - Before the device flow is open to the agent (item 2), the message falls back to asking for an MCP token, created from the same page.
    - The text is translated (en, sv). The guide's agent section and the skill (`packages/mcp/src/skill.ts`) name the same steps.
-   - Hermes was connected to rooster.ebner.se on 2026-12-01; note which path it took when this is specified.
+   - Hermes was connected to rooster.ebner.se on 2026-12-01 with an MCP token, which Hermes asked the user for. That fits the defaults: Hermes falls back from CIMD to DCR (rtfactory D131), and rooster.ebner.se has neither DCR nor a device grant for third-party clients. Hermes is the first client to test in item 1.
 4. **Validation.** An e2e test of the device flow by a third-party client, and a manual per-client checklist in `docs/accessibility-checklist.md` style, run at each release that touches it. The guide's "Connect an AI agent" section gets rewritten around it.
 5. Security review (Codex, structured and focused) before it counts as done; changing these defaults is security-relevant.
 
