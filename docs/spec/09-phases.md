@@ -380,6 +380,15 @@ Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating
    - Whether the device grant is open to third-party clients by default, including DCR clients (11 §9 refuses them today). This weighs device-code phishing (11 §9.5, ADR 0065) against no token at all.
    - The metadata advertises the device endpoint and grant whenever they are allowed.
 3. **A "Connect an agent" page** in Settings → Connected apps. It shows per-client setup that needs only the `/mcp` URL (`claude mcp add --transport http rooster <url>`, Codex, Claude Desktop, claude.ai), with the token as the advanced fallback.
+   - **First on the page: a ready-made message to paste into the agent's chat**, with a Copy button. This is rtfactory's recommended path (`/agents/new`, "Paste this message into your agent's chat"). Its message reads: "Connect to rtfactory at {url}. Download {url}/skill/rtf.mjs, run `{command}` and send me the link and code it prints". The owner then approves the code on a page.
+   - Rooster's version fills in the instance URL and asks the agent to:
+     1. add `<url>/mcp` as a remote MCP server with OAuth, preferring the device flow when it has no browser;
+     2. send back the address and code it shows, to approve on `/device`;
+     3. install the skill from `<url>/.well-known/agent-skills/rooster/SKILL.md`;
+     4. confirm by listing today's tasks.
+   - Before the device flow is open to the agent (item 2), the message falls back to asking for an MCP token, created from the same page.
+   - The text is translated (en, sv). The guide's agent section and the skill (`packages/mcp/src/skill.ts`) name the same steps.
+   - Hermes was connected to rooster.ebner.se on 2026-12-01; note which path it took when this is specified.
 4. **Validation.** An e2e test of the device flow by a third-party client, and a manual per-client checklist in `docs/accessibility-checklist.md` style, run at each release that touches it. The guide's "Connect an AI agent" section gets rewritten around it.
 5. Security review (Codex, structured and focused) before it counts as done; changing these defaults is security-relevant.
 
