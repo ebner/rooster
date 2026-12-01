@@ -352,6 +352,37 @@ Work that is specified but not scheduled into a phase. Pick an item up by moving
 
 - **Import:** move tasks over from another task manager. Not specified yet.
 
+### MCP sign-in without copying tokens
+
+Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating an MCP token and pasting it into the agent's config, which is painful.
+
+**What exists.**
+- Since Phase 9, the browser flow: authorization code with PKCE, CIMD clients, and DCR behind `ROOSTER_OAUTH_DCR=on`, off by default.
+- Since Phase 12, the device grant (RFC 8628), behind `ROOSTER_OAUTH_DEVICE`. Its default, `first-party`, allows only `rooster-cli`; `all` adds CIMD clients that declare the device grant; DCR clients never may (11 §9).
+- The CLI's own bridges, `rooster mcp setup --remote` and `rooster mcp header`, which need the rooster CLI installed.
+
+**What blocks agents.** rooster.ebner.se runs the defaults. Its RFC 8414 metadata (checked 2026-12-01) has no `registration_endpoint`, no `device_authorization_endpoint` and only the `authorization_code` and `refresh_token` grants. So:
+- A client that registers only by DCR can't sign in.
+- A headless client can't do the device flow itself (Hermes: `hermes mcp login <server> --flow device`).
+- Either way the token is the only path left.
+
+**How rtfactory does it** (`../rtfactory`, D131 and D142, `docs/ops/agents-phase2.md`):
+- Clients register by CIMD and fall back to DCR. claude.ai uses CIMD; Hermes falls back to DCR.
+- A registration grants nothing until the owner consents, and unused registrations expire: at most 20 per address in 24 h, and 5000 for the instance.
+- The authorization code flow and the device flow are both on for any client. Device codes expire in 10 minutes, and the code page is rate-limited.
+- Loopback redirects work on any port, `127.0.0.1` and `[::1]` only.
+- Its ops guide has copy-paste setup per agent: Claude Code, Codex, Hermes, OpenClaw and the claude.ai connector. It also keeps a validation checklist per client (D134).
+
+**Scope to specify:**
+1. **Find out which clients fail today and why.** Try Claude Code, Codex, Claude Desktop, the claude.ai custom connector, Cursor and Hermes against a default instance, and against one with DCR on and `ROOSTER_OAUTH_DEVICE=all`. The work below depends on the result.
+2. **Defaults.**
+   - Whether DCR is on by default as a fallback, in rtfactory's form: unverified until consent, expiring unused registrations, per-address caps.
+   - Whether the device grant is open to third-party clients by default, including DCR clients (11 §9 refuses them today). This weighs device-code phishing (11 §9.5, ADR 0065) against no token at all.
+   - The metadata advertises the device endpoint and grant whenever they are allowed.
+3. **A "Connect an agent" page** in Settings → Connected apps. It shows per-client setup that needs only the `/mcp` URL (`claude mcp add --transport http rooster <url>`, Codex, Claude Desktop, claude.ai), with the token as the advanced fallback.
+4. **Validation.** An e2e test of the device flow by a third-party client, and a manual per-client checklist in `docs/accessibility-checklist.md` style, run at each release that touches it. The guide's "Connect an AI agent" section gets rewritten around it.
+5. Security review (Codex, structured and focused) before it counts as done; changing these defaults is security-relevant.
+
 ### Dark theme (D-22, Q-03)
 
 Moved here on 2026-10-10 (ADR 0052). Every colour is already a semantic token, so dark mode redefines the semantic layer under `[data-theme="dark"]` (03 §1). The work: a contrast-tested dark token set, a System / Light / Dark choice in Settings → Profile, the PWA theme colour, the brand assets on dark grounds, axe in both themes, and the dark screenshots (the `docs:screenshots` dark projects are ready and skip themselves until then).
