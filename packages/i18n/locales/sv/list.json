@@ -10,6 +10,7 @@
     "firstRunHint": "Skriv en uppgift och tryck på Enter",
     "colonChip": "↵ igen för att göra om till gruppen ”{name}”",
     "pasteChip": "Skapa {count, plural, one {# uppgift} other {# uppgifter}}? ↵",
+    "descriptionHint": "Lägg till beskrivning",
     "breadcrumb": "{title} ›",
     "hasDescription": "Har beskrivning",
     "reminder": "Påminnelse: {when}",

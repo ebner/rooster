@@ -101,7 +101,7 @@ The pane (if open) always shows the **selected** row (D-29). Moving the selectio
 |---|---|
 | **Enter** in Edit, title non-empty | Commits the current title and inserts a new empty row **directly below** in the same group (or as a sibling subtask). The caret moves into it. Text after the caret is **not** split off. |
 | **Shift+Enter** in Edit | Same, but the new row goes **above**. |
-| **Alt+Enter** (or Tab+R) in Edit, title non-empty | Commits the title and opens the pane on the task with the caret in its description; no new row. A task that leaves the list (created for someone else) doesn't take the pane. Alt+Enter accepts an open autocomplete first (ADR 0079). |
+| **Alt+Enter** (or Tab+R) in Edit, title non-empty | Commits the title and opens the pane on the task with the caret in its description; no new row. A task that leaves the list (created for someone else) doesn't take the pane. Alt+Enter accepts an open autocomplete first. On desktop, a new row whose title has text shows a muted hint "Alt+Enter Add description" (ADR 0079). |
 | Enter in Edit, title empty | No-op if the row is new. If it is an existing task whose title was deleted, the old title is restored and a hint "Title can't be empty" is shown. |
 | **N** / **Shift+N** in Navigate | New row below / above the selected row. |
 | Click **"+ Add task"** (or Enter on it) | New row at the end of that group. |

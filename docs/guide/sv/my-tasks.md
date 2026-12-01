@@ -28,7 +28,7 @@ Grupperna är personliga. Två personer i samma organisation har var sina gruppe
 
 - **Enter** medan du redigerar lägger till en uppgift nedanför, **Skift+Enter** en ovanför. När en rad bara är markerad gör **N** och **Skift+N** samma sak, och **Q** (eller Tab+Q) lägger till en uppgift högst upp i den första gruppen.
 - **Lägg till uppgift** sist i varje grupp lägger till en där.
-- **Gå direkt vidare till beskrivningen:** tryck på **Alt+Enter** (⌥+Enter på en Mac) eller **Tab+R** i stället för Enter. Uppgiften skapas och öppnas i detaljpanelen med markören i beskrivningen.
+- **Gå direkt vidare till beskrivningen:** tryck på **Alt+Enter** (⌥+Enter på en Mac) eller **Tab+R** i stället för Enter. Uppgiften skapas och öppnas i detaljpanelen med markören i beskrivningen. En ny rad påminner om det med **Alt+Enter Lägg till beskrivning** när du har skrivit namnet.
 - **Ge en ny uppgift ett datum** medan du skriver namnet: klicka på kalendern till höger på raden, eller tryck på **Tab+D**. På en telefon trycker du på kalendern eller på knappen **Datum** ovanför tangentbordet. Välj ett datum, skriv vidare och tryck på Enter. Du kan också skriva datumet i namnet, till exempel `fre` ([Datum och upprepningar](./dates-and-repeats.md)).
 - Klicka på ett namn för att redigera det. Ändringen sparas när du trycker på Enter eller Esc, går till en annan rad eller klickar någon annanstans.
 - **Klistra in flera rader** i ett tomt namn, så erbjuder en etikett att skapa en uppgift per rad. Tryck på Enter för att godkänna, eller Esc för att klistra in texten som en enda rad.

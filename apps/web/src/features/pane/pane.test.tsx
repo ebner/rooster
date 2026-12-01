@@ -343,6 +343,27 @@ describe('the pane and new tasks (ADR 0064)', () => {
     expect(inDescription()).toBe(false);
   });
 
+  test('a new row shows the Alt+Enter hint once its title has text, not while a suggestion is open', async () => {
+    await setup({ members: [...members] });
+    titleOf('Alpha').focus();
+    press('Enter');
+    press('Enter');
+    expect(screen.queryByTestId('description-hint')).toBeNull();
+    type('Call the bank');
+    const hint = await screen.findByTestId('description-hint');
+    expect(hint.textContent).toContain('Add description');
+    type('Call the bank @An');
+    await screen.findByTestId('member-suggest');
+    expect(screen.queryByTestId('description-hint')).toBeNull();
+    press('Escape');
+    type('Call the bank');
+    await screen.findByTestId('description-hint');
+    // An existing task's title has no hint: Enter there opens no new row to skip.
+    press('ArrowUp');
+    await waitFor(() => expect(activeInput().value).toBe('Alpha'));
+    expect(screen.queryByTestId('description-hint')).toBeNull();
+  });
+
   test('Alt+Enter in the pane title saves it and moves to the description', async () => {
     const { sent } = await setup();
     fireEvent.click(rowOf('Alpha'));

@@ -662,8 +662,20 @@ export function ListViewCore({
       shared,
       everyone,
       orgs,
+      descriptionHint: pane !== undefined && !mobile,
     }),
-    [controller, dateCtx, prefs?.parseTitleDates, mobile, view, shared, everyone, orgs, sorted],
+    [
+      controller,
+      dateCtx,
+      prefs?.parseTitleDates,
+      mobile,
+      view,
+      shared,
+      everyone,
+      orgs,
+      sorted,
+      pane,
+    ],
   );
 
   useEffect(() => {

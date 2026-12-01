@@ -415,6 +415,7 @@ test('Alt+Enter on a new title creates the task and opens its description, with 
   await page.keyboard.press('Enter');
   await page.keyboard.type('Gamma');
   await expect(page.getByTestId('pane-title')).toHaveCount(0);
+  await expect(page.getByTestId('description-hint')).toBeVisible();
   await page.keyboard.press('Alt+Enter');
   await expect(page.getByTestId('pane-title')).toHaveValue('Gamma');
   const description = pane(page).getByTestId('description-field');

@@ -10,6 +10,7 @@
     "firstRunHint": "Type a task and press Enter",
     "colonChip": "↵ again to turn into group “{name}”",
     "pasteChip": "Create {count, plural, one {# task} other {# tasks}}? ↵",
+    "descriptionHint": "Add description",
     "breadcrumb": "{title} ›",
     "hasDescription": "Has description",
     "reminder": "Reminder: {when}",

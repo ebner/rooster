@@ -11,12 +11,13 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Org } from '../../data/types';
-import { matches } from '../../keymap';
+import { keymap, matches } from '../../keymap';
 import { cn } from '../../lib/cn';
 import { detectPlatform } from '../../lib/platform';
 import type { Caret } from '../../state/list-store';
 import { useTagsStore } from '../../state/tags-store';
 import { Avatar } from '../../ui/avatar';
+import { Kbd } from '../../ui/kbd';
 import { isMobileViewport } from '../../ui/use-media';
 import { OrgChip } from '../all-orgs/org-chip';
 import { OrgSuggestList } from '../all-orgs/org-suggest';
@@ -41,6 +42,8 @@ import {
 const parseDebounceMs = 50;
 
 const platform = detectPlatform();
+/** The one-key path from a title to its description (ADR 0079), as the keymap names it. */
+const descriptionKey = keymap.focusDescription.keys.find((k) => !k.startsWith('Tab+'));
 
 /**
  * Set when Backspace removed a row: the rest of that key's auto-repeat must not eat the
@@ -184,7 +187,8 @@ export function TitleInput({
   className,
 }: TitleInputProps) {
   const { t } = useTranslation('list');
-  const { controller, dateCtx, parseTitles, view, shared, everyone } = useListContext();
+  const { controller, dateCtx, parseTitles, view, shared, everyone, descriptionHint } =
+    useListContext();
   const input = useRef<HTMLInputElement>(null);
   const mirror = useRef<HTMLDivElement>(null);
   const committed = useRef(false);
@@ -822,6 +826,22 @@ export function TitleInput({
           {t('row.pasteChip', { count: pasteLines.length })}
         </span>
       )}
+      {descriptionHint &&
+        descriptionKey &&
+        highlight.text.trim() !== '' &&
+        colonChip !== 'shown' &&
+        !pasteLines &&
+        open === null &&
+        controller.ui().drafts.some((d) => d.id === rowId) && (
+          // A desktop hint on a new task: its description is one key away (ADR 0079).
+          <span
+            data-testid="description-hint"
+            className="ms-2 hidden shrink-0 items-center gap-1 text-xs text-text-muted desktop:inline-flex pointer-coarse:hidden"
+          >
+            <Kbd shortcut={descriptionKey} platform={platform} />
+            {t('row.descriptionHint')}
+          </span>
+        )}
     </div>
   );
 }

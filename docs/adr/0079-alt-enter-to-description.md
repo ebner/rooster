@@ -17,11 +17,13 @@ Opening the pane on the first keystroke of a title was considered and rejected. 
 4. **A focus request names its task.** A pane that still shows another task leaves the request waiting until it has switched; before, the previous task's description took the caret, and lost it again when the pane switched.
 5. **An open autocomplete (`#tag`, `@person`, `^org`) is accepted first**, as Enter does, and Alt+Enter goes on to the description in the same keystroke. Tab+R doesn't: Tab accepts the suggestion and starts no chord. With the paste chip shown (several lines pasted), Alt+Enter is Enter: it creates one task per line.
 6. **In the pane's title, Alt+Enter saves it and moves to the description.** Enter still only saves.
+7. **A hint on new rows.** On desktop, a new row in a list with a pane shows a muted "⌥↵ Add description" (Alt+Enter on Windows and Linux) at the end of its title once the title has text. The key comes from the keymap. It is hidden while an autocomplete, the colon chip or the paste chip is shown, on existing tasks (Enter there opens no new row), in the pane's subtask list, and on touch screens. It is static text, never announced as it appears.
 
 ## Considered
 - **Shift+Tab:** it moves focus backwards. Repurposing it in a text field breaks the reverse tab order keyboard and screen-reader users rely on (02 §6: a released Tab keeps its native behaviour), it points the wrong way, and it is the natural outdent key.
 - **Ctrl/⌘+Enter:** it already completes the task.
 - **Opening the pane as the title is typed:** see Context.
+- **Hiding the hint once the key has been used:** the hint is small and muted; remembering it per user is more state than it is worth.
 
 ## Consequences
 - The cheat sheet and `keyboard.md` list both keys. Tooltips keep showing Tab+R, the first key.

@@ -34,6 +34,11 @@ export interface ListContextValue {
    * chip and accessible name. Absent in an org's own lists.
    */
   orgs?: ReadonlyMap<string, Org> | undefined;
+  /**
+   * The list drives a detail pane, so Alt+Enter on a new row's title opens the task's
+   * description there; its drafts show the hint (ADR 0079). Not the pane's own subtask list.
+   */
+  descriptionHint?: boolean | undefined;
 }
 
 export const ListContext = createContext<ListContextValue | null>(null);

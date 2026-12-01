@@ -4,7 +4,7 @@ Vad som har ändrats för dig i varje version av rooster, med den senaste först
 
 ## Unreleased
 
-- **Från en ny uppgifts namn direkt till beskrivningen.** Tryck på **Alt+Enter** (⌥+Enter på en Mac) i stället för Enter: uppgiften skapas och öppnas i detaljpanelen, redo för en beskrivning. Tab+R gör samma sak, och fungerar nu också medan du fortfarande skriver namnet. Se [Lägga till och redigera uppgifter](./my-tasks.md#lägga-till-och-redigera-uppgifter).
+- **Från en ny uppgifts namn direkt till beskrivningen.** Tryck på **Alt+Enter** (⌥+Enter på en Mac) i stället för Enter: uppgiften skapas och öppnas i detaljpanelen, redo för en beskrivning. En ny rad visar tangenten när du har skrivit ett namn. Tab+R gör samma sak, och fungerar nu också medan du fortfarande skriver namnet. Se [Lägga till och redigera uppgifter](./my-tasks.md#lägga-till-och-redigera-uppgifter).
 
 ## 1.13.0
 

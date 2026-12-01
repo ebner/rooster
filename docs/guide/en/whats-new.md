@@ -4,7 +4,7 @@ What changed for you in each version of rooster, newest first. After an update, 
 
 ## Unreleased
 
-- **From a new task's name straight to its description.** Press **Alt+Enter** (⌥+Enter on a Mac) instead of Enter: the task is created and opens in the detail pane, ready for its description. Tab+R does the same, and now also works while you're still typing the name. See [Add and edit tasks](./my-tasks.md#add-and-edit-tasks).
+- **From a new task's name straight to its description.** Press **Alt+Enter** (⌥+Enter on a Mac) instead of Enter: the task is created and opens in the detail pane, ready for its description. A new row shows the key once you've typed a name. Tab+R does the same, and now also works while you're still typing the name. See [Add and edit tasks](./my-tasks.md#add-and-edit-tasks).
 
 ## 1.13.0
 

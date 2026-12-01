@@ -7,7 +7,7 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 ## [Unreleased]
 
 ### Added
-- **Alt+Enter goes from a title to its description** (ADR 0079): in a new or existing row's title it commits the title (a new row's task is created, with no new row below) and opens the detail pane with the caret in the description; in the pane's title it moves to the description. It's a second key for "Edit the description", next to Tab+R.
+- **Alt+Enter goes from a title to its description** (ADR 0079): in a new or existing row's title it commits the title (a new row's task is created, with no new row below) and opens the detail pane with the caret in the description; in the pane's title it moves to the description. It's a second key for "Edit the description", next to Tab+R. On desktop, a new row whose title has text shows a muted "Alt+Enter Add description" hint.
 
 ### Fixed
 - **Tab+R while a new task's title is typed** created the task but didn't open its description: the pane stayed closed, or the caret went to the description of the task it showed before.
