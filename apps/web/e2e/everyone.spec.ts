@@ -180,9 +180,9 @@ test('the pane deletes an unassigned task, which isn’t in My tasks, and Undo b
   const loose = await createTask(a, orgId, { title: 'Nobody’s errand', assigneeId: null });
   const everyone = async () =>
     (
-      (await (
-        await apiCall(a, 'GET', `/api/v1/orgs/${orgId}/tasks?view=everyone`)
-      ).json()) as { items: Task[] }
+      (await (await apiCall(a, 'GET', `/api/v1/orgs/${orgId}/tasks?view=everyone`)).json()) as {
+        items: Task[];
+      }
     ).items.map((t) => t.id);
   await a.goto(`/o/${slug}/t/${loose.id}`);
   const pane = a.getByTestId('detail-pane');
