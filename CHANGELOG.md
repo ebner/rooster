@@ -6,6 +6,9 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+- **The detail pane on a task outside My tasks** (unassigned, or someone else's opened from Everyone's tasks or a link): Delete, Duplicate, the due date and the tags did nothing, without an error, because the pane's list controller only acted on tasks in My tasks. It now knows the pane's task from its detail, as Move to organisation already did (ADR 0072), so they work and can be undone.
+
 ## [1.14.0] - 2026-12-01
 
 ### Added

@@ -2,6 +2,10 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
+## Unreleased
+
+- **Deleting an unassigned task works again.** In the detail pane of a task that isn't yours (unassigned, or someone else's), Delete, Duplicate, the due date and tags did nothing. They work now, and Undo brings the task back.
+
 ## 1.14.0
 
 _2026-12-01_

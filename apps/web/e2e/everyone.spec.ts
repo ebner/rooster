@@ -172,6 +172,31 @@ test('02 §11 the A key reassigns in Everyone’s tasks; @name assigns a new tas
   expect(created.items.map((t) => t.title)).toContain('Review the draft');
 });
 
+test('the pane deletes an unassigned task, which isn’t in My tasks, and Undo brings it back', async ({
+  page,
+  browser,
+}) => {
+  const { a, slug, orgId } = await sharedOrg(page, browser, 'ev.pane-delete');
+  const loose = await createTask(a, orgId, { title: 'Nobody’s errand', assigneeId: null });
+  const everyone = async () =>
+    (
+      (await (
+        await apiCall(a, 'GET', `/api/v1/orgs/${orgId}/tasks?view=everyone`)
+      ).json()) as { items: Task[] }
+    ).items.map((t) => t.id);
+  await a.goto(`/o/${slug}/t/${loose.id}`);
+  const pane = a.getByTestId('detail-pane');
+  await expect(pane.getByTestId('pane-title')).toHaveValue('Nobody’s errand');
+  await pane.getByRole('button', { name: 'More actions' }).click();
+  await a.getByRole('menuitem', { name: 'Delete task' }).click();
+  await expect(a.getByText('Task deleted')).toBeVisible();
+  await waitForSync(a);
+  await expect.poll(everyone).not.toContain(loose.id);
+  await a.getByRole('button', { name: 'Undo' }).click();
+  await waitForSync(a);
+  await expect.poll(everyone).toContain(loose.id);
+});
+
 test('kitchen sink: assignment and Everyone’s tasks render and are axe-clean', async ({ page }) => {
   await openKitchenSink(page);
   const section = page.getByTestId('section-people');

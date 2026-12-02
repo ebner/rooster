@@ -222,8 +222,9 @@ function PaneContent({
   const task: Task | undefined = listTask ?? detail.data;
   const description = detail.data?.description ?? listTask?.description ?? '';
   const chain = slice?.chain ?? detail.data?.parentChain ?? [];
-  // A task outside My tasks (someone else's, opened from Everyone's tasks) is known to the
-  // controller through its detail, so it can still move to another org (ADR 0072 §22).
+  // A task outside My tasks (unassigned, or someone else's opened from Everyone's tasks) is
+  // known to the controllers through its detail. Their commands act only on tasks they know:
+  // without it, Delete, Duplicate, the date and the tags did nothing, without a word.
   const extra = useRef<{ source: Task | undefined; tasks: Readonly<Record<string, Task>> }>({
     source: undefined,
     tasks: {},
@@ -252,6 +253,7 @@ function PaneContent({
         tags: () => tagsRef.current,
         store: createListStore({ showCompleted: true }),
         rootTaskId: taskId,
+        extraTasks: () => extra.current.tasks,
       }),
     [
       orgId,

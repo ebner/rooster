@@ -32,8 +32,16 @@ interface Nav {
 }
 
 /** TasksScreen without the router: the URL is a recorded list of navigations. */
-function Harness({ navs, shared = false }: { navs: Nav[]; shared?: boolean }) {
-  const [taskId, setTaskId] = useState<string | null>(null);
+function Harness({
+  navs,
+  shared = false,
+  initialTask = null,
+}: {
+  navs: Nav[];
+  shared?: boolean;
+  initialTask?: string | null;
+}) {
+  const [taskId, setTaskId] = useState<string | null>(initialTask);
   const ref = useRef<string | null>(null);
   ref.current = taskId;
   const pane = useMemo(
@@ -73,7 +81,10 @@ function Harness({ navs, shared = false }: { navs: Nav[]; shared?: boolean }) {
   );
 }
 
-async function setup(options: Partial<FixtureOptions> = {}) {
+async function setup(
+  options: Partial<FixtureOptions> = {},
+  open?: (transport: ReturnType<typeof createFixtureTransport>) => string,
+) {
   const transport = createFixtureTransport({
     userId,
     tasks: { 1: ['Alpha', 'Beta'] },
@@ -93,7 +104,11 @@ async function setup(options: Partial<FixtureOptions> = {}) {
     <QueryClientProvider client={queryClient}>
       <ListTransportContext.Provider value={transport}>
         <KeymapRoot />
-        <Harness navs={navs} shared={options.members !== undefined} />
+        <Harness
+          navs={navs}
+          shared={options.members !== undefined}
+          initialTask={open ? open(transport) : null}
+        />
         <ToastRegion />
       </ListTransportContext.Provider>
     </QueryClientProvider>,
@@ -199,6 +214,76 @@ describe('detail pane (02 §9)', () => {
     const create = sent.find((op) => op.kind === 'task.create');
     expect(create?.payload).toMatchObject({ title: 'Between', parentId: parent?.id });
     await waitFor(() => expect(screen.getByTestId('pane-subtask-count').textContent).toBe('0/3'));
+  });
+});
+
+describe('the pane on a task outside this list (an unassigned task)', () => {
+  const loose = (transport: ReturnType<typeof createFixtureTransport>) =>
+    Object.values(transport.state(orgId).tasks).find((t) => t.title === 'Loose')?.id as string;
+  const pressInPane = (key: string) => {
+    const title = screen.getByTestId('pane-title');
+    fireEvent.keyDown(title, { key: 'Tab' });
+    fireEvent.keyDown(title, { key });
+    fireEvent.keyUp(title, { key: 'Tab' });
+  };
+
+  test('Delete sends the delete, says so and can be undone', async () => {
+    const { sent, transport } = await setup(
+      { tasks: { 1: ['Alpha', { title: 'Loose', assignee: null }] } },
+      loose,
+    );
+    const id = loose(transport);
+    await waitFor(() => expect(screen.getByTestId('pane-title')).toHaveProperty('value', 'Loose'));
+    expect(within(list()).queryByText('Loose')).toBeNull();
+    pressInPane('Delete');
+    await waitFor(() =>
+      expect(sent.some((op) => op.kind === 'task.delete' && op.entityId === id)).toBe(true),
+    );
+    expect(await screen.findByText('Task deleted')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    await waitFor(() =>
+      expect(sent.some((op) => op.kind === 'task.restore' && op.entityId === id)).toBe(true),
+    );
+  });
+});
+
+describe('the pane on a task outside this list: date and duplicate', () => {
+  const loose = (transport: ReturnType<typeof createFixtureTransport>) =>
+    Object.values(transport.state(orgId).tasks).find((t) => t.title === 'Loose')?.id as string;
+
+  test('the X clears its date, and the pane shows it', async () => {
+    const today = todayIn(fixtureMe.user.timezone, Date.now());
+    const { sent, transport } = await setup(
+      {
+        timezone: fixtureMe.user.timezone,
+        tasks: { 1: ['Alpha', { title: 'Loose', assignee: null, dueDate: today }] },
+      },
+      loose,
+    );
+    const id = loose(transport);
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove due date' }));
+    await waitFor(() =>
+      expect(
+        sent.find((op) => op.kind === 'task.patch' && op.entityId === id)?.payload,
+      ).toMatchObject({ dueDate: null }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Remove due date' })).toBeNull(),
+    );
+  });
+
+  test('Ctrl+D duplicates it', async () => {
+    const { sent, transport } = await setup(
+      { tasks: { 1: ['Alpha', { title: 'Loose', assignee: null }] } },
+      loose,
+    );
+    const id = loose(transport);
+    const title = await screen.findByTestId('pane-title');
+    await waitFor(() => expect(title).toHaveProperty('value', 'Loose'));
+    fireEvent.keyDown(title, { key: 'd', ctrlKey: true });
+    await waitFor(() =>
+      expect(sent.some((op) => op.kind === 'task.duplicate' && op.entityId === id)).toBe(true),
+    );
   });
 });
 
