@@ -44,7 +44,13 @@ export function registerMetaRoutes(
     return c.json(
       {
         ...body,
-        features: { email: features.email(), push: features.push(), s3: config.s3 !== null },
+        features: {
+          email: features.email(),
+          push: features.push(),
+          s3: config.s3 !== null,
+          oauthDcr: config.oauthDcr,
+          oauthDevice: config.oauthDevice,
+        },
         uploadMaxBytes: config.uploadMaxMb * 1024 * 1024,
         serverTime: clock(),
       },

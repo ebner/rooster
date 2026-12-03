@@ -936,6 +936,12 @@ describe('meta features (06 §2.1)', () => {
   it('email follows SMTP; push is on once keys exist', async () => {
     const withSmtp = createTestApp({ env: SMTP_ENV, mail: new FakeMail(), push: new FakePush() });
     const body = (await (await withSmtp.app.request('/api/v1/meta')).json()) as Meta;
-    expect(body.features).toEqual({ email: true, push: true, s3: false });
+    expect(body.features).toEqual({
+      email: true,
+      push: true,
+      s3: false,
+      oauthDcr: false,
+      oauthDevice: 'first-party',
+    });
   });
 });

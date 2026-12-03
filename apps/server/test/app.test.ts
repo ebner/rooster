@@ -53,7 +53,13 @@ describe('GET /api/v1/meta', () => {
       gitSha: 'abc1234',
       providers: [{ id: 'google', name: 'Google' }],
       // Push is always on: VAPID keys are generated when the environment has none (P7).
-      features: { email: false, push: true, s3: false },
+      features: {
+        email: false,
+        push: true,
+        s3: false,
+        oauthDcr: false,
+        oauthDevice: 'first-party',
+      },
       // P10: ROOSTER_UPLOAD_MAX_MB (default 25), for a client-side check before uploading.
       uploadMaxBytes: 25 * 1024 * 1024,
       serverTime: 1_767_225_600_000,
@@ -76,7 +82,13 @@ describe('GET /api/v1/meta', () => {
       },
     });
     const body = (await (await app.request('/api/v1/meta')).json()) as { features: unknown };
-    expect(body.features).toEqual({ email: true, push: true, s3: true });
+    expect(body.features).toEqual({
+      email: true,
+      push: true,
+      s3: true,
+      oauthDcr: false,
+      oauthDevice: 'first-party',
+    });
   });
 });
 

@@ -2566,6 +2566,9 @@ export interface components {
                 email: boolean;
                 push: boolean;
                 s3: boolean;
+                oauthDcr?: boolean;
+                /** @enum {string} */
+                oauthDevice?: "off" | "first-party" | "all";
             };
             uploadMaxBytes?: number;
             serverTime: number;

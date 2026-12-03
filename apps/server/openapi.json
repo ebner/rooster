@@ -1594,6 +1594,17 @@
               },
               "s3": {
                 "type": "boolean"
+              },
+              "oauthDcr": {
+                "type": "boolean"
+              },
+              "oauthDevice": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "first-party",
+                  "all"
+                ]
               }
             },
             "required": [

@@ -50,7 +50,21 @@ export const metaSchema = z.object({
   version: z.string(),
   gitSha: z.string(),
   providers: z.array(z.object({ id: z.string(), name: z.string() })),
-  features: z.object({ email: z.boolean(), push: z.boolean(), s3: z.boolean() }),
+  features: z.object({
+    email: z.boolean(),
+    push: z.boolean(),
+    s3: z.boolean(),
+    /**
+     * Phase 14 (ADR 0080): agents may register themselves (`ROOSTER_OAUTH_DCR`). Optional so
+     * persisted caches of older servers still parse; absent means off.
+     */
+    oauthDcr: z.boolean().optional(),
+    /**
+     * Phase 14 (ADR 0080): who may use the device grant (`ROOSTER_OAUTH_DEVICE`): `all` lets
+     * third-party agents sign in with a code. Absent (an older server) means `first-party`.
+     */
+    oauthDevice: z.enum(['off', 'first-party', 'all']).optional(),
+  }),
   /**
    * P10: the largest attachment upload in bytes (`ROOSTER_UPLOAD_MAX_MB`), for a client-side
    * check before uploading. Optional so persisted caches of older servers still parse.
