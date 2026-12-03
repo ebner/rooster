@@ -264,9 +264,10 @@ const deviceAuthorizationBody = z
 /**
  * `POST /api/auth/oauth2/device-authorization` (RFC 8628 §3.1, 11 §9.2). The mount makes the
  * fields canonical and applies the rate limits first. Checks, in order: the operator's switch
- * (before any metadata fetch), the client kind (`rooster-cli` or a CIMD URL; DCR clients never),
- * exactly one known `resource`, the scopes, then the client itself (its document fetched and
- * validated, the device grant among its grant types, client authentication if it has any).
+ * (before any metadata fetch), the client kind (`rooster-cli`, a CIMD URL or, since Phase 14, a
+ * DCR client registered for the device grant), exactly one known `resource`, the scopes, then
+ * the client itself (its document fetched and validated, the device grant among its grant
+ * types, client authentication if it has any).
  */
 export function deviceGrantPlugin(deps: DeviceGrantDeps): BetterAuthPlugin {
   const { config, services } = deps;
@@ -297,11 +298,15 @@ export function deviceGrantPlugin(deps: DeviceGrantDeps): BetterAuthPlugin {
             );
           }
           const firstParty = clientId === CLI_CLIENT_ID;
-          if (!firstParty && !isCimdClientIdUrlCandidate(clientId)) {
-            throw oauthError(
-              'unauthorized_client',
-              'Only clients with a Client ID Metadata Document may use the device grant.',
-            );
+          // Phase 14 (ADR 0080): a client that registered itself (DCR) may use the grant too.
+          // Its id is no URL, so nothing is fetched for it; an unknown one stops here, and one
+          // that did not register for the grant is refused by `authenticateClient` below.
+          if (
+            !firstParty &&
+            !isCimdClientIdUrlCandidate(clientId) &&
+            !services.dcr.isRegistered(clientId)
+          ) {
+            throw oauthError('invalid_client', 'Unknown client.');
           }
           const resource = body.resource;
           if (resource === undefined || resourceOf(config, resource) === null) {
@@ -337,10 +342,13 @@ export function deviceGrantPlugin(deps: DeviceGrantDeps): BetterAuthPlugin {
           if (authenticated.clientId !== clientId) {
             throw oauthError('invalid_client', 'Client ID mismatch.');
           }
-          if (!firstParty && authenticated.client.clientDiscoveryId !== CIMD_DISCOVERY_ID) {
+          // Besides `rooster-cli`: a CIMD client, or a self-registered one (no discovery id).
+          // Either way the client listed the device grant: `authenticateClient` checked that.
+          const discovery = authenticated.client.clientDiscoveryId ?? null;
+          if (!firstParty && discovery !== CIMD_DISCOVERY_ID && discovery !== null) {
             throw oauthError(
               'unauthorized_client',
-              'Only clients with a Client ID Metadata Document may use the device grant.',
+              'Only clients with a Client ID Metadata Document or a registration may use the device grant.',
             );
           }
           const headers = ctx.request?.headers;

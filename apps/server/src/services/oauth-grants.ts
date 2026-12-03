@@ -104,7 +104,8 @@ export function impersonatesRooster(name: string): boolean {
  * How the consent screen and Connected apps present a client (11 §3.1):
  * - CIMD: the metadata URL's host is the domain; "Verified" when the redirect host equals it
  *   (`redirectUri` given: that one; else every registered redirect URI).
- * - DCR (`dynamic`): the redirect host is the domain; never verified ("Unverified app").
+ * - DCR (`dynamic`): the redirect host is the domain; never verified and never with a logo
+ *   ("Unverified app · Registered itself", ADR 0080).
  * - A name that passes for rooster's own (`impersonatesRooster`) is replaced by the domain.
  */
 export function clientInfo(row: OAuthClientRow, redirectUri?: string): OAuthClientInfo {
@@ -123,7 +124,8 @@ export function clientInfo(row: OAuthClientRow, redirectUri?: string): OAuthClie
     name:
       name === undefined || name === '' || impersonatesRooster(name) ? domain : name.slice(0, 100),
     domain,
-    logoUri: httpUrl(row.icon),
+    // A self-registered client's logo is whatever it claims: never shown (ADR 0080).
+    logoUri: cimd ? httpUrl(row.icon) : null,
     clientUri: httpUrl(row.uri),
     verified,
     dynamic: !cimd,

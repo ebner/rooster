@@ -6,8 +6,8 @@ import { expect, test } from './support/test';
 
 /**
  * Phase 12 (11 §9, ADR 0065), the browser half of AC-12.1 to AC-12.3:
- * - the OAuth device grant: rooster's CLI asks at `/api/auth/oauth2/device-authorization` (the
- *   default `first-party` mode), the user types the code at `/device`, sees the full context
+ * - the OAuth device grant: rooster's CLI asks at `/api/auth/oauth2/device-authorization` (allowed in
+ *   every mode but `off`), the user types the code at `/device`, sees the full context
  *   (who, the code, the request IP and age, the warning) and allows; the CLI's poll gets an
  *   access and a refresh token; the `device_connected` notice leads to the grant;
  * - the user-code lookup limit (AC-12.2);

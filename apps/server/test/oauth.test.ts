@@ -593,8 +593,8 @@ describe('OAuth conformance (11 §7)', () => {
 });
 
 describe('client registration (11 §4.2)', () => {
-  it('DCR is off by default', async () => {
-    const ctx = oauthCtx();
+  it('with ROOSTER_OAUTH_DCR=off registration is refused and not advertised (as before 1.15)', async () => {
+    const ctx = oauthCtx({ env: { ROOSTER_OAUTH_DCR: 'off' } });
     const res = await ctx.app.request('/api/auth/oauth2/register', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -776,7 +776,14 @@ describe('discovery documents (RFC 8414, RFC 9728)', () => {
       token_endpoint: `${ISSUER}/oauth2/token`,
       revocation_endpoint: `${ISSUER}/oauth2/revoke`,
       response_types_supported: ['code'],
-      grant_types_supported: ['authorization_code', 'refresh_token'],
+      // Phase 14 defaults (ADR 0080): registration and the device grant for every client.
+      registration_endpoint: `${ISSUER}/oauth2/register`,
+      device_authorization_endpoint: `${ISSUER}/oauth2/device-authorization`,
+      grant_types_supported: [
+        'authorization_code',
+        'refresh_token',
+        'urn:ietf:params:oauth:grant-type:device_code',
+      ],
       code_challenge_methods_supported: ['S256'],
       authorization_response_iss_parameter_supported: true,
       client_id_metadata_document_supported: true,

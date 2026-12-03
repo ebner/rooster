@@ -428,6 +428,10 @@ export function createAuth(deps: AuthDeps) {
         enforcePerClientResources: false,
         allowDynamicClientRegistration: config.oauthDcr,
         allowUnauthenticatedClientRegistration: config.oauthDcr,
+        // A self-registered client with a loopback redirect (`http://localhost:<port>/…`) is a
+        // native app and may use any port, without having to say `application_type: native`
+        // (ADR 0080). The mount allows only https and loopback redirects (auth/mount.ts).
+        clientRegistrationDefaultApplicationType: 'infer',
         postLogin: {
           page: `${config.baseUrl}${OAUTH_CONSENT_PATH}`,
           shouldRedirect: () => false,

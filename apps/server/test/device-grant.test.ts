@@ -336,16 +336,17 @@ describe('the device authorization request (RFC 8628 §3.1, 11 §9.2)', () => {
     expect((await review(user, code.user_code)).requestedScopes).toEqual(['tasks:read']);
   });
 
-  it('refuses DCR and unknown clients, and documents without the device grant', async () => {
+  it('refuses unknown clients, and documents without the device grant', async () => {
     const ctx = oauthCtx({
       env: { ROOSTER_OAUTH_DEVICE: 'all', ...PROXY_ENV },
       cimd: fakeCimd({
         [APP_ID]: { ...deviceDoc, grant_types: ['refresh_token'] },
       }),
     });
+    // Phase 14: a DCR client may use the grant (dcr-guards.test.ts); an unknown id is no client.
     expect(
       (await requestCode(ctx, { client_id: 'some-dcr-id', resource: MCP_RESOURCE })).body.error,
-    ).toBe('unauthorized_client');
+    ).toBe('invalid_client');
     const noGrant = await requestCode(
       ctx,
       { client_id: APP_ID, resource: MCP_RESOURCE },

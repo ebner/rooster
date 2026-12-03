@@ -193,6 +193,47 @@ describe('AC-9.5 discovery documents', () => {
     }
   });
 
+  it('ADR 0080: llms.txt and the Server Card name the token-free path first, the token last', async () => {
+    const ctx = listCtx();
+    const text = await (await get(ctx, '/llms.txt')).text();
+    const oauth = text.indexOf('no token to copy');
+    const device = text.indexOf(`${BASE_URL}/device`);
+    const token = text.indexOf('MCP token');
+    expect(oauth).toBeGreaterThan(0);
+    expect(device).toBeGreaterThan(oauth);
+    expect(token).toBeGreaterThan(device);
+    expect(text).toContain('or registers itself');
+    const card = (await (await get(ctx, '/mcp/server-card')).json()) as {
+      _meta: Record<string, unknown>;
+    };
+    expect(card._meta['io.github.ebner/authentication']).toEqual({
+      type: 'oauth2',
+      protectedResourceMetadata: `${BASE_URL}/.well-known/oauth-protected-resource/mcp`,
+      clientRegistration: ['client_id_metadata_document', 'dynamic_client_registration'],
+      grantTypes: ['authorization_code', 'urn:ietf:params:oauth:grant-type:device_code'],
+      deviceVerificationUri: `${BASE_URL}/device`,
+      fallback: 'bearer_token',
+    });
+
+    // With registration off and the device flow for rooster-cli only, neither is offered.
+    const closed = listCtx({
+      env: { ROOSTER_OAUTH_DCR: 'off', ROOSTER_OAUTH_DEVICE: 'first-party' },
+    });
+    const closedText = await (await get(closed, '/llms.txt')).text();
+    expect(closedText).not.toContain('/device');
+    expect(closedText).not.toContain('registers itself');
+    const closedCard = (await (await get(closed, '/mcp/server-card')).json()) as {
+      _meta: Record<string, unknown>;
+    };
+    expect(closedCard._meta['io.github.ebner/authentication']).toEqual({
+      type: 'oauth2',
+      protectedResourceMetadata: `${BASE_URL}/.well-known/oauth-protected-resource/mcp`,
+      clientRegistration: ['client_id_metadata_document'],
+      grantTypes: ['authorization_code'],
+      fallback: 'bearer_token',
+    });
+  });
+
   it('allows any origin to read the documents, caches them and honours If-None-Match', async () => {
     const ctx = listCtx();
     for (const path of DISCOVERY_PATHS) {

@@ -116,8 +116,8 @@ function discoveryJson(c: Context<AppEnv>, document: unknown): Response {
  * RFC 8414 metadata: the provider's, minus what rooster does not offer (introspection, DPoP,
  * back-channel logout, JWKS, `client_credentials`), with `scopes_supported` and the code flow
  * pinned (PKCE S256 only, `iss` in responses). The device grant (Phase 12) is advertised only
- * when every CIMD client may use it (`ROOSTER_OAUTH_DEVICE=all`, 11 §9.1); `rooster-cli` knows
- * the endpoint.
+ * when third-party clients may use it (`ROOSTER_OAUTH_DEVICE=all`, the default since Phase 14,
+ * 11 §9.1); `rooster-cli` knows the endpoint. Registration is advertised with DCR on (ADR 0080).
  */
 async function authorizationServerMetadata(deps: P9RouteDeps): Promise<Record<string, unknown>> {
   const provider = oauthProviderApi(deps.auth);

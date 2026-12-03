@@ -90,11 +90,13 @@ import { canReadNotification, requireBrowserSession, visibleKeys } from './grant
 import type { NotificationDraft } from './notification-service.ts';
 import {
   authorizationCodeValue,
+  CIMD_DISCOVERY_ID,
   clientInfo,
   deleteGrantArtifacts,
   deleteStaleConsents,
   findClient,
   hashOAuthToken,
+  impersonatesRooster,
   isLoopbackRedirect,
   jsonList,
   NO_GRANT_REFERENCE,
@@ -1628,14 +1630,27 @@ export class GrantService {
   }
 
   /**
-   * How `/device` presents a third-party device client (11 §9.1): nothing binds a CIMD
-   * `client_id` to whoever started the flow, so it is always Unverified, named by its host,
-   * and never shown with its logo.
+   * How `/device` presents a third-party device client (11 §9.1): nothing binds its client id to
+   * whoever started the flow, so it is always Unverified and never shown with its logo. A CIMD
+   * client is named by its host; a self-registered (DCR) one has no host to show and arrives as
+   * `dynamic` ("Registered itself", ADR 0080) under the name it registered.
    */
   private deviceClient(tx: Tx, clientId: string): NonNullable<DeviceRequest['client']> {
     const row = findClient(tx, clientId);
-    const host = URL.canParse(clientId) ? new URL(clientId).hostname.toLowerCase() : clientId;
     const info = row === undefined ? null : clientInfo(row);
+    if (row !== undefined && row.clientDiscoveryId !== CIMD_DISCOVERY_ID) {
+      // A name passing for rooster's own is never shown; without a host, the client id is.
+      const own = row.name?.trim() ?? '';
+      return {
+        name: own === '' || impersonatesRooster(own) ? clientId.slice(0, 100) : own.slice(0, 100),
+        domain: '',
+        logoUri: null,
+        clientUri: info?.clientUri ?? null,
+        verified: false,
+        dynamic: true,
+      };
+    }
+    const host = URL.canParse(clientId) ? new URL(clientId).hostname.toLowerCase() : clientId;
     return {
       name: info?.name || host,
       domain: host,
@@ -1920,7 +1935,7 @@ export class GrantService {
           // like the user's own machine: the notice names only the client (and the IP rooster
           // saw).
           clientName: client?.name ?? CLI_CLIENT_NAME,
-          ...(client === null ? {} : { clientHost: client.domain }),
+          ...(client === null || client.domain === '' ? {} : { clientHost: client.domain }),
           ...(row.requestIp === null ? {} : { ip: row.requestIp }),
         },
       },

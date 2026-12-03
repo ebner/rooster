@@ -16,6 +16,7 @@ import { AvatarService } from './avatar-service.ts';
 import { BackupService } from './backup-service.ts';
 import { CommentService } from './comment-service.ts';
 import type { ServiceDeps } from './context.ts';
+import { DcrRegistrations } from './dcr-registrations.ts';
 import { ExportService } from './export-service.ts';
 import { FollowerService } from './follower-service.ts';
 import { GrantService } from './grant-service.ts';
@@ -48,6 +49,8 @@ export interface Services {
   grants: GrantService;
   /** Linked sign-in identities (P9, FR-SET-3). */
   identities: IdentityService;
+  /** Phase 14: the caps and expiry of self-registered OAuth clients (ADR 0080). */
+  dcr: DcrRegistrations;
   ordering: OrderingService;
   placements: PlacementService;
   groups: GroupService;
@@ -183,6 +186,7 @@ export function createServices(
       (tx, drafts) => notifications.notify(tx, drafts),
     ),
     identities: new IdentityService(deps),
+    dcr: new DcrRegistrations(deps),
     admin: new AdminService(deps),
     signIn: new SignInPolicy(deps, orgs),
     ordering,

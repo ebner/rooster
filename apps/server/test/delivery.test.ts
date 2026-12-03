@@ -940,8 +940,8 @@ describe('meta features (06 §2.1)', () => {
       email: true,
       push: true,
       s3: false,
-      oauthDcr: false,
-      oauthDevice: 'first-party',
+      oauthDcr: true,
+      oauthDevice: 'all',
     });
   });
 });

@@ -359,6 +359,144 @@ async function sealLegacyDeviceCodes(
   return res;
 }
 
+/** How a self-registered client may authenticate at the token endpoint (no `private_key_jwt`). */
+const DCR_AUTH_METHODS: ReadonlySet<string> = new Set([
+  'none',
+  'client_secret_basic',
+  'client_secret_post',
+]);
+
+/** Loopback hosts a self-registered client may redirect to, on any port (ADR 0080). */
+const LOOPBACK_REDIRECT_HOSTS: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * A redirect URI a self-registered client may use (ADR 0080, the CIMD rules): https, or http on
+ * a loopback host. Private-use schemes (`com.example.app:/cb`), which the provider would accept
+ * from a native client, are refused: an agent has no use for them, and any app on the device
+ * could claim the scheme. The provider still refuses https on loopback and other details.
+ */
+function allowedRedirectUri(uri: unknown): boolean {
+  if (typeof uri !== 'string' || !URL.canParse(uri)) return false;
+  const url = new URL(uri);
+  if (url.protocol === 'https:') return true;
+  return url.protocol === 'http:' && LOOPBACK_REDIRECT_HOSTS.has(url.hostname);
+}
+
+/** The registration (RFC 7591) as a JSON object, or an RFC 7591 §3.2.2 error. */
+type Registration =
+  | { ok: true; fields: Record<string, unknown> }
+  | { ok: false; error: string; description: string };
+
+function refused(error: string, description: string): Registration {
+  return { ok: false, error, description };
+}
+
+function registrationFields(body: ArrayBuffer, contentType: string): Registration {
+  if (!/^application\/json\b/i.test(contentType)) {
+    return refused('invalid_client_metadata', 'Send the metadata as JSON.');
+  }
+  let value: unknown;
+  try {
+    value = JSON.parse(new TextDecoder().decode(body));
+  } catch {
+    return refused('invalid_client_metadata', 'The request body is not valid JSON.');
+  }
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    return refused('invalid_client_metadata', 'Send the metadata as an object.');
+  }
+  const fields = value as Record<string, unknown>;
+  const redirects = fields.redirect_uris;
+  if (
+    redirects !== undefined &&
+    (!Array.isArray(redirects) || !redirects.every(allowedRedirectUri))
+  ) {
+    return refused(
+      'invalid_redirect_uri',
+      'Redirect URIs must be https, or http on localhost, 127.0.0.1 or [::1].',
+    );
+  }
+  // No `private_key_jwt`: its `jwks_uri` would be fetched by the server on every assertion, and
+  // the provider checks that address only by name (a public name may resolve to a private
+  // address), so an anonymous registration could aim requests inside the network. Agents use a
+  // public client or a client secret. A back-channel logout target is another such address.
+  const method = fields.token_endpoint_auth_method;
+  if (method !== undefined && !DCR_AUTH_METHODS.has(method as string)) {
+    return refused(
+      'invalid_client_metadata',
+      'token_endpoint_auth_method must be none, client_secret_basic or client_secret_post.',
+    );
+  }
+  for (const key of ['jwks', 'jwks_uri', 'backchannel_logout_uri']) {
+    if (fields[key] !== undefined) {
+      return refused('invalid_client_metadata', `${key} is not supported for registration.`);
+    }
+  }
+  // As for CIMD clients (the MCP profile's rule, ADR 0066 §3): the user sees this name, and a
+  // self-registered client has no host to be recognised by. A name that passes for rooster's
+  // own is accepted (an agent may well name the server it connects to) but never shown
+  // (`clientInfo`, `GrantService.deviceClient`).
+  const name = fields.client_name;
+  if (typeof name !== 'string' || name.trim() === '') {
+    return refused('invalid_client_metadata', 'client_name is required.');
+  }
+  // A device client always gets refresh tokens (11 §9.2); the provider issues them only to a
+  // client registered for the refresh grant or the code grant.
+  const grants = fields.grant_types;
+  if (
+    Array.isArray(grants) &&
+    grants.includes(DEVICE_CODE_GRANT_TYPE) &&
+    !grants.includes('refresh_token')
+  ) {
+    fields.grant_types = [...grants, 'refresh_token'];
+  }
+  return { ok: true, fields };
+}
+
+/**
+ * `POST /api/auth/oauth2/register` (RFC 7591) with the guards of ADR 0080: the metadata checked
+ * above (the provider receives exactly what was checked), then a slot within the caps on unused
+ * registrations: 20 per client address in a day and 5000 for the instance, else `429`. The
+ * provider's own limit (5 per minute) applies as well. With DCR off the provider refuses.
+ */
+async function registerRequest(
+  init: RequestInit,
+  headers: Headers,
+  ip: string | null,
+  forward: () => Promise<Response>,
+  deps: { config: Config; services: Services; clock: () => number },
+): Promise<Response> {
+  if (!deps.config.oauthDcr) return forward();
+  const registration =
+    init.body instanceof ArrayBuffer
+      ? registrationFields(init.body, headers.get('content-type') ?? '')
+      : refused('invalid_client_metadata', 'The request has no metadata.');
+  if (!registration.ok) return tokenError(registration.error, registration.description);
+  const reservation = deps.services.dcr.reserve(ip ?? 'unknown', deps.clock());
+  if (!reservation.ok) {
+    return tokenError(
+      'temporarily_unavailable',
+      'Too many unused client registrations; try again later.',
+      429,
+      { 'retry-after': String(Math.ceil(reservation.retryAfterMs / 1000)) },
+    );
+  }
+  init.body = JSON.stringify(registration.fields);
+  headers.set('content-type', 'application/json');
+  headers.delete('content-length');
+  let clientId: string | null = null;
+  try {
+    const res = await forward();
+    if (res.status === 201) {
+      const created = (await res.clone().json()) as { client_id?: unknown };
+      if (typeof created.client_id === 'string') clientId = created.client_id;
+    }
+    return res;
+  } finally {
+    if (clientId === null) deps.services.dcr.release(reservation.slot);
+    else deps.services.dcr.complete(reservation.slot, clientId);
+  }
+}
+
 /** RFC 7009 §2.2: the revocation answer, empty. */
 function revoked(): Response {
   return new Response(null, { status: 200, headers: { 'cache-control': 'no-store' } });
@@ -485,6 +623,9 @@ export function registerAuthRoutes(
     const init: RequestInit = { method: raw.method, headers };
     if (raw.method !== 'GET') init.body = await raw.arrayBuffer();
     const handle = async () => withoutAuthToken(await auth.handler(new Request(url, init)));
+    if (path === OAUTH_REGISTER_PATH && raw.method === 'POST') {
+      return registerRequest(init, headers, ip, handle, { config, services, clock });
+    }
     if (path === OAUTH_DEVICE_PATH && raw.method === 'POST') {
       const fields =
         init.body instanceof ArrayBuffer
@@ -492,13 +633,14 @@ export function registerAuthRoutes(
           : { error: 'invalid_request', description: 'The request has no parameters.' };
       if (!(fields instanceof Map)) return tokenError(fields.error, fields.description);
       const clientId = fields.get('client_id');
-      // Counted only for client ids the endpoint could accept (bounded, CIMD-shaped), and by
-      // hash: an arbitrary id would only grow the limiter's memory.
+      // Counted only for client ids the endpoint could accept (bounded and CIMD-shaped, or a
+      // registered DCR device client), and by hash: an arbitrary id would only grow the
+      // limiter's memory.
       if (
         clientId !== undefined &&
         clientId !== CLI_CLIENT_ID &&
         clientId.length <= CLIENT_ID_MAX &&
-        isCimdClientIdUrlCandidate(clientId)
+        (isCimdClientIdUrlCandidate(clientId) || services.dcr.isDeviceClient(clientId))
       ) {
         const waitMs = devicePerClient.hit(hashDeviceSecret(clientId), clock());
         if (waitMs > 0) return tooManyDeviceRequests(waitMs);
@@ -515,6 +657,20 @@ export function registerAuthRoutes(
       return revokeRequest(init.body, headers, handle, services);
     }
     if (path === OAUTH_AUTHORIZE_PATH) {
+      // A self-registered device-only client has no redirect URI to answer at: like a CIMD
+      // device client (device-grant.ts), the code flow does not know it.
+      const clientId =
+        raw.method === 'GET'
+          ? new URL(raw.url).searchParams.get('client_id')
+          : init.body instanceof ArrayBuffer
+            ? new URLSearchParams(new TextDecoder().decode(init.body)).get('client_id')
+            : null;
+      if (clientId !== null && services.dcr.isDeviceOnly(clientId)) {
+        return tokenError(
+          'invalid_client',
+          'This client has no redirect URIs: use the device grant.',
+        );
+      }
       if (raw.method === 'GET') {
         const target = new URL(raw.url);
         target.search = normalizeAuthorize(target.searchParams, config).toString();

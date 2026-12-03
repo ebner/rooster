@@ -208,17 +208,22 @@ const envSchema = z.object({
   ROOSTER_BACKUP_CRON: backupCron,
   ROOSTER_BACKUP_KEEP_DAILY: intInRange(7, 0, 1000),
   ROOSTER_BACKUP_KEEP_WEEKLY: intInRange(4, 0, 1000),
-  /** P9: Dynamic Client Registration for older MCP clients (11 §4.2). Off by default. */
-  ROOSTER_OAUTH_DCR: onOffFlag(false),
+  /**
+   * Dynamic Client Registration for agents that register themselves (11 §4.2). On by default
+   * since Phase 14, guarded (ADR 0080); it was off before.
+   */
+  ROOSTER_OAUTH_DCR: onOffFlag(true),
   /** P9: the best-effort discovery documents (11 §6.1). The OAuth metadata stays either way. */
   ROOSTER_AGENT_DISCOVERY: onOffFlag(true),
   /**
    * Phase 12 (11 §9.1): who may use the OAuth device grant. `first-party`: only `rooster-cli`;
-   * `all`: also clients with a Client ID Metadata Document listing the grant; `off`: nobody.
+   * `all`: also clients with a Client ID Metadata Document or a Dynamic Client Registration
+   * listing the grant; `off`: nobody. `all` by default since Phase 14 (ADR 0080; before:
+   * `first-party`).
    */
   ROOSTER_OAUTH_DEVICE: z
     .enum(OAUTH_DEVICE_MODES, { error: 'must be off, first-party or all' })
-    .default('first-party'),
+    .default('all'),
   ROOSTER_GIT_SHA: z.string().default('dev'),
   /** Test-only (AC-8.4): check every /api/v1 response against the OpenAPI document. */
   ROOSTER_VALIDATE_RESPONSES: booleanFlag(false),

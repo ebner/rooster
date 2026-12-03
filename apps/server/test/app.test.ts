@@ -57,8 +57,8 @@ describe('GET /api/v1/meta', () => {
         email: false,
         push: true,
         s3: false,
-        oauthDcr: false,
-        oauthDevice: 'first-party',
+        oauthDcr: true,
+        oauthDevice: 'all',
       },
       // P10: ROOSTER_UPLOAD_MAX_MB (default 25), for a client-side check before uploading.
       uploadMaxBytes: 25 * 1024 * 1024,
@@ -86,8 +86,8 @@ describe('GET /api/v1/meta', () => {
       email: true,
       push: true,
       s3: true,
-      oauthDcr: false,
-      oauthDevice: 'first-party',
+      oauthDcr: true,
+      oauthDevice: 'all',
     });
   });
 });

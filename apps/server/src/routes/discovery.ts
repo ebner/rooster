@@ -6,6 +6,7 @@ import type { Config } from '../config.ts';
 import type { AppEnv } from '../lib/context.ts';
 import { MCP_PATH } from '../mcp/challenge.ts';
 import { MCP_SUPPORTED_PROTOCOL_VERSIONS } from '../mcp/route.ts';
+import { DEVICE_CODE_GRANT_TYPE } from '../services/grant-service.ts';
 import type { P9RouteDeps } from './p9-deps.ts';
 
 /*
@@ -70,15 +71,24 @@ const CACHE_CONTROL = 'public, max-age=3600';
 export interface DiscoveryContext {
   baseUrl: string;
   version: string;
+  /** Phase 14 (ADR 0080): clients may register themselves (`ROOSTER_OAUTH_DCR`). */
+  registration: boolean;
+  /** Phase 14: apps may use the device flow (`ROOSTER_OAUTH_DEVICE=all`). */
+  deviceFlow: boolean;
 }
 
 function contextOf(config: Config, version: string): DiscoveryContext {
-  return { baseUrl: config.baseUrl, version };
+  return {
+    baseUrl: config.baseUrl,
+    version,
+    registration: config.oauthDcr,
+    deviceFlow: config.oauthDevice === 'all',
+  };
 }
 
 /** The Server Card (SEP-2127 extension `schema.ts`, `ServerCard`). */
 export function serverCard(ctx: DiscoveryContext): Record<string, unknown> {
-  const { baseUrl, version } = ctx;
+  const { baseUrl, version, registration, deviceFlow } = ctx;
   return {
     $schema: SERVER_CARD_SCHEMA,
     name: MCP_SERVER_NAME,
@@ -103,9 +113,18 @@ export function serverCard(ctx: DiscoveryContext): Record<string, unknown> {
     // SEP-2127 points vendors to `_meta`. No package is listed: the CLI is not on npm
     // (ADR 0041 §5).
     _meta: {
+      // Phase 14 (ADR 0080): how a client signs in without a token, first; the MCP token is
+      // the fallback for clients without OAuth.
       [META_AUTHENTICATION]: {
         type: 'oauth2',
         protectedResourceMetadata: `${baseUrl}/.well-known/oauth-protected-resource${MCP_PATH}`,
+        clientRegistration: [
+          'client_id_metadata_document',
+          ...(registration ? ['dynamic_client_registration'] : []),
+        ],
+        grantTypes: ['authorization_code', ...(deviceFlow ? [DEVICE_CODE_GRANT_TYPE] : [])],
+        ...(deviceFlow ? { deviceVerificationUri: `${baseUrl}/device` } : {}),
+        fallback: 'bearer_token',
       },
     },
   };
@@ -191,7 +210,7 @@ export function skillsIndex(ctx: DiscoveryContext, skill: string): Record<string
 
 /** `/llms.txt` (llmstxt.org: H1, a blockquote summary, then sections of links). */
 export function llmsTxt(ctx: DiscoveryContext): string {
-  const { baseUrl, version } = ctx;
+  const { baseUrl, version, registration, deviceFlow } = ctx;
   return [
     '# rooster',
     '',
@@ -201,10 +220,16 @@ export function llmsTxt(ctx: DiscoveryContext): string {
     '',
     '## Agents',
     '',
-    `- [Remote MCP server](${baseUrl}${MCP_PATH}): Streamable HTTP with OAuth 2.1; add this URL to an MCP client and it discovers the rest.`,
+    `- [Remote MCP server](${baseUrl}${MCP_PATH}): Streamable HTTP with OAuth 2.1, no token to copy. Add this URL to an MCP client with OAuth and it discovers the rest: the client identifies itself by a Client ID Metadata Document${registration ? ' or registers itself' : ''}, and the user approves access in the browser.`,
+    ...(deviceFlow
+      ? [
+          `- Without a browser, use the OAuth device flow: the client shows a code, and the user types it at ${baseUrl}/device and approves. Links with the code filled in are not accepted.`,
+        ]
+      : []),
     `- [MCP Server Card](${baseUrl}${SERVER_CARD_PATH}): connection details for the MCP server.`,
     `- [rooster skill](${baseUrl}${SKILL_PATH}): how to work with rooster (concepts, workflows, etiquette, permissions).`,
     `- [AI Catalog](${baseUrl}${AI_CATALOG_PATH}): every discovery document of this instance.`,
+    '- For a client without OAuth, the user can create an MCP token in Settings → Connected apps, sent as `Authorization: Bearer <token>`.',
     '',
     '## API',
     '',

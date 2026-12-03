@@ -7,7 +7,7 @@ export interface JobDeps {
   db: AppDb;
   /** Without services only the maintenance pragma runs (used by low-level tests). */
   services?: Pick<Services, 'retention' | 'backups' | 'push' | 'mail'> &
-    Partial<Pick<Services, 'reminders' | 'blobGc'>>;
+    Partial<Pick<Services, 'reminders' | 'blobGc' | 'dcr'>>;
   config?: Pick<Config, 'backup'>;
 }
 
@@ -52,6 +52,14 @@ export function registerJobs(scheduler: Scheduler, deps: JobDeps): void {
       await blobGc.drain();
     });
     void scheduler.run('blob-gc');
+  }
+  // Phase 14 (ADR 0080): self-registered OAuth clients nobody approved within a day are
+  // deleted. Hourly, so one lives at most about 25 hours.
+  const { dcr } = services;
+  if (dcr !== undefined) {
+    scheduler.register('dcr-cleanup', '17 * * * *', () => {
+      dcr.expireUnused();
+    });
   }
   const cron = config?.backup.cron ?? null;
   if (cron !== null) {

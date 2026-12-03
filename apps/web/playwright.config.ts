@@ -56,8 +56,8 @@ const serverEnv = {
   // teardown (e2e/support/response-contract.ts) fails the run on any mismatch.
   ROOSTER_VALIDATE_RESPONSES: '1',
   // WP 9.3: e2e can't serve a public https client metadata document (CIMD), so the consent
-  // spec registers its app dynamically.
-  ROOSTER_OAUTH_DCR: 'on',
+  // spec registers its app dynamically. DCR and the device grant for any client are the
+  // defaults since Phase 14 (ADR 0080): the e2e server runs a default install.
   PORT: String(apiPort),
   TZ: timezone,
 };

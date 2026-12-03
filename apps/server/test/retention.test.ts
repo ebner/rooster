@@ -121,6 +121,7 @@ describe('trash purge (05 §4.5)', () => {
       'email-batch',
       'task-reminders',
       'blob-gc',
+      'dcr-cleanup',
       'backup',
     ]);
     await scheduler.run('purge');
@@ -139,6 +140,7 @@ describe('trash purge (05 §4.5)', () => {
       'email-batch',
       'task-reminders',
       'blob-gc',
+      'dcr-cleanup',
     ]);
     off.stop();
   });

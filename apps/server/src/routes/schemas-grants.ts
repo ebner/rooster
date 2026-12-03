@@ -160,7 +160,7 @@ const clientInfoExample = {
 
 export const OAuthClientInfoSchema = named(oauthClientInfoSchema, 'OAuthClientInfo', {
   description:
-    'How an OAuth app presents itself: from its Client ID Metadata Document (`verified` when the metadata host equals the redirect host) or its Dynamic Client Registration (`dynamic`: "Unverified app").',
+    'How an OAuth app presents itself: from its Client ID Metadata Document (`verified` when the metadata host equals the redirect host) or its Dynamic Client Registration (`dynamic`: "Unverified app · Registered itself", never with a logo). On `/device` a self-registered client has no `domain` (empty).',
   example: clientInfoExample,
 });
 
