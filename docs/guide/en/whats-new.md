@@ -2,6 +2,10 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
+## Unreleased
+
+- **Agents that sign in with a code get the access you choose.** When an agent such as Hermes doesn't say what it needs, the approval page now offers everything an app may do, starting at read only, so you tick the rest. Before, it could only get read access. In Connected apps, an agent that registered itself now says so instead of showing `127.0.0.1`, and AI agents show the **MCP** badge.
+
 ## 1.15.0
 
 _2026-12-03_

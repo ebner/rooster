@@ -9,6 +9,7 @@ import {
   displayDomain,
   externalRedirect,
   httpsLogo,
+  isLoopbackHost,
   resourceKind,
   signedOAuthQuery,
 } from './client-display';
@@ -71,6 +72,31 @@ describe('consent defaults (11 §3.1: least privilege)', () => {
         { orgId: acme, read: 'all', write: 'none' },
       ],
     });
+  });
+
+  test('an app that named no scope (asks for everything) starts at read only (1.15.1)', () => {
+    const everything = [
+      'tasks:delete',
+      'comments:write',
+      'tasks:assign',
+      'groups:write',
+      'notifications:read',
+    ] as const;
+    const value = defaultConsentValue(
+      { ...requests.verified, requestedScopes: [...everything] },
+      orgs,
+    );
+    expect(value.scopes).toEqual(['tasks:read']);
+    expect(value.constraints).toEqual({
+      orgs: [
+        { orgId: personal, read: 'all', write: 'none' },
+        { orgId: acme, read: 'all', write: 'none' },
+      ],
+    });
+    // The ceiling still offers all of it.
+    expect(
+      consentCeiling({ ...requests.verified, requestedScopes: [...everything] }).scopes,
+    ).toEqual(expect.arrayContaining(['tasks:delete', 'comments:write', 'notifications:read']));
   });
 
   test('"Allow deleting tasks" starts unticked, keeping what delete implies', () => {
@@ -152,6 +178,15 @@ describe('client display (11 §7: consent phishing)', () => {
     const long = cleanClientText('x'.repeat(200));
     expect(Array.from(long)).toHaveLength(48);
     expect(long.endsWith('…')).toBe(true);
+  });
+
+  test('a loopback host is recognised (Connected apps leaves it out)', () => {
+    for (const host of ['127.0.0.1', 'localhost', '[::1]', '127.0.0.53']) {
+      expect(isLoopbackHost(host)).toBe(true);
+    }
+    for (const host of ['claude.ai', 'localhost.evil.example', '10.0.0.1', '1270.0.0.1']) {
+      expect(isLoopbackHost(host)).toBe(false);
+    }
   });
 
   test('domains show in punycode, logos only over https, redirects only to http(s)', () => {

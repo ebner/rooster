@@ -25,6 +25,12 @@ export function cleanClientText(value: string, max = CLIENT_NAME_MAX): string {
  * The host as the browser would resolve it: internationalised names in punycode
  * (`xn--…`), so a look-alike domain can't pass for a familiar one.
  */
+/** A loopback redirect host: where the app's browser sign-in returns, not where it runs. */
+export function isLoopbackHost(domain: string): boolean {
+  const host = displayDomain(domain).replace(/^\[|\]$/g, '');
+  return host === 'localhost' || host === '::1' || /^127(\.\d{1,3}){3}$/.test(host);
+}
+
 export function displayDomain(domain: string): string {
   const cleaned = cleanClientText(domain, 253).toLowerCase();
   try {

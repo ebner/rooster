@@ -77,8 +77,9 @@ export const grantSchema = z.object({
   current: z.boolean(),
   /**
    * Phase 12 (11 §9): where the credential works. PATs: `api` or `mcp`. CLI logins through
-   * the device grant: their resource. Null for OAuth grants (each token carries its own
-   * resource) and for CLI device sessions from before Phase 12.
+   * the device grant: their resource. OAuth grants (1.15.1): the one resource their consents
+   * and live tokens are bound to, null when none or both. Null for CLI device sessions from
+   * before Phase 12.
    */
   audience: credentialAudienceSchema.nullable(),
 });

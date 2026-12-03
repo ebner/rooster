@@ -552,13 +552,21 @@ export function consentCeiling(request: ConsentShape): GrantCeiling {
  *
  * `orgs` must have the personal org's groups loaded, or the write default stays "nothing".
  */
+/** Every capability an app may be given (everything but `admin`, 11 §2.1). */
+const APP_SCOPES = ALL_GRANT_SCOPES.filter((scope) => !OAUTH_EXCLUDED_SCOPES.includes(scope));
+
 export function defaultConsentValue(
   request: ConsentShape,
   orgs: readonly GrantOrgOption[],
 ): GrantValue {
   const requested = consentScopes(request);
   const retained = retainedScopes(request);
-  const asked = [...expandScopes(requested)].filter((scope) => scope !== 'tasks:delete');
+  // An app that named no scope asks for every capability (ADR 0080, 1.15.1): that is a ceiling
+  // to choose from, not a request, so it starts at what it already has, or read only.
+  const everything = APP_SCOPES.every((scope) => expandScopes(requested).has(scope));
+  const asked = everything
+    ? []
+    : [...expandScopes(requested)].filter((scope) => scope !== 'tasks:delete');
   const expanded = [...asked, ...retained];
   const scopes = minimalScopes(expanded.length > 0 ? expanded : ['tasks:read']);
   const expiry: ExpiryChoice = request.existing?.idleTimeoutMs ? 'session' : OAUTH_DEFAULT_EXPIRY;

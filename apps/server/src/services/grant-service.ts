@@ -1198,8 +1198,35 @@ export class GrantService {
             : 'api'
           : row.kind === 'device'
             ? row.audience
-            : null,
+            : row.kind === 'oauth'
+              ? this.oauthAudience(tx, row.id)
+              : null,
     };
+  }
+
+  /**
+   * Where an OAuth app's grant works, from the resources its consents and live refresh tokens
+   * are bound to (each token carries its own, 11 §4.3): one resource names it, so Connected
+   * apps can say MCP for an agent; none or both say nothing.
+   */
+  private oauthAudience(tx: Tx, grantId: string): Grant['audience'] {
+    const consented = tx
+      .select({ resources: oauthConsent.resources })
+      .from(oauthConsent)
+      .where(eq(oauthConsent.referenceId, grantId))
+      .all();
+    const live = tx
+      .select({ resources: oauthRefreshToken.resources })
+      .from(oauthRefreshToken)
+      .where(and(eq(oauthRefreshToken.referenceId, grantId), isNull(oauthRefreshToken.revoked)))
+      .all();
+    const kinds = new Set(
+      [...consented, ...live]
+        .flatMap((r) => jsonList(r.resources))
+        .map((uri) => resourceOf(this.deps.config, uri))
+        .filter((kind) => kind !== null),
+    );
+    return kinds.size === 1 ? ([...kinds][0] ?? null) : null;
   }
 
   /**

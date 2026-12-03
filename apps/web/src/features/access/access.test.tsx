@@ -176,6 +176,44 @@ describe('Connected apps', () => {
     expect(within(old).getByText('Expired')).toBeTruthy();
   });
 
+  test('a self-registered agent says so instead of its redirect host; MCP shows (1.15.1)', () => {
+    const claude = fixtureGrants(now).find((g) => g.kind === 'oauth');
+    if (!claude?.client) throw new Error('fixture: an OAuth grant with a client');
+    const hermes = {
+      ...claude,
+      id: '0192f5d0-7a1e-7c3a-9f10-00000000c0f1',
+      clientId: 'dcr-hermes',
+      label: 'Hermes Agent',
+      audience: 'mcp' as const,
+      client: {
+        name: 'Hermes Agent',
+        domain: '127.0.0.1',
+        logoUri: null,
+        clientUri: null,
+        verified: false,
+        dynamic: true,
+      },
+    };
+    const loopback = {
+      ...claude,
+      id: '0192f5d0-7a1e-7c3a-9f10-00000000c0f2',
+      label: 'Local tool',
+      client: {
+        ...claude.client,
+        domain: '127.0.0.1',
+        dynamic: false,
+      },
+    };
+    renderApps({ grants: [hermes, loopback] });
+    const hermesRow = screen.getByTestId(`grant-${hermes.id}`);
+    expect(within(hermesRow).getByTestId('grant-domain').textContent).toBe('Registered itself');
+    expect(within(hermesRow).getByText('MCP')).toBeTruthy();
+    expect(
+      within(screen.getByTestId(`grant-${loopback.id}`)).queryByTestId('grant-domain'),
+    ).toBeNull();
+    expect(screen.queryByText('127.0.0.1')).toBeNull();
+  });
+
   test('revoke asks inline, then calls onRevoke', async () => {
     const props = renderApps();
     fireEvent.click(screen.getByRole('button', { name: 'Revoke Prio sync script' }));

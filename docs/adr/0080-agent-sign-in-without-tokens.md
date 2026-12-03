@@ -106,3 +106,14 @@ So the mainstream clients already work through the browser flow. The gap is agen
   - `/llms.txt` follows the settings.
   - The Server Card's `_meta["io.github.ebner/authentication"]` gains `clientRegistration`, `grantTypes`, `deviceVerificationUri` and `fallback: "bearer_token"`.
 - **Not exercised in tests:** the plugin's 5 per minute registration limit, since tests run with better-auth's limiter off (as in ADR 0045).
+
+## Amendment (1.15.1, 2026-12-03): after the first real Hermes sign-in
+
+The maintainer connected Hermes with the device flow and found three things.
+1. **Only read access could be given.** Hermes sends no `scope`, the device flow then fell back to `tasks:read` (ADR 0066 §4), and the approval page only narrows.
+   - **Now:** a third-party device request without a scope has every app capability as its ceiling (`admin` never).
+   - The approval page (the shared consent default) starts a request that covers every capability at what the grant already has, or read only, rather than ticking all of it. The user ticks the rest.
+   - The browser flow keeps its `tasks:read offline_access` default: its clients step up through `insufficient_scope` challenges. A device client can't do that without a new login.
+   - The Hermes setup lines name the usual scopes (everything but delete and admin), so they start ticked.
+2. **Connected apps showed `127.0.0.1`,** the self-registered client's redirect host. It now shows "Registered itself" for self-registered clients and leaves out loopback hosts entirely. A loopback redirect only says where the app's browser sign-in returns, not where it runs: Hermes runs in another VM than rooster, so "an app on this computer" would be wrong there.
+3. **OAuth grants had no MCP badge.** A grant's DTO now reports the one resource its consents and live refresh tokens are bound to (`mcp` or `api`; null for none or both).

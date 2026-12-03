@@ -213,7 +213,7 @@ describe('Settings → AI agents: setup per client', () => {
   test('Hermes signs in with a code when the device grant is open to every client', () => {
     renderAgents({ deviceGrant: 'all', initialOpen: { clients: ['hermes'] } });
     expect(lines('hermes')).toEqual([
-      `mcp_servers:\n  rooster:\n    url: ${origin}/mcp\n    auth: oauth\n    oauth:\n      flow: device`,
+      `mcp_servers:\n  rooster:\n    url: ${origin}/mcp\n    auth: oauth\n    oauth:\n      flow: device\n      scope: "tasks:read tasks:write comments:write tasks:assign groups:write notifications:read offline_access"`,
       'hermes mcp login rooster --flow device',
     ]);
     expect(screen.getByTestId('agent-client-hermes').textContent).toContain(`${origin}/device`);

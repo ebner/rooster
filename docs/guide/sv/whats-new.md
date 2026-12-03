@@ -2,6 +2,10 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
+## Unreleased
+
+- **Agenter som loggar in med en kod får den åtkomst du väljer.** När en agent som Hermes inte säger vad den behöver erbjuder godkännandesidan nu allt en app kan få göra, med bara läsning ikryssat, så kryssar du i resten. Tidigare kunde den bara få läsåtkomst. Under Anslutna appar står det nu att en agent har registrerat sig själv i stället för `127.0.0.1`, och AI-agenter visar märket **MCP**.
+
 ## 1.15.0
 
 _2026-12-03_

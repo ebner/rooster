@@ -81,6 +81,10 @@ export interface AgentClientSetup {
  * Setup per client (ADR 0080 §3), each needing only the `/mcp` URL: the commands and config
  * are built here, not in the catalogs, so they stay exact in every language.
  */
+/** The capabilities a task agent usually needs: everything but deleting and `admin`. */
+const HERMES_SCOPES =
+  'tasks:read tasks:write comments:write tasks:assign groups:write notifications:read offline_access';
+
 export function agentClientSetups(
   t: TFunction<'settings'>,
   origin: string,
@@ -123,6 +127,9 @@ export function agentClientSetups(
                 '    auth: oauth',
                 '    oauth:',
                 '      flow: device',
+                // Without a scope rooster offers every capability but ticks only read; asking
+                // for these ticks them on the approval page (deleting stays the user's choice).
+                `      scope: "${HERMES_SCOPES}"`,
               ].join('\n'),
             },
             { label: 'agents.line.signIn', text: 'hermes mcp login rooster --flow device' },

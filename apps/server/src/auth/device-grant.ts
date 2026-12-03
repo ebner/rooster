@@ -8,7 +8,12 @@ import {
   type SchemaClient,
   type Scope,
 } from '@better-auth/oauth-provider';
-import { ADMIN_SCOPE, ALL_GRANT_SCOPES, isGrantScope } from '@rooster/core/grants';
+import {
+  ADMIN_SCOPE,
+  ALL_GRANT_SCOPES,
+  isGrantScope,
+  OAUTH_EXCLUDED_SCOPES,
+} from '@rooster/core/grants';
 import type { BetterAuthPlugin } from 'better-auth';
 import { APIError, createAuthEndpoint } from 'better-auth/api';
 import { redeemDeviceCode } from 'better-auth/plugins/device-authorization';
@@ -49,7 +54,8 @@ const AUTHORIZATION_DETAILS_MAX = 8192;
 /** A `client_id` longer than this is no CIMD URL rooster would fetch. */
 export const CLIENT_ID_MAX = 2048;
 /** A third party's request without `scope` asks for the least (as the code flow does). */
-const DEFAULT_APP_SCOPE = 'tasks:read';
+/** What an app may be given at most: everything but `admin` (11 §2.1). */
+const APP_SCOPES = ALL_GRANT_SCOPES.filter((s) => !OAUTH_EXCLUDED_SCOPES.includes(s));
 
 /** Where a client without redirect URIs may be resolved: the device grant's endpoints. */
 const DEVICE_ONLY_PATHS: ReadonlySet<string> = new Set([
@@ -329,8 +335,12 @@ export function deviceGrantPlugin(deps: DeviceGrantDeps): BetterAuthPlugin {
           }
           // Stored canonical: known scopes, once each, in contract order. `rooster-cli` without
           // a scope asks for everything (approval drops `admin` for non-admins, ADR 0042 §1).
+          // An app without a scope (Hermes by default) may be given any app capability: the
+          // ceiling is every one, and `/device` starts at read only, so the user ticks what it
+          // may do instead of being held to read (ADR 0080, 1.15.1). It can't step up later
+          // without a new login, so a read-only ceiling would leave it stuck.
           const canonical = ALL_GRANT_SCOPES.filter((s) => words.includes(s));
-          if (!firstParty && canonical.length === 0) canonical.push(DEFAULT_APP_SCOPE);
+          if (!firstParty && canonical.length === 0) canonical.push(...APP_SCOPES);
           if ((body.authorization_details?.length ?? 0) > AUTHORIZATION_DETAILS_MAX) {
             throw oauthError('invalid_request', 'authorization_details is too long.');
           }

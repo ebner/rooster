@@ -208,6 +208,11 @@ describe('AC-12.1 a third-party device client with ROOSTER_OAUTH_DEVICE=all', ()
     const refresh = token.body.refresh_token as string;
     expect(access).toMatch(/^rooster_at_/);
     expect(refresh).toMatch(/^rooster_rt_/);
+    // Connected apps says where it works: its tokens are bound to /mcp (1.15.1).
+    const listedGrant = (await user.ok<Grant[]>('GET', '/api/v1/me/grants')).find(
+      (g) => g.id === grant.id,
+    );
+    expect(listedGrant?.audience).toBe('mcp');
 
     // The client lists the org's tasks at /mcp; /api/v1 refuses the token.
     const client = await mcpClient(ctx.app, access);
@@ -330,10 +335,16 @@ describe('the device authorization request (RFC 8628 §3.1, 11 §9.2)', () => {
     expect(
       await bad({ client_id: 'rooster-cli', scope: 'tasks:read '.repeat(60) }, '198.51.100.3'),
     ).toBe('invalid_scope');
-    // A third party that names nothing asks for the least.
+    // A third party that names nothing may be given any app capability (ADR 0080, 1.15.1):
+    // `/device` starts at read only and the user ticks more. Never `admin`.
     const code = await startDevice(ctx, { client_id: APP_ID, resource: MCP_RESOURCE });
     const user = ctx.user('a@example.com');
-    expect((await review(user, code.user_code)).requestedScopes).toEqual(['tasks:read']);
+    const requested = (await review(user, code.user_code)).requestedScopes;
+    // Minimal form: `tasks:delete` implies write, which implies read.
+    expect(requested).toEqual(
+      expect.arrayContaining(['tasks:delete', 'comments:write', 'notifications:read']),
+    );
+    expect(requested).not.toContain('admin');
   });
 
   it('refuses unknown clients, and documents without the device grant', async () => {

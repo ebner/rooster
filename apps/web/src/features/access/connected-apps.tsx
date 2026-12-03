@@ -24,6 +24,7 @@ import {
   clientName,
   displayDomain,
   httpsLogo,
+  isLoopbackHost,
   isVerifiedClient,
 } from './client-display';
 import { ConstraintEditor } from './constraint-editor';
@@ -240,6 +241,7 @@ function GrantRow({
   onRevoke: (id: string) => Promise<void>;
 }) {
   const { t } = useTranslation('settings');
+  const { t: tAuth } = useTranslation('auth');
   const [pending, setPending] = useState(false);
   const rowRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
@@ -308,13 +310,22 @@ function GrantRow({
                 <span className="font-mono text-xs text-text-muted">{grant.tokenPrefix}…</span>
               )}
             </span>
-            {client && (
-              <span
-                className="truncate font-mono text-xs text-text-secondary"
-                data-testid="grant-domain"
-              >
-                {displayDomain(client.domain)}
+            {client?.dynamic ? (
+              // Its redirect host says nothing about where it runs (for a device sign-in, not
+              // even that it runs here): say how it came, as on `/device`.
+              <span className="text-xs text-text-secondary" data-testid="grant-domain">
+                {tAuth('consent.registeredItself')}
               </span>
+            ) : (
+              client &&
+              !isLoopbackHost(client.domain) && (
+                <span
+                  className="truncate font-mono text-xs text-text-secondary"
+                  data-testid="grant-domain"
+                >
+                  {displayDomain(client.domain)}
+                </span>
+              )
             )}
             <span className="text-sm text-text-secondary">
               {describeScopes(grant.scopes, t, prefs.locale)}
