@@ -2,7 +2,9 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
-## Unreleased
+## 1.15.0
+
+_2026-12-03_
 
 - **Anslut en AI-agent utan att kopiera någon nyckel.** Under Inställningar → **AI-agenter** finns ett meddelande som du klistrar in i chatten med din agent. Agenten loggar sedan in själv: du godkänner den i webbläsaren eller skriver in koden som den skickar dig. Sidan har också inställningarna för Claude Code, Codex, Claude Desktop och claude.ai och Hermes. Agenter som har registrerat sig själva märks **Har registrerat sig själv** när du godkänner dem. Se [AI-agenter](./cli-tui-mcp.md#det-snabbaste-sättet-inställningar--ai-agenter).
 

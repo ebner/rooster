@@ -6,6 +6,8 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-03
+
 ### Added
 - **Settings → AI agents** (Phase 14, ADR 0080): a message to paste into an AI agent's chat that connects it to rooster without a token, setup for Claude Code, Codex, Claude Desktop and claude.ai, and Hermes, and an MCP token as the last resort. `/api/v1/meta` reports `features.oauthDcr` and `features.oauthDevice`.
 
@@ -15,6 +17,9 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
   - `ROOSTER_OAUTH_DEVICE` is now `all` (was `first-party`). This now includes self-registered agents that registered with the device grant, such as Hermes in a container.
 - Loopback registrations no longer need `application_type: native`. A device-authorization request with an unknown non-URL `client_id` is now `invalid_client` (was `unauthorized_client`).
 - The skill, `/llms.txt` and the Server Card lead with signing in over OAuth; the Server Card's authentication metadata names the registration, grant types and device page.
+
+### Migrations
+- None.
 
 ## [1.14.1] - 2026-12-02
 

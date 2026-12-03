@@ -2,7 +2,9 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
-## Unreleased
+## 1.15.0
+
+_2026-12-03_
 
 - **Connect an AI agent without copying a key.** Settings → **AI agents** has a message to paste into your agent's chat. The agent then signs in itself: you approve it in your browser, or type the code it sends you. The page also has the setup for Claude Code, Codex, Claude Desktop and claude.ai, and Hermes. Agents that registered themselves are marked **Registered itself** when you approve them. See [AI agents](./cli-tui-mcp.md#the-quickest-way-settings--ai-agents).
 
