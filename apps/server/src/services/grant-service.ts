@@ -91,6 +91,7 @@ import type { NotificationDraft } from './notification-service.ts';
 import {
   authorizationCodeValue,
   CIMD_DISCOVERY_ID,
+  cleanClientName,
   clientInfo,
   deleteGrantArtifacts,
   deleteStaleConsents,
@@ -1604,6 +1605,11 @@ export class GrantService {
     ) {
       throw deviceNotFound();
     }
+    // Its client is gone (an unused self-registration the cleanup deleted): nothing to approve,
+    // and no grant or notice for a client that no longer exists.
+    if (isOAuthDevice(row) && findClient(tx, row.oauthClientId) === undefined) {
+      throw deviceNotFound();
+    }
     return row;
   }
 
@@ -1639,10 +1645,11 @@ export class GrantService {
     const row = findClient(tx, clientId);
     const info = row === undefined ? null : clientInfo(row);
     if (row !== undefined && row.clientDiscoveryId !== CIMD_DISCOVERY_ID) {
-      // A name passing for rooster's own is never shown; without a host, the client id is.
-      const own = row.name?.trim() ?? '';
+      // A name passing for rooster's own, or one with nothing left once cleaned, is never
+      // shown; without a host, the client id is.
+      const own = cleanClientName(row.name);
       return {
-        name: own === '' || impersonatesRooster(own) ? clientId.slice(0, 100) : own.slice(0, 100),
+        name: own === '' || impersonatesRooster(own) ? clientId.slice(0, 100) : own,
         domain: '',
         logoUri: null,
         clientUri: info?.clientUri ?? null,

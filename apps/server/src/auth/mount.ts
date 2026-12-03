@@ -93,6 +93,8 @@ export const OAUTH_CLIENT_PATHS: ReadonlySet<string> = new Set([
  */
 export const DEVICE_REQUESTS_PER_IP: RateLimitOptions = { max: 10, windowMs: 10 * 60_000 };
 export const DEVICE_REQUESTS_PER_CLIENT: RateLimitOptions = { max: 30, windowMs: 60 * 60_000 };
+/** Registrations per address (ADR 0080): the provider's own limit, checked before the caps. */
+export const REGISTRATIONS_PER_IP: RateLimitOptions = { max: 5, windowMs: 60_000 };
 
 /** Parameters of the provider's signed query that a resumed authorization must not repeat. */
 const SIGNED_QUERY_PARAMS = ['sig', 'exp', 'ba_iat', 'ba_pl', 'ba_param'];
@@ -439,6 +441,12 @@ function registrationFields(body: ArrayBuffer, contentType: string): Registratio
   if (typeof name !== 'string' || name.trim() === '') {
     return refused('invalid_client_metadata', 'client_name is required.');
   }
+  // Grant types as the provider reads them (it trims each one), so the checks below see them.
+  if (Array.isArray(fields.grant_types)) {
+    fields.grant_types = fields.grant_types.map((g: unknown) =>
+      typeof g === 'string' ? g.trim() : g,
+    );
+  }
   // A device client always gets refresh tokens (11 §9.2); the provider issues them only to a
   // client registered for the refresh grant or the code grant.
   const grants = fields.grant_types;
@@ -448,6 +456,18 @@ function registrationFields(body: ArrayBuffer, contentType: string): Registratio
     !grants.includes('refresh_token')
   ) {
     fields.grant_types = [...grants, 'refresh_token'];
+  }
+  // And its refresh token carries `offline_access`, so an explicit scope list includes it, as
+  // for CIMD device clients (`deviceAware`); else a rotation could be refused as wider.
+  // (Provider 1.7.28 stores its default scopes for every registration whatever is sent; this
+  // keeps it so if that changes.)
+  if (
+    Array.isArray(fields.grant_types) &&
+    fields.grant_types.includes(DEVICE_CODE_GRANT_TYPE) &&
+    typeof fields.scope === 'string' &&
+    !fields.scope.split(/\s+/).includes('offline_access')
+  ) {
+    fields.scope = `${fields.scope.trim()} offline_access`.trim();
   }
   return { ok: true, fields };
 }
@@ -463,7 +483,12 @@ async function registerRequest(
   headers: Headers,
   ip: string | null,
   forward: () => Promise<Response>,
-  deps: { config: Config; services: Services; clock: () => number },
+  deps: {
+    config: Config;
+    services: Services;
+    clock: () => number;
+    perAddress: SlidingWindowLimiter | null;
+  },
 ): Promise<Response> {
   if (!deps.config.oauthDcr) return forward();
   const registration =
@@ -471,16 +496,22 @@ async function registerRequest(
       ? registrationFields(init.body, headers.get('content-type') ?? '')
       : refused('invalid_client_metadata', 'The request has no metadata.');
   if (!registration.ok) return tokenError(registration.error, registration.description);
-  const reservation = deps.services.dcr.reserve(ip ?? 'unknown', deps.clock());
-  if (!reservation.ok) {
-    return tokenError(
-      'temporarily_unavailable',
-      'Too many unused client registrations; try again later.',
-      429,
-      { 'retry-after': String(Math.ceil(reservation.retryAfterMs / 1000)) },
-    );
+  // Serialised before a slot is taken: JSON that parses can still fail to serialise (nesting
+  // deeper than the stack), and a throw after `reserve` would hold the slot until a restart.
+  let body: string;
+  try {
+    body = JSON.stringify(registration.fields);
+  } catch {
+    return tokenError('invalid_client_metadata', 'The metadata is nested too deeply.');
   }
-  init.body = JSON.stringify(registration.fields);
+  // The provider's own limit (5 a minute per address) runs only once the request reaches it;
+  // the same limit here keeps refused traffic away from the cap's database queries.
+  const address = ip ?? 'unknown';
+  const waitMs = deps.perAddress?.hit(address, deps.clock()) ?? 0;
+  if (waitMs > 0) return tooManyRegistrations(waitMs);
+  const reservation = deps.services.dcr.reserve(address, deps.clock());
+  if (!reservation.ok) return tooManyRegistrations(reservation.retryAfterMs);
+  init.body = body;
   headers.set('content-type', 'application/json');
   headers.delete('content-length');
   let clientId: string | null = null;
@@ -495,6 +526,15 @@ async function registerRequest(
     if (clientId === null) deps.services.dcr.release(reservation.slot);
     else deps.services.dcr.complete(reservation.slot, clientId);
   }
+}
+
+function tooManyRegistrations(waitMs: number): Response {
+  return tokenError(
+    'temporarily_unavailable',
+    'Too many client registrations; try again later.',
+    429,
+    { 'retry-after': String(Math.ceil(waitMs / 1000)) },
+  );
 }
 
 /** RFC 7009 §2.2: the revocation answer, empty. */
@@ -570,9 +610,18 @@ const nonBrowser = (c: Context) =>
  */
 export function registerAuthRoutes(
   app: OpenAPIHono<AppEnv>,
-  deps: { auth: Auth; config: Config; services: Services; clock: () => number },
+  deps: {
+    auth: Auth;
+    config: Config;
+    services: Services;
+    clock: () => number;
+    /** Off with better-auth's own limiter (tests): the registration limit per address. */
+    rateLimit?: boolean | undefined;
+  },
 ): void {
   const { auth, config, services, clock } = deps;
+  const registrationsPerIp =
+    deps.rateLimit === false ? null : new SlidingWindowLimiter(REGISTRATIONS_PER_IP);
   const devicePerIp = new SlidingWindowLimiter(DEVICE_REQUESTS_PER_IP);
   const devicePerClient = new SlidingWindowLimiter(DEVICE_REQUESTS_PER_CLIENT);
   app.on(['GET', 'POST'], `${AUTH_BASE_PATH}/*`, async (c) => {
@@ -624,7 +673,12 @@ export function registerAuthRoutes(
     if (raw.method !== 'GET') init.body = await raw.arrayBuffer();
     const handle = async () => withoutAuthToken(await auth.handler(new Request(url, init)));
     if (path === OAUTH_REGISTER_PATH && raw.method === 'POST') {
-      return registerRequest(init, headers, ip, handle, { config, services, clock });
+      return registerRequest(init, headers, ip, handle, {
+        config,
+        services,
+        clock,
+        perAddress: registrationsPerIp,
+      });
     }
     if (path === OAUTH_DEVICE_PATH && raw.method === 'POST') {
       const fields =

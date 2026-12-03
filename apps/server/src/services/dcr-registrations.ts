@@ -110,7 +110,9 @@ export class DcrRegistrations {
     const made = recent.flatMap((s) => (s.clientId === null ? [] : [s.clientId]));
     const unused = new Set(this.unusedAmong(made));
     const counting = recent.filter((s) => s.clientId === null || unused.has(s.clientId));
-    this.byAddress.set(address, counting);
+    // A bucket exists only while it holds a slot: refused or idle addresses take no memory.
+    if (counting.length === 0) this.byAddress.delete(address);
+    else this.byAddress.set(address, counting);
     if (counting.length >= DCR_PER_ADDRESS_MAX) {
       const oldest = counting[0]?.at ?? now;
       return { ok: false, retryAfterMs: Math.max(1000, oldest + DCR_UNUSED_TTL_MS - now) };
@@ -119,7 +121,7 @@ export class DcrRegistrations {
       return { ok: false, retryAfterMs: INSTANCE_RETRY_AFTER_MS };
     }
     const slot: DcrSlot = { address, at: now, clientId: null };
-    counting.push(slot);
+    this.byAddress.set(address, [...counting, slot]);
     this.inFlight += 1;
     return { ok: true, slot };
   }
@@ -173,6 +175,11 @@ export class DcrRegistrations {
     return row !== undefined && jsonList(row.redirectUris).length === 0;
   }
 
+  /** How many addresses the per-address cap tracks (memory bound; diagnostics and tests). */
+  trackedAddresses(): number {
+    return this.byAddress.size;
+  }
+
   /** How many registrations no grant has used, of any age. */
   unusedCount(): number {
     return readOnly(this.deps.db, (tx) => {
@@ -224,7 +231,9 @@ export class DcrRegistrations {
         .all()
         .map((r) => r.id);
       if (stale.length === 0) return 0;
-      // Their resource links cascade; nothing else can name an unused client.
+      // Their device codes go with them (no foreign key): a pending code of a deleted client
+      // must not be approvable. Their resource links cascade; nothing else names an unused one.
+      tx.delete(deviceCode).where(inArray(deviceCode.oauthClientId, stale)).run();
       return tx.delete(oauthClient).where(inArray(oauthClient.clientId, stale)).run().changes;
     });
   }

@@ -4,10 +4,14 @@
 import type { CallToolResult } from '@modelcontextprotocol/client';
 import type { DeviceRequest, Grant, Notification } from '@rooster/core/schemas';
 import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { oauthClient } from '../src/db/schema/index.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { createApp } from '../src/app.ts';
+import { deviceCode, oauthClient } from '../src/db/schema/index.ts';
+import { createLogger } from '../src/lib/logger.ts';
 import { DCR_INSTANCE_MAX, DCR_UNUSED_TTL_MS } from '../src/services/dcr-registrations.ts';
+import { SMTP_ENV } from './delivery-fakes.ts';
 import { personalOrgId } from './grant-helpers.ts';
+import { createTestDb, testConfig } from './helpers.ts';
 import type { Caller } from './list-helpers.ts';
 import { mcpClient } from './mcp-helpers.ts';
 import {
@@ -612,5 +616,162 @@ describe('AC-14.3 the authorization server metadata', () => {
     expect(
       (await requestCode(ctx, { client_id: 'rooster-cli', resource: `${MCP_RESOURCE}` })).status,
     ).toBe(200);
+  });
+});
+
+/** Old unused registrations up to `n`, inserted directly (the instance cap's fill). */
+function fill(ctx: OAuthCtx, n: number): void {
+  const insert = ctx.db.sqlite.prepare(
+    `INSERT INTO oauthClient (id, client_id, redirect_uris, grant_types, created_at, updated_at, name)
+     VALUES (?, ?, '[]', ?, ?, ?, 'Filler')`,
+  );
+  const grants = JSON.stringify([DEVICE, 'refresh_token']);
+  const at = Date.now();
+  ctx.db.sqlite.transaction(() => {
+    for (let i = 0; i < n; i += 1) insert.run(`filler-${i}`, `filler-client-${i}`, grants, at, at);
+  })();
+}
+
+describe('review of WP 14.1 (Codex, structured and focused)', () => {
+  it('R1: metadata that parses but cannot be serialised is refused before a slot is taken', async () => {
+    const ctx = ctxWith();
+    fill(ctx, DCR_INSTANCE_MAX - 1);
+    const depth = 20_000;
+    const deep = `{"client_name":"Deep","grant_types":["${DEVICE}"],"software_id":${'['.repeat(depth)}${']'.repeat(depth)}}`;
+    const res = await ctx.app.request('/api/auth/oauth2/register', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': ADDRESS },
+      body: deep,
+    });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { error: string }).error).toBe('invalid_client_metadata');
+    // The one place left under the cap is still free.
+    expect((await register(ctx, deviceAgent, '198.51.100.3')).status).toBe(201);
+  });
+
+  it('R2: a device registration with a narrow explicit scope keeps offline_access and rotates', async () => {
+    const ctx = ctxWith();
+    const user = ctx.user('a@example.com');
+    const client = await registered(ctx, { ...deviceAgent, scope: 'tasks:read' });
+    expect(String(client.scope).split(' ')).toContain('offline_access');
+    const code = await requestCode(ctx, { client_id: client.client_id, resource: MCP_RESOURCE });
+    await approve(user, code.body.user_code as string);
+    const token = await tokenRequest(ctx, {
+      grant_type: DEVICE,
+      device_code: code.body.device_code as string,
+      client_id: client.client_id,
+      resource: MCP_RESOURCE,
+    });
+    expect(token.status, JSON.stringify(token.body)).toBe(200);
+    const rotated = await tokenRequest(ctx, {
+      grant_type: 'refresh_token',
+      refresh_token: token.body.refresh_token as string,
+      client_id: client.client_id,
+    });
+    expect(rotated.status, JSON.stringify(rotated.body)).toBe(200);
+  });
+
+  it('R3: a pending code of a client the cleanup deleted can no longer be approved', async () => {
+    const ctx = ctxWith();
+    const user = ctx.user('a@example.com');
+    const client = await registered(ctx);
+    ageRegistrations(ctx, DCR_UNUSED_TTL_MS + 11 * 60_000);
+    const code = await requestCode(ctx, { client_id: client.client_id, resource: MCP_RESOURCE });
+    expect(code.status).toBe(200);
+    expect(ctx.app.services.dcr.expireUnused(Date.now())).toBe(1);
+    expect(ctx.db.orm.select().from(deviceCode).all()).toEqual([]);
+    const res = await user.call(
+      'GET',
+      `/api/v1/device/${encodeURIComponent(code.body.user_code as string)}`,
+    );
+    expect(res.status).toBe(404);
+  });
+
+  it('R3: /device refuses a code whose client no longer exists, whatever removed it', async () => {
+    const ctx = ctxWith();
+    const user = ctx.user('a@example.com');
+    const client = await registered(ctx);
+    const code = await requestCode(ctx, { client_id: client.client_id, resource: MCP_RESOURCE });
+    ctx.db.orm.delete(oauthClient).where(eq(oauthClient.clientId, client.client_id)).run();
+    const path = `/api/v1/device/${encodeURIComponent(code.body.user_code as string)}`;
+    expect((await user.call('GET', path)).status).toBe(404);
+    const approved = await user.call('POST', `${path}/approve`, {
+      decisionNonce: 'x'.repeat(43),
+      scopes: ['tasks:read'],
+      constraints: { orgs: 'all' },
+    });
+    expect(approved.status).toBe(404);
+    const inbox = await user.ok<{ items: Notification[] }>('GET', '/api/v1/notifications');
+    expect(inbox.items.filter((n) => n.type === 'device_connected')).toEqual([]);
+  });
+
+  it('R4: addresses refused at the instance cap leave nothing behind in memory', async () => {
+    const ctx = ctxWith();
+    fill(ctx, DCR_INSTANCE_MAX);
+    for (let i = 0; i < 50; i += 1) {
+      expect((await register(ctx, deviceAgent, `198.51.100.${i}`)).status).toBe(429);
+    }
+    expect(ctx.app.services.dcr.trackedAddresses()).toBe(0);
+  });
+
+  it('R5: past 5 a minute from one address, registration is refused before the cap queries', async () => {
+    const app = createApp({
+      config: testConfig({ ROOSTER_TRUST_PROXY: 'true', ROOSTER_WEB_DIR: '/nonexistent' }),
+      db: createTestDb(),
+      logger: createLogger('silent'),
+      version: '0.0.0-test',
+      authRateLimit: true,
+    });
+    const reserve = vi.spyOn(app.services.dcr, 'reserve');
+    const statuses: number[] = [];
+    for (let i = 0; i < 8; i += 1) {
+      const res = await app.request('/api/auth/oauth2/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-forwarded-for': ADDRESS },
+        body: JSON.stringify({ ...deviceAgent, client_name: `Agent ${i}` }),
+      });
+      statuses.push(res.status);
+      if (res.status === 429) {
+        expect(((await res.json()) as { error: string }).error).toBe('temporarily_unavailable');
+        expect(Number(res.headers.get('retry-after'))).toBeGreaterThan(0);
+      }
+    }
+    expect(statuses).toEqual([201, 201, 201, 201, 201, 429, 429, 429]);
+    expect(reserve).toHaveBeenCalledTimes(5);
+  });
+
+  it('R6: control and bidi characters of a registered name reach neither /device nor the notice', async () => {
+    const ctx = oauthCtx({ env: { ...PROXY_ENV, ...SMTP_ENV } });
+    const user = ctx.user('jannik@example.com');
+    const client = await registered(ctx, {
+      ...deviceAgent,
+      client_name: 'Evil‮txt.exe​  Agent\u0007⁦',
+    });
+    const code = await requestCode(ctx, { client_id: client.client_id, resource: MCP_RESOURCE });
+    const request = await review(user, code.body.user_code as string);
+    expect(request.clientName).toBe('Eviltxt.exe Agent');
+    expect(request.client?.name).toBe('Eviltxt.exe Agent');
+    const grant = await approve(user, code.body.user_code as string);
+    expect(grant.label).toBe('Eviltxt.exe Agent');
+    const inbox = await user.ok<{ items: Notification[] }>('GET', '/api/v1/notifications');
+    expect(inbox.items.find((n) => n.type === 'device_connected')?.data).toMatchObject({
+      clientName: 'Eviltxt.exe Agent',
+    });
+    await ctx.app.services.deliveries.idle();
+    const [email] = ctx.mail.to('jannik@example.com');
+    expect(email?.subject).toBe(`Eviltxt.exe Agent was connected from ${ADDRESS}`);
+    const sent = `${email?.subject}${email?.html}${email?.text}`;
+    for (const ch of ['\u202E', '\u2066', '\u200B', '\u0007']) expect(sent).not.toContain(ch);
+
+    // A name of nothing but such characters: the client id is shown.
+    const blank = await registered(ctx, { ...deviceAgent, client_name: '‮⁦​' });
+    const other = await requestCode(ctx, { client_id: blank.client_id, resource: MCP_RESOURCE });
+    expect((await review(user, other.body.user_code as string)).clientName).toBe(blank.client_id);
+  });
+
+  it('R7: grant types are read trimmed: a padded device grant still gets refresh tokens', async () => {
+    const ctx = ctxWith();
+    const client = await registered(ctx, { ...deviceAgent, grant_types: [` ${DEVICE} `] });
+    expect(client.grant_types).toEqual([DEVICE, 'refresh_token']);
   });
 });

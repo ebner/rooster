@@ -177,7 +177,7 @@ export function createApp(deps: AppDeps): App {
   app.use('/api/v1/*', idempotencyMiddleware(services.idempotency));
 
   registerHealthRoutes(app, { db, migrationsDir: deps.migrationsDir });
-  registerAuthRoutes(app, { auth, config, services, clock });
+  registerAuthRoutes(app, { auth, config, services, clock, rateLimit: deps.authRateLimit });
   registerMetaRoutes(app, {
     config,
     version,

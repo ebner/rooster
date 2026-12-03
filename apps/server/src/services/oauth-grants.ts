@@ -73,6 +73,20 @@ function httpUrl(value: string | null): string | null {
   }
 }
 
+/** Control (Cc), format (Cf: bidi overrides and isolates, zero-width) and line separators. */
+const UNSAFE_NAME_CHARS = /[\p{Cc}\p{Cf}\u2028\u2029]/gu;
+
+/**
+ * A client's self-chosen name as rooster shows and stores it (consent, `/device`, grant labels,
+ * the `device_connected` notice and its email): without control, bidi or zero-width characters,
+ * which could reorder or hide the text around it, whitespace collapsed, at most 100 characters.
+ * Empty when nothing is left.
+ */
+export function cleanClientName(name: string | null | undefined): string {
+  const cleaned = (name ?? '').replace(UNSAFE_NAME_CHARS, '').replace(/\s+/g, ' ').trim();
+  return Array.from(cleaned).slice(0, 100).join('');
+}
+
 /** Look-alikes of the letters of "rooster" that NFKC leaves alone (Cyrillic, Greek). */
 const CONFUSABLES: Readonly<Record<string, string>> = {
   '0': 'o',
@@ -118,11 +132,10 @@ export function clientInfo(row: OAuthClientRow, redirectUri?: string): OAuthClie
     metadataHost !== null &&
     redirects.length > 0 &&
     redirects.every((r) => hostOf(r) === metadataHost);
-  const name = row.name?.trim();
+  const name = cleanClientName(row.name);
   return {
     // An app never takes rooster's own name: it is shown by its host instead.
-    name:
-      name === undefined || name === '' || impersonatesRooster(name) ? domain : name.slice(0, 100),
+    name: name === '' || impersonatesRooster(name) ? domain : name,
     domain,
     // A self-registered client's logo is whatever it claims: never shown (ADR 0080).
     logoUri: cimd ? httpUrl(row.icon) : null,
