@@ -346,13 +346,44 @@ Specified and scheduled 2026-11-17 (ADR 0073, FR-VIEW-5–7; answers Q-01); impl
 
 ---
 
-## Backlog
+## Phase 14: Agents sign in without tokens
 
-Work that is specified but not scheduled into a phase. Pick an item up by moving it into a phase (or a minor release after v1.0) and renumbering its WP and AC IDs.
+Scheduled 2026-12-03 from the backlog item "MCP sign-in without copying tokens" (requested 2026-12-01). Decisions: ADR 0080 (DCR on by default, guarded; the device grant for any client, DCR clients included; a Connect an agent page that leads with a paste-in message). The probe in ADR 0080 shows Claude Code and Codex already sign in through the browser flow with CIMD; the gap is self-registering and headless agents (Hermes) and that nothing points users there. A minor release.
 
-- **Import:** move tasks over from another task manager. Not specified yet.
+**WP 14.1 Server: registration and the device grant (security-relevant).**
+- `ROOSTER_OAUTH_DCR` defaults to `on`. Unused registrations (no grant ever) expire after 24 h through a job; at most 20 unused per client address within 24 h and 5000 for the instance (`429` past either); the plugin's 5/min stays; redirect URIs https or loopback (`127.0.0.1`, `[::1]`, `localhost`, any port).
+- `ROOSTER_OAUTH_DEVICE` defaults to `all`, which now includes DCR clients registered with the device grant type; a device-only DCR registration needs no `redirect_uris` (as ADR 0066 for CIMD).
+- `/device` and the consent page show DCR clients as **Unverified app · Registered itself** with the client name as text; no logo.
+- `/api/v1/meta` adds `features.oauthDcr` and `features.oauthDevice` (`off`/`first-party`/`all`).
+- Tests: registration caps and expiry, a DCR device client end to end through the in-process server, metadata with each setting, the authz matrix for anything new. `docs/operator.md` and `.env.example` name the new defaults and the old values.
 
-### MCP sign-in without copying tokens
+**WP 14.2 Web: Connect an agent.**
+- A Settings page `/settings/agents` ("AI agents"; on phones in the settings index), linked from Connected apps' header and from the guide.
+- First: the paste-in message for the agent's chat with a Copy button, filled with the instance URL; a variant asking for an MCP token when `features.oauthDevice` is not `all`.
+- Then setup per client, each needing only the `/mcp` URL: Claude Code (`claude mcp add --transport http rooster <url>/mcp`, then `/mcp` or `claude mcp login rooster`; over SSH, paste the redirect URL), Codex (`codex mcp add rooster --url <url>/mcp`, `codex mcp login rooster`), Claude Desktop and claude.ai (custom connector URL), Hermes (`auth: oauth`, `flow: device`, `hermes mcp login rooster --flow device`), and any other client.
+- Last, behind a disclosure: "Create an MCP token" (the existing flow with its setup lines, `connected-apps.tsx`).
+- No modals; keyboard and screen-reader paths; en and sv; a kitchen-sink entry; axe clean.
+
+**WP 14.3 Agent-facing text and docs.**
+- The skill (`packages/mcp/src/skill.ts`), `/llms.txt` and the Server Card name the token-free path first.
+- The guide's "Connect an AI agent" (`docs/guide/{en,sv}/cli-tui-mcp.md`) is rewritten around the page and the message; the token moves to the end.
+- `docs/agent-clients-checklist.md`: a manual check per client (Claude Code with a browser and over SSH, Codex, Hermes device flow, claude.ai connector, Claude Desktop), run before a release that touches sign-in; results recorded per release.
+- Screenshots: the new page (desktop and phone) and the `/device` page with a DCR client; guide, What's new and CHANGELOG (with the changed defaults for operators); README and site copy if the headline changes.
+
+**WP 14.4 Validation and review.**
+- An e2e spec: a third-party DCR device client registers, the user approves its code on `/device`, and the client calls an MCP tool with the token; the consent label reads "Registered itself".
+- Codex review, structured over every commit and focused on registration abuse, device-code phishing, the caps and the cleanup job (`docs/security/security-review.md` §Phase 14).
+- The manual checklist (WP 14.3) against the release candidate, at least Claude Code, Codex and Hermes.
+
+**Acceptance criteria.**
+- **AC-14.1** On a default install, a client that registers itself with the device grant gets a code, the user approves it on `/device` (shown as Unverified app · Registered itself), and the client lists tasks over `/mcp`.
+- **AC-14.2** A registration no grant has used is gone after 24 h; the 21st unused registration from one address within 24 h is refused, as is one past the instance cap; a used registration is never removed by the job.
+- **AC-14.3** The default AS metadata lists `registration_endpoint`, `device_authorization_endpoint` and the device grant; with `ROOSTER_OAUTH_DCR=off` and `ROOSTER_OAUTH_DEVICE=first-party` it lists neither and behaves as 1.14.
+- **AC-14.4** Settings → AI agents shows the message with the instance URL (Copy works), the per-client setup and the token path; with the third-party device grant off the message asks for a token; en and sv; keyboard-only and axe clean on desktop and phone.
+- **AC-14.5** The per-client checklist passes for Claude Code, Codex and Hermes against the release candidate, with results recorded; claude.ai and Claude Desktop at the first public deployment.
+
+**Scope notes.** Background and the comparison with rtfactory:
+
 
 Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating an MCP token and pasting it into the agent's config, which is painful.
 
@@ -373,7 +404,7 @@ Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating
 - Loopback redirects work on any port, `127.0.0.1` and `[::1]` only.
 - Its ops guide has copy-paste setup per agent: Claude Code, Codex, Hermes, OpenClaw and the claude.ai connector. It also keeps a validation checklist per client (D134).
 
-**Scope to specify:**
+**Scope as first written (superseded by the WPs above):**
 1. **Find out which clients fail today and why.** Try Claude Code, Codex, Claude Desktop, the claude.ai custom connector, Cursor and Hermes against a default instance, and against one with DCR on and `ROOSTER_OAUTH_DEVICE=all`. The work below depends on the result.
 2. **Defaults.**
    - Whether DCR is on by default as a fallback, in rtfactory's form: unverified until consent, expiring unused registrations, per-address caps.
@@ -391,6 +422,13 @@ Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating
    - Hermes was connected to rooster.ebner.se on 2026-12-01 with an MCP token, which Hermes asked the user for. That fits the defaults: Hermes falls back from CIMD to DCR (rtfactory D131), and rooster.ebner.se has neither DCR nor a device grant for third-party clients. Hermes is the first client to test in item 1.
 4. **Validation.** An e2e test of the device flow by a third-party client, and a manual per-client checklist in `docs/accessibility-checklist.md` style, run at each release that touches it. The guide's "Connect an AI agent" section gets rewritten around it.
 5. Security review (Codex, structured and focused) before it counts as done; changing these defaults is security-relevant.
+
+
+## Backlog
+
+Work that is specified but not scheduled into a phase. Pick an item up by moving it into a phase (or a minor release after v1.0) and renumbering its WP and AC IDs.
+
+- **Import:** move tasks over from another task manager. Not specified yet.
 
 ### Dark theme (D-22, Q-03)
 

@@ -131,7 +131,7 @@ Scopes can't say "write only in Prio" (RFC 9396 §1), so each grant also stores 
   - A client's `client_id` is an https URL. The server fetches the metadata **through an IP-based SSRF guard**: https only, DNS resolved once and every answer public (no loopback, RFC 1918, link-local or ULA), the connection pinned to that address, 5 s timeout, 5 KB maximum (the plugin's cap), no redirects, revalidated at most every 24 h (ADR 0041).
   - `redirect_uris` from the document must match exactly.
 - **First-party:** `rooster-cli`, the CLI's device flow (07 §2). It is a fixed public client id known to the server, not an `oauthClient` row. With §9 it uses the OAuth device grant.
-- **Dynamic Client Registration** (deprecated in MCP 2026-07-28) is **off** by default, behind `ROOSTER_OAUTH_DCR=on` for older clients, and rate-limited per IP. Clients registered that way show "Unverified app" on the consent screen.
+- **Dynamic Client Registration** (deprecated in MCP 2026-07-28, but the fallback of agents such as Hermes) is **on** by default since Phase 14 (ADR 0080; `ROOSTER_OAUTH_DCR=off` turns it off). A registration grants nothing until its owner consents and shows "Unverified app · Registered itself"; one no grant has used expires after 24 h; at most 20 unused per client address in 24 h and 5000 for the instance (`429` past either), besides the plugin's 5 per minute. Redirect URIs: https, or loopback (`127.0.0.1`, `[::1]`, `localhost`, any port).
 
 ### 4.3 Tokens and resources
 - Two protected resources with distinct canonical URIs: `https://<host>/mcp` (remote MCP) and `https://<host>/api/v1` (REST, for third-party apps).
@@ -242,10 +242,10 @@ Agents often run where no browser can receive an OAuth redirect: an SSH session,
 - **MCP tokens (§9.7)** are personal access tokens that work at `/mcp`. Every MCP client can send one today as a static `Authorization` header. They need no new protocol and add no phishing surface.
 
 ### 9.1 Who may use the device grant
-- `ROOSTER_OAUTH_DEVICE=off|first-party|all` (default `first-party`):
+- `ROOSTER_OAUTH_DEVICE=off|first-party|all` (default `all` since Phase 14, ADR 0080; `first-party` before):
   - `off`: no client may use the device grant. `rooster login` falls back to the legacy device flow (§9.6) while it exists.
   - `first-party`: only `rooster-cli`.
-  - `all`: `rooster-cli` and any client identified by a Client ID Metadata Document (§4.2) whose `grant_types` include `urn:ietf:params:oauth:grant-type:device_code`. DCR clients never may.
+  - `all`: `rooster-cli`, any client identified by a Client ID Metadata Document (§4.2) whose `grant_types` include `urn:ietf:params:oauth:grant-type:device_code`, and (Phase 14) any DCR client registered with that grant type. A device-only DCR registration needs no `redirect_uris`. DCR clients are shown as "Unverified app · Registered itself".
 - **Client identity is unproven in this flow.** In the code grant the redirect URI ties a CIMD `client_id` to whoever receives the code; nothing does that here, because anyone can send any public metadata URL. The approval page therefore shows third-party device clients as **Unverified** with the `client_id` host (CIMD §8.5) and never shows their logo. `rooster-cli` is first-party and shown as "rooster CLI".
 - A CIMD document for a device-only client needs no `redirect_uris` (CIMD draft-02 §4.2). Rooster accepts that for the device grant only; a code-grant request from such a client is `invalid_client`.
 - **Discovery:** with `all`, the AS metadata (§6.1) adds `device_authorization_endpoint` and the grant type to `grant_types_supported`. With `first-party` or `off` it advertises neither; the CLI knows the endpoint.

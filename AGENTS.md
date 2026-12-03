@@ -259,7 +259,7 @@ This file is the entry point for every agent and must describe the repository **
 Keep the file concise. Put details in `docs/spec/` or `docs/adr/` and link to them. A PR that changes any of the above without updating `AGENTS.md` is not done.
 
 ## Status
-- **Current phase:** none scheduled; see 09 §Backlog.
+- **Current phase:** Phase 14, agents sign in without tokens (scheduled 2026-12-03, not started; 09 §Phase 14, ADR 0080: DCR on by default with caps and expiry, the device grant for any client incl. DCR, Settings → AI agents with a paste-in message; WPs 14.1–14.4, AC-14.1–14.5).
 - **Last completed phase:** Phase 13, views, project views and All organisations (2026-11-17; not yet released, a minor release):
   - Part A, All organisations: Today, Next 7 days and Overdue across every org from the cached lists, the `^org` token, the default organisation and start page, `GET /me/views/{view}`, `rooster ls --all-orgs`, MCP `list_tasks {allOrgs}` (ADR 0074);
   - Part B, views and project views: saved queries per org, private or shared, each member's order, archive, project views with open/done counts, Save as view, Org settings → Views, `rooster view ls`/`ls --view`, TUI views, MCP `list_views`/`list_tasks {view}` (ADR 0075; migration `0018_saved_views`);
