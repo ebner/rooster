@@ -14,13 +14,17 @@ describe('Settings on phones: the index and a drilled-in section', () => {
       '/settings/notifications',
       '/settings/calendar',
       '/settings/security',
+      '/settings/agents',
       '/settings/data',
       '/help',
       '/help/whats-new',
     ]);
-    expect(within(nav).getAllByRole('listitem')).toHaveLength(8);
-    expect(links[6]?.textContent).toBe('HelpHow rooster works, one page at a time.');
-    expect(links[7]?.textContent).toBe('What’s newWhat changed in each version');
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(9);
+    expect(links[7]?.textContent).toBe('HelpHow rooster works, one page at a time.');
+    expect(links[8]?.textContent).toBe('What’s newWhat changed in each version');
+    expect(links[5]?.textContent).toBe(
+      'AI agentsConnect Claude, Codex and other agents without a token',
+    );
     expect(links[2]?.textContent).toBe(
       'NotificationsIn app, push, email, task reminders and the daily digest',
     );

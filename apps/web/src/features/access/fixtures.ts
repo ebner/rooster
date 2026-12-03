@@ -192,6 +192,8 @@ export function fixtureDeviceRequests(now: number): {
   cli: DeviceRequest;
   app: DeviceRequest;
   stepUp: DeviceRequest;
+  /** Phase 14 (ADR 0080): registered itself (DCR), with no name or host worth showing. */
+  dynamic: DeviceRequest;
 } {
   const app: DeviceRequest = {
     userCode: 'KXRT49WM',
@@ -250,6 +252,22 @@ export function fixtureDeviceRequests(now: number): {
       },
       decisionNonce: 'fixture-device-nonce-step-up',
     },
+    dynamic: {
+      ...app,
+      userCode: 'HRMZ4QKD',
+      clientId: 'dcr_5d1e9b7a',
+      clientName: 'Hermes',
+      requestedScopes: ['tasks:write'],
+      client: {
+        name: 'Hermes',
+        domain: '',
+        logoUri: 'https://hermes.example/logo.png',
+        clientUri: null,
+        verified: false,
+        dynamic: true,
+      },
+      decisionNonce: 'fixture-device-nonce-dynamic',
+    },
   };
 }
 
@@ -262,6 +280,8 @@ const signedQuery =
 export function fixtureConsentRequests(now: number): {
   verified: OAuthConsentRequest;
   dynamic: OAuthConsentRequest;
+  /** Registered itself with an https logo, which is never shown (ADR 0080). */
+  dynamicLogo: OAuthConsentRequest;
   loopback: OAuthConsentRequest;
   stepUp: OAuthConsentRequest;
   stepUpDeleting: OAuthConsentRequest;
@@ -304,6 +324,26 @@ export function fixtureConsentRequests(now: number): {
       loopback: false,
       resource: 'https://rooster.example.com/api/v1',
       requestedScopes: ['tasks:read', 'notifications:read'],
+      newScopes: [],
+      existing: null,
+      prefill: null,
+    },
+    dynamicLogo: {
+      oauthQuery: signedQuery,
+      decisionNonce: 'fixture-nonce-6',
+      clientId: 'dcr_3a7f0e',
+      client: {
+        name: 'Hermes',
+        domain: '127.0.0.1',
+        logoUri: 'https://hermes.example/logo.png',
+        clientUri: 'https://hermes.example',
+        verified: false,
+        dynamic: true,
+      },
+      redirectUri: 'http://127.0.0.1:8765/callback',
+      loopback: true,
+      resource: 'https://rooster.example.com/mcp',
+      requestedScopes: ['tasks:write'],
       newScopes: [],
       existing: null,
       prefill: null,

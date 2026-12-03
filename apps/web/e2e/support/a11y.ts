@@ -24,12 +24,18 @@ export async function axeViolations(page: Page, include?: string): Promise<strin
       const seen = await page
         .locator(n.target.join(' '))
         .first()
-        .evaluate((el) => {
-          const label = el.getAttribute('aria-label') ?? '';
-          // biome-ignore lint/performance/useDomNodeTextContent: the rule compares the visible text
-          const text = (el as HTMLElement).innerText.replace(/\s+/g, ' ').trim();
-          return `<${el.tagName.toLowerCase()} label="${label}" text="${text}">`;
-        })
+        .evaluate(
+          (el) => {
+            const label = el.getAttribute('aria-label') ?? '';
+            // biome-ignore lint/performance/useDomNodeTextContent: the rule compares the visible text
+            const text = (el as HTMLElement).innerText.replace(/\s+/g, ' ').trim();
+            return `<${el.tagName.toLowerCase()} label="${label}" text="${text}">`;
+            // A transient node (React Aria's pending announcement) may be gone already: the
+            // locator would wait for it until the test times out, instead of re-checking.
+          },
+          undefined,
+          { timeout: 2000 },
+        )
         .catch(() => n.html.slice(0, 160));
       out.push(`${v.id}: ${seen}`);
     }

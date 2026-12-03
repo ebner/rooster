@@ -38,8 +38,8 @@ test('the Settings tab opens the index; a section drills in and ‹ Settings goe
     .tap();
   await expect(page).toHaveURL(/\/settings$/);
   const index = page.getByRole('navigation', { name: 'Settings sections' });
-  // Six sections, plus Help (ADR 0053) and What's new (ADR 0057).
-  await expect(index.getByRole('link')).toHaveCount(8);
+  // Seven sections (AI agents since Phase 14), plus Help (ADR 0053) and What’s new (ADR 0057).
+  await expect(index.getByRole('link')).toHaveCount(9);
   await expect(index.getByRole('link', { name: /Help/ })).toHaveAttribute('href', '/help');
   await expect(index.getByRole('link', { name: /What’s new/ })).toHaveAttribute(
     'href',
@@ -69,7 +69,7 @@ test('the Settings tab opens the index; a section drills in and ‹ Settings goe
 
   await header.getByRole('link', { name: 'Back to Settings' }).tap();
   await expect(page).toHaveURL(/\/settings$/);
-  await expect(index.getByRole('link')).toHaveCount(8);
+  await expect(index.getByRole('link')).toHaveCount(9);
 });
 
 test('a deep link opens the section, and back leads to the index', async ({ page }) => {

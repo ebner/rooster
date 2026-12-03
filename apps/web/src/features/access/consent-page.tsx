@@ -9,6 +9,7 @@ import { Banner } from '../../ui/banner';
 import { Button, buttonVariants, iconStrokeWidth } from '../../ui/button';
 import { Skeleton } from '../../ui/skeleton';
 import {
+  cleanClientText,
   clientName,
   displayDomain,
   displayRedirect,
@@ -16,7 +17,7 @@ import {
   isVerifiedClient,
   resourceKind,
 } from './client-display';
-import { ConsentActions, ConsentFrame, UnverifiedBadge } from './consent-frame';
+import { ConsentActions, ConsentFrame, RegisteredItself, UnverifiedBadge } from './consent-frame';
 import { ConstraintEditor } from './constraint-editor';
 import {
   consentCeiling,
@@ -143,7 +144,9 @@ function FailedStep({ onRetry }: { onRetry: (() => void) | undefined }) {
 function ClientIdentity({ request }: { request: OAuthConsentRequest }) {
   const { t } = useTranslation('auth');
   const { client } = request;
-  const logo = httpsLogo(client.logoUri);
+  // A client that registered itself could claim any logo: none is shown (ADR 0080).
+  const logo = client.dynamic ? null : httpsLogo(client.logoUri);
+  const domain = displayDomain(client.domain);
   const [logoFailed, setLogoFailed] = useState(false);
   const verified = isVerifiedClient(client);
   const FallbackIcon = request.loopback ? Laptop : AppWindow;
@@ -165,18 +168,22 @@ function ClientIdentity({ request }: { request: OAuthConsentRequest }) {
       )}
       <div className="flex min-w-0 flex-col gap-1">
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-          <Globe
-            className="size-4 shrink-0 text-text-muted"
-            strokeWidth={iconStrokeWidth}
-            aria-hidden
-          />
-          <span className="sr-only">{t('consent.domain')}</span>
-          <span
-            className="min-w-0 font-mono text-base font-medium break-all text-text"
-            data-testid="consent-domain"
-          >
-            {displayDomain(client.domain)}
-          </span>
+          {domain && (
+            <>
+              <Globe
+                className="size-4 shrink-0 text-text-muted"
+                strokeWidth={iconStrokeWidth}
+                aria-hidden
+              />
+              <span className="sr-only">{t('consent.domain')}</span>
+              <span
+                className="min-w-0 font-mono text-base font-medium break-all text-text"
+                data-testid="consent-domain"
+              >
+                {domain}
+              </span>
+            </>
+          )}
           {verified ? (
             <span
               className="inline-flex h-chip items-center gap-0.5 rounded-xs bg-bg-success-subtle px-1.5 text-xs font-medium text-text-success"
@@ -188,6 +195,7 @@ function ClientIdentity({ request }: { request: OAuthConsentRequest }) {
           ) : (
             <UnverifiedBadge label={t('consent.unverified')} data-testid="consent-unverified" />
           )}
+          {client.dynamic && <RegisteredItself data-testid="consent-registered-itself" />}
         </span>
         <span className="text-sm text-text-secondary">
           {verified ? t('consent.verifiedHint') : t('consent.unverifiedHint')}
@@ -261,7 +269,7 @@ function RequestStep({
   const fixedScopes = retainedScopes(request);
   const titleId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const name = clientName(request.client);
+  const name = clientName(request.client) || cleanClientText(request.clientId);
   const blocked = grantIssues(value).length > 0;
   const stepUp = request.existing !== null && request.newScopes.length > 0;
 

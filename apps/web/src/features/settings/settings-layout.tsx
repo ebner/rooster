@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   Bell,
   BookOpen,
+  Bot,
   CalendarDays,
   Database,
   Hand,
@@ -28,6 +29,7 @@ export const settingsSections: readonly SubNavEntry[] = [
   { id: 'notifications', icon: Bell },
   { id: 'calendar', icon: CalendarDays },
   { id: 'security', icon: Shield },
+  { id: 'agents', icon: Bot },
   { id: 'data', icon: Database },
 ];
 

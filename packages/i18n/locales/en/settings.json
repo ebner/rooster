@@ -7,6 +7,7 @@
     "notifications": "Notifications",
     "calendar": "Calendar feed",
     "security": "Security",
+    "agents": "AI agents",
     "data": "Data",
     "hint": {
       "profile": "Name, language, timezone and date format",
@@ -14,6 +15,7 @@
       "notifications": "In app, push, email, task reminders and the daily digest",
       "calendar": "Your due dates in a calendar app",
       "security": "Signed-in devices, sign-in and connected apps",
+      "agents": "Connect Claude, Codex and other agents without a token",
       "data": "Export and the trash"
     }
   },
@@ -460,6 +462,7 @@
       "title": "Connected apps",
       "body": "Tokens, CLI devices and apps that use rooster for you. Each one sees and changes only what you allowed, and revoking it stops it at once.",
       "newToken": "New token",
+      "connectAgent": "Connect an AI agent",
       "empty": "Nothing is connected yet. Create a token for a script, or run rooster login in a terminal to connect the CLI.",
       "loadFailed": "Couldn’t load your connected apps.",
       "created": "Created {date}",
@@ -536,7 +539,13 @@
       "deviceSessionOnly": "A third-party app, “This session only” chosen",
       "newTokenMcp": "New token for MCP",
       "tokenCreatedMcp": "MCP token created, with setup lines",
-      "deviceLinkCode": "A link with a code (ignored)"
+      "deviceLinkCode": "A link with a code (ignored)",
+      "agents": "Settings → AI agents",
+      "agentsDevice": "AI agents: device grant open to every client",
+      "agentsToken": "AI agents: device grant for rooster’s CLI only (asks for a token), clients and token open",
+      "agentsLoading": "AI agents: server settings loading",
+      "deviceDynamic": "A third-party app that registered itself (no host to show)",
+      "consentDynamicLogo": "OAuth consent: registered itself, with an https logo (not shown)"
     },
     "audience": {
       "label": "Works with",
@@ -555,6 +564,59 @@
       "copy": "Copy",
       "copyNamed": "Copy: {name}",
       "copied": "Copied"
+    }
+  },
+  "agents": {
+    "lead": "Let an AI agent such as Claude, Codex or Hermes work with your tasks. It signs in with your approval, sees and changes only what you allow, and you can revoke it at any time.",
+    "manage": "See connected agents",
+    "message": {
+      "title": "Paste this message into your agent’s chat",
+      "bodyDevice": "The agent adds rooster and signs in: you approve it in your browser, or with a code it sends you.",
+      "bodyToken": "The agent adds rooster and signs in through your browser. If it can’t, it asks you for a token, which you create at the bottom of this page.",
+      "copy": "Copy message",
+      "copied": "Copied",
+      "intro": "Connect to my rooster task manager at {url}.",
+      "addDevice": "Add {mcpUrl} as a remote MCP server that signs in with OAuth. If you can’t open a browser, use the OAuth device flow.",
+      "approveDevice": "If you get an address and a code, send them to me, and I’ll approve the code at {deviceUrl}.",
+      "addBrowser": "Add {mcpUrl} as a remote MCP server that signs in with OAuth in my browser.",
+      "askToken": "If you can’t sign in that way, ask me for an MCP token and send it as a bearer token in the Authorization header.",
+      "skill": "Install the rooster skill from {skillUrl}.",
+      "confirm": "Once you’re connected, list my tasks for today."
+    },
+    "clients": {
+      "title": "Set up a specific agent",
+      "body": "Each one needs only rooster’s address. You approve the sign-in in your browser.",
+      "claude": {
+        "name": "Claude Code",
+        "note": "Signing in opens your browser; you can also type /mcp in Claude Code and choose rooster. Over SSH, Claude Code prints a link instead: open it, allow access, and paste the address your browser ends up on back into Claude Code."
+      },
+      "codex": {
+        "name": "Codex",
+        "note": "Signing in opens your browser to allow access."
+      },
+      "desktop": {
+        "name": "Claude Desktop and claude.ai",
+        "note": "In Settings → Connectors, choose Add custom connector and enter this URL. You allow access the first time it connects."
+      },
+      "hermes": {
+        "name": "Hermes",
+        "note": "Hermes shows a code. Approve it at {deviceUrl}.",
+        "noDevice": "This server lets only rooster’s own CLI sign in with a code, so Hermes needs an MCP token: create one below."
+      },
+      "other": {
+        "name": "Other agents",
+        "note": "Add this URL as a remote MCP server. The agent finds out how to sign in by itself (OAuth), and you allow access in your browser."
+      }
+    },
+    "line": {
+      "add": "Add rooster",
+      "signIn": "Sign in",
+      "config": "Configuration",
+      "url": "URL"
+    },
+    "token": {
+      "title": "Create an MCP token instead",
+      "body": "For an agent that can’t sign in by itself. The token goes into its configuration and is listed under Connected apps."
     }
   }
 }

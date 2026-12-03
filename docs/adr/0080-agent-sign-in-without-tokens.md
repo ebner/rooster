@@ -49,3 +49,23 @@ So the mainstream clients already work through the browser flow. The gap is agen
 - **Keeping both off and only documenting the browser flow:** enough for Claude Code and Codex, but leaves Hermes-style agents on tokens; the maintainer chose to open both.
 - **Device grant for CIMD clients only:** no current CIMD client declares the device grant (Claude Code and Codex don't), so it would change nothing in practice.
 - **Pre-registered third-party clients:** stronger identity, but an operator step per client (ADR 0065 Considered).
+
+## Implementation notes (Phase 14)
+
+**Web (WP 14.2):**
+- **The page.** Settings → **AI agents** (`/settings/agents`, sv "AI-agenter", after Security; on phones a ninth row in the settings index). Connected apps links to it ("Connect an AI agent"), and it links back ("See connected agents").
+- **The message** comes first, in a card with a primary **Copy message** button (it reads "Copied" for 2.5 s; an always-mounted status region announces it). It opens "Connect to my rooster task manager at {url}." and has four numbered steps.
+  - Variants follow `features.oauthDevice`: with `all` it offers the device flow; otherwise it asks for an MCP token sent as a bearer token.
+  - While `/meta` loads, Copy is disabled, so the copied text can't change variant. A failed `/meta` uses the token variant.
+- **"Set up a specific agent"** is a list of disclosures (an `h3` button with `aria-expanded`), not tabs: it reads the same on a phone with no sideways scrolling.
+  - Commands and config are built in code, not in the catalogs, so they stay exact; Hermes's YAML would also clash with ICU braces.
+  - Hermes gets config lines only with `oauthDevice === 'all'`; otherwise a note that it needs a token.
+  - Claude's menu names stay English in Swedish.
+- **"Create an MCP token instead"** is a disclosure at the end. It reuses `NewTokenForm` (MCP audience only) and `TokenReveal`; Done or Cancel returns focus to the toggle.
+- **Shared copy helpers:** `useCopy`, `CopiedStatus` and `CodeLine` (`features/access/copy-block.tsx`).
+- **"Registered itself":**
+  - A `dynamic` client keeps its badge ("Unverified app" on consent, "Unverified" on `/device`), followed by "· Registered itself" (`auth:consent.registeredItself`; test ids `consent-registered-itself`, `device-registered-itself`).
+  - It never shows a logo, even an https one, in Connected apps too.
+  - On `/device`, "Registered itself" takes the place of the host.
+  - Its name falls back to the display name, then the client id.
+- **An e2e fix found on the way:** `axeViolations` (`e2e/support/a11y.ts`) waited without limit on a violation node React Aria had already removed. It now gives up after 2 s and reports the node's HTML, so `expectAxeClean` re-checks as intended.

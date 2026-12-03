@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { DisplayPrefs } from '../../lib/format';
 import { Group, Section } from '../dev-ui/layout';
 import { LinkedIdentitiesSection } from '../settings/linked-identities';
+import { AgentsPage } from './agents-page';
 import { ConnectedAppsSection, NewTokenForm } from './connected-apps';
 import { ConsentPage, type ConsentPageState } from './consent-page';
 import { ConstraintEditor } from './constraint-editor';
@@ -90,6 +91,7 @@ export function AccessKitchenSection() {
     [t('access.dev.deviceCli'), { kind: 'request', request: devices.cli }],
     [t('access.dev.deviceApp'), { kind: 'request', request: devices.app }],
     [t('access.dev.deviceStepUp'), { kind: 'request', request: devices.stepUp }],
+    [t('access.dev.deviceDynamic'), { kind: 'request', request: devices.dynamic }],
     [
       t('access.dev.deviceSessionOnly'),
       { kind: 'request', request: devices.app },
@@ -107,6 +109,7 @@ export function AccessKitchenSection() {
   const consentStates: [string, ConsentPageState][] = [
     [t('access.dev.consentVerified'), { kind: 'request', request: consent.verified }],
     [t('access.dev.consentDynamic'), { kind: 'request', request: consent.dynamic }],
+    [t('access.dev.consentDynamicLogo'), { kind: 'request', request: consent.dynamicLogo }],
     [t('access.dev.consentLoopback'), { kind: 'request', request: consent.loopback }],
     [t('access.dev.consentStepUp'), { kind: 'request', request: consent.stepUp }],
     [t('access.dev.consentStepUpDeleting'), { kind: 'request', request: consent.stepUpDeleting }],
@@ -123,8 +126,54 @@ export function AccessKitchenSection() {
   const allowed = async () => true;
   const unlinked = async () => 'unlinked' as const;
 
+  const createToken = async () => {
+    throw new Error('kitchen sink');
+  };
+  const origin = 'https://rooster.example.com';
+
   return (
     <Section id="access" title={t('access.dev.section')}>
+      <Group title={t('access.dev.agents')} className="grid gap-6 wide:grid-cols-2">
+        <figure className="flex max-w-pane-max flex-col gap-2" data-testid="agents-specimen">
+          <AgentsPage
+            origin={origin}
+            deviceGrant="all"
+            orgs={orgs}
+            prefs={prefs}
+            now={now}
+            onCreateToken={createToken}
+            initialOpen={{ clients: ['hermes'] }}
+          />
+          <figcaption className="text-xs text-text-muted">
+            {t('access.dev.agentsDevice')}
+          </figcaption>
+        </figure>
+        <figure className="flex max-w-pane-max flex-col gap-2" data-testid="agents-specimen">
+          <AgentsPage
+            origin={origin}
+            deviceGrant="first-party"
+            orgs={orgs}
+            prefs={prefs}
+            now={now}
+            onCreateToken={createToken}
+            initialOpen={{ clients: ['claude', 'hermes'], token: true }}
+          />
+          <figcaption className="text-xs text-text-muted">{t('access.dev.agentsToken')}</figcaption>
+        </figure>
+        <figure className="flex max-w-pane-max flex-col gap-2" data-testid="agents-specimen">
+          <AgentsPage
+            origin={origin}
+            deviceGrant={undefined}
+            orgs={orgs}
+            prefs={prefs}
+            now={now}
+            onCreateToken={createToken}
+          />
+          <figcaption className="text-xs text-text-muted">
+            {t('access.dev.agentsLoading')}
+          </figcaption>
+        </figure>
+      </Group>
       <Group title={t('access.dev.editor')} className="block">
         <div className="max-w-pane">
           <ConstraintEditor value={free} onChange={setFree} orgs={orgs} prefs={prefs} now={now} />

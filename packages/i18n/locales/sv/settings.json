@@ -7,6 +7,7 @@
     "notifications": "Aviseringar",
     "calendar": "Kalenderflöde",
     "security": "Säkerhet",
+    "agents": "AI-agenter",
     "data": "Data",
     "hint": {
       "profile": "Namn, språk, tidszon och datumformat",
@@ -14,6 +15,7 @@
       "notifications": "I appen, push, e-post, påminnelser och den dagliga sammanfattningen",
       "calendar": "Dina förfallodatum i en kalenderapp",
       "security": "Inloggade enheter, inloggning och anslutna appar",
+      "agents": "Anslut Claude, Codex och andra agenter utan token",
       "data": "Export och papperskorgen"
     }
   },
@@ -460,6 +462,7 @@
       "title": "Anslutna appar",
       "body": "Token, CLI-enheter och appar som använder rooster åt dig. Var och en ser och ändrar bara det du har tillåtit, och slutar fungera direkt när du återkallar den.",
       "newToken": "Ny token",
+      "connectAgent": "Anslut en AI-agent",
       "empty": "Inget är anslutet än. Skapa en token för ett skript, eller kör rooster login i en terminal för att ansluta CLI:t.",
       "loadFailed": "Det gick inte att hämta dina anslutna appar.",
       "created": "Skapad {date}",
@@ -536,7 +539,13 @@
       "deviceSessionOnly": "En tredjepartsapp, ”Bara den här sessionen” vald",
       "newTokenMcp": "Ny token för MCP",
       "tokenCreatedMcp": "MCP-token skapad, med inställningsrader",
-      "deviceLinkCode": "En länk med en kod (ignoreras)"
+      "deviceLinkCode": "En länk med en kod (ignoreras)",
+      "agents": "Inställningar → AI-agenter",
+      "agentsDevice": "AI-agenter: enhetsinloggning öppen för alla klienter",
+      "agentsToken": "AI-agenter: enhetsinloggning bara för roosters CLI (ber om en token), klienter och token öppna",
+      "agentsLoading": "AI-agenter: serverinställningarna laddas",
+      "deviceDynamic": "En tredjepartsapp som registrerade sig själv (ingen värd att visa)",
+      "consentDynamicLogo": "OAuth-godkännande: har registrerat sig själv, med en https-logotyp (visas inte)"
     },
     "audience": {
       "label": "Fungerar med",
@@ -555,6 +564,59 @@
       "copy": "Kopiera",
       "copyNamed": "Kopiera: {name}",
       "copied": "Kopierad"
+    }
+  },
+  "agents": {
+    "lead": "Låt en AI-agent som Claude, Codex eller Hermes arbeta med dina uppgifter. Den loggar in när du godkänner det, ser och ändrar bara det du tillåter, och du kan återkalla den när som helst.",
+    "manage": "Se anslutna agenter",
+    "message": {
+      "title": "Klistra in det här meddelandet i chatten med din agent",
+      "bodyDevice": "Agenten lägger till rooster och loggar in: du godkänner den i webbläsaren eller med en kod som den skickar till dig.",
+      "bodyToken": "Agenten lägger till rooster och loggar in via webbläsaren. Om det inte går ber den dig om en token, som du skapar längst ned på sidan.",
+      "copy": "Kopiera meddelandet",
+      "copied": "Kopierat",
+      "intro": "Anslut till min uppgiftshanterare rooster på {url}.",
+      "addDevice": "Lägg till {mcpUrl} som MCP-server på distans med inloggning via OAuth. Om du inte kan öppna en webbläsare använder du OAuth-flödet för enheter (device flow).",
+      "approveDevice": "Om du får en adress och en kod skickar du dem till mig, så godkänner jag koden på {deviceUrl}.",
+      "addBrowser": "Lägg till {mcpUrl} som MCP-server på distans med inloggning via OAuth i min webbläsare.",
+      "askToken": "Om du inte kan logga in så ber du mig om en MCP-token och skickar den som bearer-token i huvudet Authorization.",
+      "skill": "Installera roosters skill från {skillUrl}.",
+      "confirm": "När du är ansluten visar du mina uppgifter för idag."
+    },
+    "clients": {
+      "title": "Konfigurera en viss agent",
+      "body": "Var och en behöver bara roosters adress. Du godkänner inloggningen i webbläsaren.",
+      "claude": {
+        "name": "Claude Code",
+        "note": "Inloggningen öppnar webbläsaren. Du kan också skriva /mcp i Claude Code och välja rooster. Över SSH skriver Claude Code ut en länk i stället: öppna den, tillåt åtkomst och klistra in adressen som webbläsaren hamnar på i Claude Code."
+      },
+      "codex": {
+        "name": "Codex",
+        "note": "Inloggningen öppnar webbläsaren så att du kan tillåta åtkomst."
+      },
+      "desktop": {
+        "name": "Claude Desktop och claude.ai",
+        "note": "Under Settings → Connectors i Claude väljer du Add custom connector och anger den här adressen. Du tillåter åtkomst första gången den ansluter."
+      },
+      "hermes": {
+        "name": "Hermes",
+        "note": "Hermes visar en kod. Godkänn den på {deviceUrl}.",
+        "noDevice": "Den här servern låter bara roosters eget kommandoradsverktyg logga in med en kod, så Hermes behöver en MCP-token: skapa en nedan."
+      },
+      "other": {
+        "name": "Andra agenter",
+        "note": "Lägg till adressen som MCP-server på distans. Agenten tar själv reda på hur den loggar in (OAuth), och du tillåter åtkomst i webbläsaren."
+      }
+    },
+    "line": {
+      "add": "Lägg till rooster",
+      "signIn": "Logga in",
+      "config": "Konfiguration",
+      "url": "Adress"
+    },
+    "token": {
+      "title": "Skapa en MCP-token i stället",
+      "body": "För en agent som inte kan logga in själv. Token läggs i agentens konfiguration och visas under Anslutna appar."
     }
   }
 }

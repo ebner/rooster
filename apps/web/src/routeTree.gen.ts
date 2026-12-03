@@ -28,6 +28,7 @@ import { Route as AppAllWeekRouteImport } from './routes/_app/all.week'
 import { Route as AppHelpIndexRouteImport } from './routes/_app/help.index'
 import { Route as AppHelpSlugRouteImport } from './routes/_app/help.$slug'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
+import { Route as AppSettingsAgentsRouteImport } from './routes/_app/settings.agents'
 import { Route as AppSettingsBehaviourRouteImport } from './routes/_app/settings.behaviour'
 import { Route as AppSettingsCalendarRouteImport } from './routes/_app/settings.calendar'
 import { Route as AppSettingsDataRouteImport } from './routes/_app/settings.data'
@@ -140,6 +141,11 @@ const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppSettingsRoute,
 } as any)
+const AppSettingsAgentsRoute = AppSettingsAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => AppSettingsRoute,
+} as any)
 const AppSettingsBehaviourRoute = AppSettingsBehaviourRouteImport.update({
   id: '/behaviour',
   path: '/behaviour',
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/all/today': typeof AppAllTodayRoute
   '/all/week': typeof AppAllWeekRoute
   '/help/$slug': typeof AppHelpSlugRoute
+  '/settings/agents': typeof AppSettingsAgentsRoute
   '/settings/behaviour': typeof AppSettingsBehaviourRoute
   '/settings/calendar': typeof AppSettingsCalendarRoute
   '/settings/data': typeof AppSettingsDataRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/all/today': typeof AppAllTodayRoute
   '/all/week': typeof AppAllWeekRoute
   '/help/$slug': typeof AppHelpSlugRoute
+  '/settings/agents': typeof AppSettingsAgentsRoute
   '/settings/behaviour': typeof AppSettingsBehaviourRoute
   '/settings/calendar': typeof AppSettingsCalendarRoute
   '/settings/data': typeof AppSettingsDataRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/_app/all/today': typeof AppAllTodayRoute
   '/_app/all/week': typeof AppAllWeekRoute
   '/_app/help/$slug': typeof AppHelpSlugRoute
+  '/_app/settings/agents': typeof AppSettingsAgentsRoute
   '/_app/settings/behaviour': typeof AppSettingsBehaviourRoute
   '/_app/settings/calendar': typeof AppSettingsCalendarRoute
   '/_app/settings/data': typeof AppSettingsDataRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/all/today'
     | '/all/week'
     | '/help/$slug'
+    | '/settings/agents'
     | '/settings/behaviour'
     | '/settings/calendar'
     | '/settings/data'
@@ -392,6 +402,7 @@ export interface FileRouteTypes {
     | '/all/today'
     | '/all/week'
     | '/help/$slug'
+    | '/settings/agents'
     | '/settings/behaviour'
     | '/settings/calendar'
     | '/settings/data'
@@ -430,6 +441,7 @@ export interface FileRouteTypes {
     | '/_app/all/today'
     | '/_app/all/week'
     | '/_app/help/$slug'
+    | '/_app/settings/agents'
     | '/_app/settings/behaviour'
     | '/_app/settings/calendar'
     | '/_app/settings/data'
@@ -598,6 +610,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsIndexRouteImport
       parentRoute: typeof AppSettingsRoute
     }
+    '/_app/settings/agents': {
+      id: '/_app/settings/agents'
+      path: '/agents'
+      fullPath: '/settings/agents'
+      preLoaderRoute: typeof AppSettingsAgentsRouteImport
+      parentRoute: typeof AppSettingsRoute
+    }
     '/_app/settings/behaviour': {
       id: '/_app/settings/behaviour'
       path: '/behaviour'
@@ -740,6 +759,7 @@ const AppAllRouteWithChildren =
   AppAllRoute._addFileChildren(AppAllRouteChildren)
 
 interface AppSettingsRouteChildren {
+  AppSettingsAgentsRoute: typeof AppSettingsAgentsRoute
   AppSettingsBehaviourRoute: typeof AppSettingsBehaviourRoute
   AppSettingsCalendarRoute: typeof AppSettingsCalendarRoute
   AppSettingsDataRoute: typeof AppSettingsDataRoute
@@ -750,6 +770,7 @@ interface AppSettingsRouteChildren {
 }
 
 const AppSettingsRouteChildren: AppSettingsRouteChildren = {
+  AppSettingsAgentsRoute: AppSettingsAgentsRoute,
   AppSettingsBehaviourRoute: AppSettingsBehaviourRoute,
   AppSettingsCalendarRoute: AppSettingsCalendarRoute,
   AppSettingsDataRoute: AppSettingsDataRoute,

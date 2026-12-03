@@ -26,6 +26,13 @@ export function useMe(): QueryResult<Me> {
 export interface ServerFeatures {
   email: boolean;
   push: boolean;
+  /** Phase 14 (ADR 0080): agents may register themselves (DCR). An older server: false. */
+  oauthDcr: boolean;
+  /**
+   * Phase 14 (ADR 0080): who may sign in with a device code; `all` lets third-party agents.
+   * An older server doesn't say, so it counts as `first-party` (its default).
+   */
+  oauthDevice: 'off' | 'first-party' | 'all';
 }
 
 /**
@@ -37,7 +44,12 @@ export function useServerFeatures(): QueryResult<ServerFeatures> {
     queryKey: [...queryKeys.meta, 'features'],
     queryFn: async () => {
       const { features } = await unwrap(api.GET('/api/v1/meta'));
-      return { email: features.email, push: features.push };
+      return {
+        email: features.email,
+        push: features.push,
+        oauthDcr: features.oauthDcr ?? false,
+        oauthDevice: features.oauthDevice ?? 'first-party',
+      };
     },
     staleTime: 5 * 60_000,
   });

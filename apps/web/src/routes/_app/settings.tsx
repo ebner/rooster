@@ -14,6 +14,7 @@ const sections: readonly SettingsSection[] = [
   'notifications',
   'calendar',
   'security',
+  'agents',
   'data',
 ];
 

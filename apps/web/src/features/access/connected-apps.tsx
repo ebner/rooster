@@ -1,15 +1,24 @@
 import type { Grant, GrantPatch, TokenCreate } from '@rooster/core/schemas';
-import { AppWindow, Copy, KeyRound, type LucideIcon, Plus, SquareTerminal } from 'lucide-react';
+import {
+  AppWindow,
+  Bot,
+  Copy,
+  KeyRound,
+  type LucideIcon,
+  Plus,
+  SquareTerminal,
+} from 'lucide-react';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { Input } from 'react-aria-components';
+import { Input, Link } from 'react-aria-components';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 import { type DisplayPrefs, formatTimeAgo } from '../../lib/format';
 import { Banner } from '../../ui/banner';
-import { Button, iconStrokeWidth } from '../../ui/button';
+import { Button, buttonVariants, iconStrokeWidth } from '../../ui/button';
 import { Chip } from '../../ui/chip';
 import { inputVariants, TextField } from '../../ui/input';
 import { SettingsSection } from '../settings/settings-section';
+import { paths } from '../shell/paths';
 import {
   cleanClientText,
   clientName,
@@ -19,6 +28,7 @@ import {
 } from './client-display';
 import { ConstraintEditor } from './constraint-editor';
 import { ChoiceGroup } from './controls';
+import { CodeLine } from './copy-block';
 import {
   ceilingForGrant,
   defaultTokenValue,
@@ -127,7 +137,20 @@ export function ConnectedAppsSection({
     <SettingsSection
       id={id}
       title={t('access.apps.title')}
-      description={t('access.apps.body')}
+      description={
+        <div className="flex flex-col items-start gap-2">
+          <p>{t('access.apps.body')}</p>
+          {/* Phase 14 (ADR 0080): agents sign in without a token; the page says how. */}
+          <Link
+            href={paths.settings('agents')}
+            className={cn(buttonVariants({ variant: 'link', size: 'md' }))}
+            data-testid="connect-agent"
+          >
+            <Bot className="size-4" strokeWidth={iconStrokeWidth} aria-hidden />
+            {t('access.apps.connectAgent')}
+          </Link>
+        </div>
+      }
       actions={
         mode.kind !== 'creating' && (
           <Button icon={Plus} onPress={() => setMode({ kind: 'creating' })} data-testid="new-token">
@@ -263,7 +286,7 @@ function GrantRow({
     >
       <div className="flex flex-col gap-3 tablet:flex-row tablet:items-start">
         <div className="flex min-w-0 flex-1 gap-3">
-          <GrantIcon icon={Icon} logo={httpsLogo(client?.logoUri)} />
+          <GrantIcon icon={Icon} logo={client?.dynamic ? null : httpsLogo(client?.logoUri)} />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="truncate text-sm font-medium">{name}</span>
@@ -542,8 +565,14 @@ export function NewTokenForm({
   onCreate,
   initialValue,
   initialAudience = 'api',
+  audienceChoice = true,
 }: {
   orgs: readonly GrantOrgOption[];
+  /**
+   * Offer API or MCP. Settings → AI agents makes MCP tokens only, so it shows just what one
+   * is for.
+   */
+  audienceChoice?: boolean | undefined;
   /** Instance admins only: the `admin` capability, unticked (ADR 0041/0042); never for MCP. */
   offerAdmin?: boolean | undefined;
   /** Kitchen sink: start as an MCP token. */
@@ -598,19 +627,24 @@ export function NewTokenForm({
             autoFocus
           />
           <div className="flex flex-col gap-1">
-            <ChoiceGroup<TokenAudience>
-              label={t('access.audience.label')}
-              options={[
-                { id: 'api', label: t('access.audience.api') },
-                { id: 'mcp', label: t('access.audience.mcp') },
-              ]}
-              value={audience}
-              onChange={(next) => {
-                setAudience(next);
-                setValue((current) => ({ ...current, scopes: tokenScopes(current.scopes, next) }));
-              }}
-              data-testid="token-audience"
-            />
+            {audienceChoice && (
+              <ChoiceGroup<TokenAudience>
+                label={t('access.audience.label')}
+                options={[
+                  { id: 'api', label: t('access.audience.api') },
+                  { id: 'mcp', label: t('access.audience.mcp') },
+                ]}
+                value={audience}
+                onChange={(next) => {
+                  setAudience(next);
+                  setValue((current) => ({
+                    ...current,
+                    scopes: tokenScopes(current.scopes, next),
+                  }));
+                }}
+                data-testid="token-audience"
+              />
+            )}
             <p className="text-sm text-text-muted">
               {t(audience === 'mcp' ? 'access.audience.mcpHint' : 'access.audience.apiHint')}
             </p>
@@ -731,48 +765,10 @@ function McpSetup({ token, baseUrl }: { token: string; baseUrl: string }) {
         <p className="text-sm text-text-muted">{t('access.setup.body')}</p>
       </div>
       {mcpSetupLines(token, baseUrl).map((line) => (
-        <SetupLine key={line.id} label={t(`access.setup.${line.id}`)} text={line.text} />
+        <CodeLine key={line.id} label={t(`access.setup.${line.id}`)} text={line.text} />
       ))}
       <p className="text-sm text-text-secondary">{t('access.setup.other', { url })}</p>
     </section>
-  );
-}
-
-function SetupLine({ label, text }: { label: string; text: string }) {
-  const { t } = useTranslation('settings');
-  const [copied, setCopied] = useState(false);
-  const codeRef = useRef<HTMLPreElement>(null);
-  return (
-    <div className="flex flex-col gap-1" data-testid="mcp-setup-line">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-text-secondary">{label}</span>
-        <Button
-          size="sm"
-          variant="ghost"
-          icon={Copy}
-          aria-label={t('access.setup.copyNamed', { name: label })}
-          onPress={async () => {
-            try {
-              await navigator.clipboard.writeText(text);
-              setCopied(true);
-            } catch {
-              // No clipboard (an insecure origin, a denied permission): select it to copy by hand.
-              const node = codeRef.current;
-              const selection = globalThis.getSelection?.();
-              if (node && selection) selection.selectAllChildren(node);
-            }
-          }}
-        >
-          {copied ? t('access.setup.copied') : t('access.setup.copy')}
-        </Button>
-      </div>
-      <pre
-        ref={codeRef}
-        className="rounded-sm bg-bg-subtle px-3 py-2 font-mono text-xs break-all whitespace-pre-wrap text-text"
-      >
-        {text}
-      </pre>
-    </div>
   );
 }
 

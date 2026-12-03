@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 import { Button, iconStrokeWidth } from '../../ui/button';
 import { Logo } from '../../ui/logo';
@@ -97,6 +98,20 @@ export function UnverifiedBadge({
     >
       <ShieldAlert className="size-3" strokeWidth={iconStrokeWidth} aria-hidden />
       {label}
+    </span>
+  );
+}
+
+/**
+ * "· Registered itself" after the Unverified badge (ADR 0080): the client registered through
+ * DCR, so nothing it says about itself (name, logo, site) was checked.
+ */
+export function RegisteredItself({ 'data-testid': testId }: { 'data-testid'?: string }) {
+  const { t } = useTranslation('auth');
+  return (
+    <span className="inline-flex items-center gap-2 text-sm text-text-secondary">
+      <span aria-hidden>·</span>
+      <span {...(testId ? { 'data-testid': testId } : {})}>{t('consent.registeredItself')}</span>
     </span>
   );
 }

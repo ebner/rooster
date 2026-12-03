@@ -15,6 +15,7 @@ export type SettingsSection =
   | 'notifications'
   | 'calendar'
   | 'security'
+  | 'agents'
   | 'data';
 
 /** The personal org is addressed by the `personal` alias (05 §2), giving stable URLs. */

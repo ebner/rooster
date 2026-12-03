@@ -9,7 +9,7 @@ import { Banner } from '../../ui/banner';
 import { Button, buttonVariants, iconStrokeWidth } from '../../ui/button';
 import { TextField } from '../../ui/input';
 import { cleanClientText, clientName, displayDomain } from './client-display';
-import { ConsentActions, ConsentFrame, UnverifiedBadge } from './consent-frame';
+import { ConsentActions, ConsentFrame, RegisteredItself, UnverifiedBadge } from './consent-frame';
 import { ConstraintEditor } from './constraint-editor';
 import {
   approvableScopes,
@@ -182,21 +182,27 @@ function DeviceClient({ request, account }: { request: DeviceRequest; account: s
                 label={t('device.request.unverified')}
                 data-testid="device-unverified"
               />
-              {request.client && (
-                <span className="inline-flex min-w-0 items-center gap-1">
-                  <Globe
-                    className="size-4 shrink-0 text-text-muted"
-                    strokeWidth={iconStrokeWidth}
-                    aria-hidden
-                  />
-                  <span className="sr-only">{t('device.request.domain')}</span>
-                  <span
-                    className="min-w-0 font-mono text-sm break-all text-text"
-                    data-testid="device-client-domain"
-                  >
-                    {displayDomain(request.client.domain)}
+              {request.client?.dynamic ? (
+                // Registered through DCR: no client id URL, so no host to show (ADR 0080).
+                <RegisteredItself data-testid="device-registered-itself" />
+              ) : (
+                request.client &&
+                displayDomain(request.client.domain) && (
+                  <span className="inline-flex min-w-0 items-center gap-1">
+                    <Globe
+                      className="size-4 shrink-0 text-text-muted"
+                      strokeWidth={iconStrokeWidth}
+                      aria-hidden
+                    />
+                    <span className="sr-only">{t('device.request.domain')}</span>
+                    <span
+                      className="min-w-0 font-mono text-sm break-all text-text"
+                      data-testid="device-client-domain"
+                    >
+                      {displayDomain(request.client.domain)}
+                    </span>
                   </span>
-                </span>
+                )
               )}
             </>
           )}
@@ -454,10 +460,14 @@ function DoneStep({
 
 /** "rooster CLI" for rooster's own CLI; else the app's cleaned self-description. */
 export function deviceClientName(
-  request: Pick<DeviceRequest, 'firstParty' | 'client' | 'clientName'>,
+  request: Pick<DeviceRequest, 'firstParty' | 'client' | 'clientName' | 'clientId'>,
   cliName: string,
 ): string {
   if (request.firstParty) return cliName;
-  if (request.client) return clientName(request.client);
-  return cleanClientText(request.clientName);
+  // A self-registered client may have no name and no host: its id is the last resort.
+  return (
+    (request.client ? clientName(request.client) : '') ||
+    cleanClientText(request.clientName) ||
+    cleanClientText(request.clientId)
+  );
 }
