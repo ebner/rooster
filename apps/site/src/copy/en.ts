@@ -143,7 +143,7 @@ export const en = {
     title: 'Also in the terminal, and for your AI agents.',
     body: 'The `rooster` CLI adds and lists tasks with the same plain-word dates, prints JSON for scripts, and opens a full-screen terminal app when you run it on its own.',
     agents:
-      'AI agents connect to rooster over MCP. On a consent screen you choose what an agent may read and change, in which organisations and groups, and you can revoke it at any time.',
+      'AI agents connect to rooster over MCP. Paste one message into your agent’s chat and it connects itself, without a key to copy: you approve it in your browser or with a code it sends you. You choose what an agent may read and change, in which organisations and groups, and you can revoke it at any time.',
     tuiAlt:
       'The full-screen terminal app: My tasks with groups, coloured dates and tags, and the key hints at the bottom',
     consentAlt:

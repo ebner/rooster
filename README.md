@@ -16,7 +16,7 @@ A self-hosted, keyboard-first task manager: a calm "My tasks" list for you and a
 - **Together:** shared organisations next to your personal one, assignees, comments with @mentions, an inbox, push and email.
 - **Views and projects:** Today, Next 7 days and Overdue across all your organisations, and saved views per organisation, private or shared, with one-tag project views that count open and done tasks.
 - **On your phone:** an installable app that reads offline and queues your edits.
-- **In the terminal and for AI agents:** the `rooster` CLI and TUI, and MCP with OAuth, where you choose what an agent may do.
+- **In the terminal and for AI agents:** the `rooster` CLI and TUI, and MCP with OAuth: paste one message into your agent's chat and approve it, no key to copy, and you choose what it may do.
 - **Self-hosted and private:** one Docker container, one SQLite file, OIDC sign-in, nightly backups, no telemetry.
 
 ## Quick start
