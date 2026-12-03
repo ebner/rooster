@@ -6,7 +6,7 @@ import type { DeviceRequest, Grant, Notification } from '@rooster/core/schemas';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.ts';
-import { deviceCode, oauthClient } from '../src/db/schema/index.ts';
+import { deviceCode, oauthClient, oauthRefreshToken } from '../src/db/schema/index.ts';
 import { createLogger } from '../src/lib/logger.ts';
 import { DCR_INSTANCE_MAX, DCR_UNUSED_TTL_MS } from '../src/services/dcr-registrations.ts';
 import { SMTP_ENV } from './delivery-fakes.ts';
@@ -15,6 +15,7 @@ import { createTestDb, testConfig } from './helpers.ts';
 import type { Caller } from './list-helpers.ts';
 import { mcpClient } from './mcp-helpers.ts';
 import {
+  API_RESOURCE,
   allow,
   authorize,
   connect,
@@ -287,6 +288,70 @@ describe('AC-14.1 a self-registered device client on the defaults', () => {
       '198.51.100.99',
     );
     expect(over).toMatchObject({ status: 429, body: { error: 'temporarily_unavailable' } });
+  });
+});
+
+describe('1.15.1: an unscoped self-registered device client, and where its grant works', () => {
+  it('may be given any app capability (never admin); its grant reports MCP, ignoring expired tokens', async () => {
+    const ctx = ctxWith();
+    const user = ctx.user('jannik@example.com', 'Jannik');
+    const client = await registered(ctx);
+    const code = await requestCode(ctx, { client_id: client.client_id, resource: MCP_RESOURCE });
+    expect(code.status, JSON.stringify(code.body)).toBe(200);
+    const userCode = code.body.user_code as string;
+    const requested = (await review(user, userCode)).requestedScopes;
+    // Minimal form: `tasks:delete` implies write, which implies read.
+    expect(requested).toEqual(
+      expect.arrayContaining(['tasks:delete', 'comments:write', 'notifications:read']),
+    );
+    expect(requested).not.toContain('admin');
+
+    // The user picks: here, writing too. The server keeps only what was ticked.
+    const { decisionNonce } = await review(user, userCode);
+    const grant = await user.ok<Grant>(
+      'POST',
+      `/api/v1/device/${encodeURIComponent(userCode)}/approve`,
+      { decisionNonce, scopes: ['tasks:write'], constraints: { orgs: 'all' } },
+    );
+    expect(grant.scopes).toEqual(['tasks:write']);
+    const token = await ctx.app.request('/api/auth/oauth2/token', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', 'x-forwarded-for': ADDRESS },
+      body: new URLSearchParams({
+        grant_type: DEVICE,
+        device_code: code.body.device_code as string,
+        client_id: client.client_id,
+        resource: MCP_RESOURCE,
+      }).toString(),
+    });
+    expect(token.status).toBe(200);
+
+    const audience = async () =>
+      (await user.ok<Grant[]>('GET', '/api/v1/me/grants')).find((g) => g.id === grant.id)?.audience;
+    expect(await audience()).toBe('mcp');
+
+    // An expired token for the API doesn't hide where the grant works now; a live one does.
+    const live = ctx.db.orm
+      .select()
+      .from(oauthRefreshToken)
+      .where(eq(oauthRefreshToken.referenceId, grant.id))
+      .get();
+    if (!live) throw new Error('no refresh token');
+    const apiRow = {
+      ...live,
+      id: 'rt-api-test',
+      token: 'rt-api-test',
+      resources: JSON.stringify([API_RESOURCE]),
+      expiresAt: new Date(Date.now() - 60_000),
+    };
+    ctx.db.orm.insert(oauthRefreshToken).values(apiRow).run();
+    expect(await audience()).toBe('mcp');
+    ctx.db.orm
+      .update(oauthRefreshToken)
+      .set({ expiresAt: new Date(Date.now() + 60_000) })
+      .where(eq(oauthRefreshToken.id, 'rt-api-test'))
+      .run();
+    expect(await audience()).toBeNull();
   });
 });
 

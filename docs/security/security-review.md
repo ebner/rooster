@@ -344,3 +344,17 @@ Each fix has a regression test that fails without it (`test/dcr-guards.test.ts` 
 - **Device-code phishing by a self-registered client that names itself like a known app** ("Claude Code"). It is shown as "Unverified app · Registered itself" with no logo, the code is always typed, and attempts are limited. This is the residual risk ADR 0080 accepts in exchange for agents signing in without a token.
 - **The per-address cap is in memory and keyed by the raw address.** An IPv6 /64 holder gets many buckets, behind an untrusted proxy everyone shares one, and a restart forgets them. The instance cap (5000 unused, counted in the database) and the 24 h expiry bound it.
 - **DCR rows from before 1.15** on instances that had DCR on aren't re-checked against the new auth-method rules; the cleanup removes the unused ones.
+
+### 1.15.1: unscoped device sign-ins and Connected apps (2026-12-03)
+
+A focused Codex review of the change (ADR 0080 amendment) found three points, all fixed with tests:
+- **The widened ceiling ignored a CIMD client's declared scope.** The provider stores its default scopes for CIMD clients too, so an unscoped request could offer capabilities outside what the document declared (the user would still have to tick them). The widening now applies only to self-registered clients; CIMD clients without a scope keep `tasks:read`.
+- **Two queries per OAuth grant** on every Connected apps list: the audiences are now computed for all grants in two queries, distinct pairs only.
+- **Expired refresh tokens counted** toward a grant's audience and could hide the MCP badge; only unexpired, unrevoked tokens count.
+
+**Checked and found safe:**
+- For a fresh unscoped grant, only read starts ticked.
+- The server keeps only scopes inside the request, and never `admin`.
+- Step-up merges what was approved before without adding anything new.
+- The audience lookup is limited to the user's own grants.
+- `isLoopbackHost` is used only in Connected apps, never on the consent page. Look-alike and punycode hosts stay visible.

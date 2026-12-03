@@ -34,6 +34,7 @@ import {
   and,
   desc,
   eq,
+  gt,
   inArray,
   isNotNull,
   isNull,
@@ -1164,7 +1165,12 @@ export class GrantService {
     return client === undefined ? null : clientInfo(client);
   }
 
-  private toDto(tx: Tx, actor: Actor, row: GrantRow): Grant {
+  private toDto(
+    tx: Tx,
+    actor: Actor,
+    row: GrantRow,
+    audiences?: ReadonlyMap<string, Grant['audience']>,
+  ): Grant {
     const key =
       row.kind === 'pat'
         ? tx
@@ -1199,34 +1205,57 @@ export class GrantService {
           : row.kind === 'device'
             ? row.audience
             : row.kind === 'oauth'
-              ? this.oauthAudience(tx, row.id)
+              ? audiences
+                ? (audiences.get(row.id) ?? null)
+                : (this.oauthAudiences(tx, [row.id]).get(row.id) ?? null)
               : null,
     };
   }
 
   /**
-   * Where an OAuth app's grant works, from the resources its consents and live refresh tokens
+   * Where OAuth apps' grants work, from the resources their consents and live refresh tokens
    * are bound to (each token carries its own, 11 §4.3): one resource names it, so Connected
-   * apps can say MCP for an agent; none or both say nothing.
+   * apps can say MCP for an agent; none or both say nothing. Two queries for any number of
+   * grants, distinct pairs only (a client that logs in often has many tokens).
    */
-  private oauthAudience(tx: Tx, grantId: string): Grant['audience'] {
-    const consented = tx
-      .select({ resources: oauthConsent.resources })
-      .from(oauthConsent)
-      .where(eq(oauthConsent.referenceId, grantId))
-      .all();
-    const live = tx
-      .select({ resources: oauthRefreshToken.resources })
-      .from(oauthRefreshToken)
-      .where(and(eq(oauthRefreshToken.referenceId, grantId), isNull(oauthRefreshToken.revoked)))
-      .all();
-    const kinds = new Set(
-      [...consented, ...live]
-        .flatMap((r) => jsonList(r.resources))
-        .map((uri) => resourceOf(this.deps.config, uri))
-        .filter((kind) => kind !== null),
-    );
-    return kinds.size === 1 ? ([...kinds][0] ?? null) : null;
+  private oauthAudiences(tx: Tx, grantIds: readonly string[]): Map<string, Grant['audience']> {
+    const out = new Map<string, Grant['audience']>();
+    if (grantIds.length === 0) return out;
+    const now = this.deps.clock();
+    const pairs = [
+      ...tx
+        .selectDistinct({ id: oauthConsent.referenceId, resources: oauthConsent.resources })
+        .from(oauthConsent)
+        .where(inArray(oauthConsent.referenceId, [...grantIds]))
+        .all(),
+      ...tx
+        .selectDistinct({
+          id: oauthRefreshToken.referenceId,
+          resources: oauthRefreshToken.resources,
+        })
+        .from(oauthRefreshToken)
+        .where(
+          and(
+            inArray(oauthRefreshToken.referenceId, [...grantIds]),
+            isNull(oauthRefreshToken.revoked),
+            // Expired tokens no longer work anywhere: they mustn't hide the live resource.
+            or(isNull(oauthRefreshToken.expiresAt), gt(oauthRefreshToken.expiresAt, new Date(now))),
+          ),
+        )
+        .all(),
+    ];
+    const kinds = new Map<string, Set<'api' | 'mcp'>>();
+    for (const { id, resources } of pairs) {
+      if (id === null) continue;
+      const set = kinds.get(id) ?? new Set();
+      for (const uri of jsonList(resources)) {
+        const kind = resourceOf(this.deps.config, uri);
+        if (kind !== null) set.add(kind);
+      }
+      kinds.set(id, set);
+    }
+    for (const [id, set] of kinds) out.set(id, set.size === 1 ? ([...set][0] ?? null) : null);
+    return out;
   }
 
   /**
@@ -1237,6 +1266,7 @@ export class GrantService {
    */
   list(actor: Actor): Grant[] {
     const onlyOwn = actor.grant?.kind === 'oauth' ? actor.grant.id : undefined;
+    let audiences: Map<string, Grant['audience']> | undefined;
     return readOnly(this.deps.db, (tx) =>
       tx
         .select()
@@ -1250,7 +1280,13 @@ export class GrantService {
         )
         .orderBy(desc(accessGrant.createdAt), desc(accessGrant.id))
         .all()
-        .map((row) => this.toDto(tx, actor, row)),
+        .map((row, _i, rows) => {
+          audiences ??= this.oauthAudiences(
+            tx,
+            rows.filter((r) => r.kind === 'oauth').map((r) => r.id),
+          );
+          return this.toDto(tx, actor, row, audiences);
+        }),
     );
   }
 

@@ -54,7 +54,9 @@ const AUTHORIZATION_DETAILS_MAX = 8192;
 /** A `client_id` longer than this is no CIMD URL rooster would fetch. */
 export const CLIENT_ID_MAX = 2048;
 /** A third party's request without `scope` asks for the least (as the code flow does). */
-/** What an app may be given at most: everything but `admin` (11 §2.1). */
+/** A CIMD app that names no scope asks for the least (ADR 0066 §4). */
+const DEFAULT_APP_SCOPE = 'tasks:read';
+/** What a self-registered app may be given at most: everything but `admin` (11 §2.1). */
 const APP_SCOPES = ALL_GRANT_SCOPES.filter((s) => !OAUTH_EXCLUDED_SCOPES.includes(s));
 
 /** Where a client without redirect URIs may be resolved: the device grant's endpoints. */
@@ -335,12 +337,16 @@ export function deviceGrantPlugin(deps: DeviceGrantDeps): BetterAuthPlugin {
           }
           // Stored canonical: known scopes, once each, in contract order. `rooster-cli` without
           // a scope asks for everything (approval drops `admin` for non-admins, ADR 0042 §1).
-          // An app without a scope (Hermes by default) may be given any app capability: the
-          // ceiling is every one, and `/device` starts at read only, so the user ticks what it
-          // may do instead of being held to read (ADR 0080, 1.15.1). It can't step up later
-          // without a new login, so a read-only ceiling would leave it stuck.
+          // A self-registered app without a scope (Hermes by default) may be given any app
+          // capability: the ceiling is every one, and `/device` starts at read only, so the user
+          // ticks what it may do instead of being held to read (ADR 0080, 1.15.1). It can't step
+          // up later without a new login. A CIMD client may have declared a narrower scope in
+          // its document, which the provider doesn't keep: it gets the least, as before.
           const canonical = ALL_GRANT_SCOPES.filter((s) => words.includes(s));
-          if (!firstParty && canonical.length === 0) canonical.push(...APP_SCOPES);
+          if (!firstParty && canonical.length === 0) {
+            if (isCimdClientIdUrlCandidate(clientId)) canonical.push(DEFAULT_APP_SCOPE);
+            else canonical.push(...APP_SCOPES);
+          }
           if ((body.authorization_details?.length ?? 0) > AUTHORIZATION_DETAILS_MAX) {
             throw oauthError('invalid_request', 'authorization_details is too long.');
           }

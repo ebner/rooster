@@ -335,16 +335,11 @@ describe('the device authorization request (RFC 8628 §3.1, 11 §9.2)', () => {
     expect(
       await bad({ client_id: 'rooster-cli', scope: 'tasks:read '.repeat(60) }, '198.51.100.3'),
     ).toBe('invalid_scope');
-    // A third party that names nothing may be given any app capability (ADR 0080, 1.15.1):
-    // `/device` starts at read only and the user ticks more. Never `admin`.
+    // A CIMD client that names nothing asks for the least: its document may declare a narrower
+    // scope, which the provider doesn't keep (1.15.1 widens only self-registered clients).
     const code = await startDevice(ctx, { client_id: APP_ID, resource: MCP_RESOURCE });
     const user = ctx.user('a@example.com');
-    const requested = (await review(user, code.user_code)).requestedScopes;
-    // Minimal form: `tasks:delete` implies write, which implies read.
-    expect(requested).toEqual(
-      expect.arrayContaining(['tasks:delete', 'comments:write', 'notifications:read']),
-    );
-    expect(requested).not.toContain('admin');
+    expect((await review(user, code.user_code)).requestedScopes).toEqual(['tasks:read']);
   });
 
   it('refuses unknown clients, and documents without the device grant', async () => {
