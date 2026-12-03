@@ -97,6 +97,9 @@ test('toasts stack at most three, newest at the bottom, with a working action', 
 test('AC-0.5 switching to Svenska translates the kitchen sink and persists across reload', async ({
   page,
 }) => {
+  // Two full renders of the whole kitchen sink (switch, reload): past 30 s when every worker
+  // is busy, since the page grew with Phase 14's AI agents specimens.
+  test.setTimeout(60_000);
   await openKitchenSink(page);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
