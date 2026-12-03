@@ -253,6 +253,13 @@ test('desktop screens', async ({ page, demo, request }, testInfo) => {
     await shot(page, testInfo, 'connected-apps');
   });
 
+  await run.take('ai-agents', async () => {
+    // Phase 14 (ADR 0080): the message to paste into an agent's chat, once /meta has loaded.
+    await page.goto('/settings/agents');
+    await expect(page.getByRole('button', { name: 'Copy message' })).toBeEnabled();
+    await shot(page, testInfo, 'ai-agents');
+  });
+
   await run.take('tui', async () => {
     // The real TUI, signed in with a token that is revoked again afterwards (after the
     // Connected apps shot, which must not show it).

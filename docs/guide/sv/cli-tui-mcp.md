@@ -119,6 +119,9 @@ rooster talar MCP, protokollet som AI-assistenter använder för att arbeta med 
 
 På samma sida finns inställningarna för Claude Code, Codex, Claude Desktop och claude.ai och Hermes, och längst ner en MCP-token för agenter som inte kan logga in på något annat sätt.
 
+![Inställningar → AI-agenter: meddelandet att klistra in i chatten med en agent och inställningarna för varje agent](../../screenshots/ai-agents.desktop.light.png)
+![Samma sida på en telefon](../../screenshots/ai-agents.phone.light.png)
+
 ### På distans: lägg till roosters adress
 
 I en agent eller app som stöder MCP-servrar på distans lägger du till:

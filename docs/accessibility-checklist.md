@@ -53,6 +53,7 @@ This checklist is the part a machine can't judge: what a screen reader actually 
 5. `G I`. → Inbox: each notification reads actor, event, task and time. Comment excerpts are plain text (no `**`). `U` toggles read ("Mark as read" / "Mark as unread").
 6. `G S`. → Settings: the "Settings sections" navigation, then the section heading. In Profile, the "Week starts on" radio group changes with the arrow keys, and the change saves without a separate button.
 7. Admin (as an admin): every table has column headers, and "Back up now" reports "Backup created".
+8. `G S`, then Settings → AI agents. → The heading "AI agents", then "Paste this message into your agent's chat" and the message as text. "Copy message" announces "Copied". Each agent under "Set up a specific agent" is a collapsed button that announces expanded or collapsed; its lines each have a Copy button named after the line. "Create an MCP token instead" opens the token form; Done or Cancel returns focus to it.
 
 ## 5. Sync status (VoiceOver macOS or NVDA)
 

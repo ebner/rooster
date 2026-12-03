@@ -123,5 +123,11 @@ test('phone screens', async ({ page, demo }, testInfo) => {
     await shot(page, testInfo, 'inbox');
   });
 
+  await run.take('ai-agents', async () => {
+    await page.goto('/settings/agents');
+    await expect(page.getByRole('button', { name: 'Copy message' })).toBeEnabled();
+    await shot(page, testInfo, 'ai-agents');
+  });
+
   run.done();
 });

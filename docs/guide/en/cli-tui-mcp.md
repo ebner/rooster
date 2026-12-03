@@ -119,6 +119,9 @@ Open **Settings → AI agents** and choose **Copy message**. Paste the message i
 
 The same page has the setup for Claude Code, Codex, Claude Desktop and claude.ai, and Hermes, and, at the end, an MCP token for agents that can't sign in any other way.
 
+![Settings → AI agents: the message to paste into an agent's chat, and setup for each agent](../../screenshots/ai-agents.desktop.light.png)
+![The same page on a phone](../../screenshots/ai-agents.phone.light.png)
+
 ### Remote: add rooster's address
 
 In an agent or app that supports remote MCP servers, add:
