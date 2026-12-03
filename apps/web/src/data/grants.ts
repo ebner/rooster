@@ -63,6 +63,9 @@ export function useCreateToken(): MutationResult<TokenCreate, TokenCreated> {
       inSession(() =>
         unwrap(api.POST('/api/v1/me/tokens', { body: body as Schemas['TokenCreate'] })),
       ),
+    // Online-only, and the answer holds the only copy of the secret: offline it must fail now
+    // (the form reports it and unlocks) rather than pause and land after the page is gone.
+    networkMode: 'always',
     onSettled: () => queryClient.invalidateQueries({ queryKey: grantKeys.all }),
   });
 }

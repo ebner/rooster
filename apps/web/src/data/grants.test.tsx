@@ -1,15 +1,15 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-const http = vi.hoisted(() => ({ GET: vi.fn() }));
+const http = vi.hoisted(() => ({ GET: vi.fn(), POST: vi.fn() }));
 vi.mock('./http', async (original) => ({
   ...(await original<typeof import('./http')>()),
   api: http,
 }));
 
-const { confirmGrantOrgs, useConfirmedGrantOrgs } = await import('./grants');
+const { confirmGrantOrgs, useConfirmedGrantOrgs, useCreateToken } = await import('./grants');
 
 const orgA = '0192f5d0-7a1e-7c3a-9f10-0000000000a1';
 const me = {
@@ -122,5 +122,29 @@ describe('grant confirmation (P2)', () => {
     const { result } = renderHook(() => useConfirmedGrantOrgs(null), { wrapper });
     expect(result.current.orgs).toEqual([]);
     expect(http.GET).not.toHaveBeenCalled();
+  });
+});
+
+describe('creating a token (Phase 14 review)', () => {
+  afterEach(() => onlineManager.setOnline(true));
+
+  test('offline, the request fails at once instead of waiting for the network', async () => {
+    // The answer holds the only copy of the secret: a paused mutation would keep the AI agents
+    // panel locked and could deliver the token after the page is gone.
+    onlineManager.setOnline(false);
+    http.POST.mockImplementation(() => Promise.reject(new TypeError('Failed to fetch')));
+    const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useCreateToken(), { wrapper });
+    const settled = result.current.mutateAsync({ name: 'agent', audience: 'mcp' } as never).then(
+      () => 'resolved',
+      () => 'rejected',
+    );
+    expect(
+      await Promise.race([settled, new Promise((r) => setTimeout(() => r('paused'), 500))]),
+    ).toBe('rejected');
+    expect(http.POST).toHaveBeenCalledTimes(1);
   });
 });

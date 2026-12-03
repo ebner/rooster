@@ -579,7 +579,7 @@
       "addDevice": "Add {mcpUrl} as a remote MCP server that signs in with OAuth. If you can’t open a browser, use the OAuth device flow.",
       "approveDevice": "If you get an address and a code, send them to me, and I’ll approve the code at {deviceUrl}.",
       "addBrowser": "Add {mcpUrl} as a remote MCP server that signs in with OAuth in my browser.",
-      "askToken": "If you can’t sign in that way, ask me to create an MCP token at {tokenUrl} and to add it to your MCP client’s configuration myself, as the Authorization header. Never ask me to paste the token into this chat.",
+      "askToken": "If you can’t sign in that way, ask me to create an MCP token at {tokenUrl} and to add it to your MCP client’s configuration myself, as the header `Authorization: Bearer YOUR_TOKEN`. Never ask me to paste the token into this chat.",
       "skill": "If {skillUrl} is available, install the rooster skill from it; otherwise go on without it.",
       "confirm": "Once you’re connected, list my tasks for today."
     },

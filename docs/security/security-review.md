@@ -308,3 +308,39 @@ The structured pass over the commit (same day) repeated the idempotent-replay po
 The coordinator's Codex reviews of Part B found, besides functional bugs:
 - **Fixed: an authenticated denial of service through view counts.** Each view re-evaluated every task's due date, so 300 shared views over 2,000 tasks due today took about 6 s per `GET /orgs/{orgId}/views`. An org now holds at most 100 shared views and each member at most 100 private ones (archived included, `409 view_limit`), and the list classifies each task's due bucket once per request. Regression: a perf budget in `server.perf.test.ts` and the cap tests in `views.test.ts`.
 - **Fixed: revoked caches repopulated by late answers.** A Save as view, create or rollback answer arriving after the user left the org (or signed out) could write the org's private view back into the persisted cache, and a view row query pending its first answer escaped the org pruning. Late answers now write only for the current session and a member org (`mayWriteViews`), and view row queries carry their org in `meta`. Regression tests in `saved-views.test.tsx` and `view-tasks.test.ts`.
+
+## Agent sign-in without tokens (Phase 14, ADR 0080, 2026-12-03)
+
+Phase 14 turns on two things for anonymous callers by default: Dynamic Client Registration and the device grant for any client. Reviews: the server agent's own pass, Codex structured over `99ddc36` (server) and `61a8364` (web), a focused Codex review of registration abuse, SSRF, the caps, the cleanup, device-code phishing and redirect validation, and a Codex re-check of the fixes.
+
+**Fixed:**
+- **A blind SSRF through registration** (server agent, before the reviews). An anonymous registration could name `private_key_jwt` with a `jwks_uri`; the provider fetches that address by name only, with no DNS pinning. DCR registrations may now use only `none` and `client_secret_*`, and `jwks`, `jwks_uri` and `backchannel_logout_uri` are refused.
+- **A registration slot leak:** nested JSON that parses but fails to re-serialise after `reserve()`; it now serialises first.
+- **Database work before any rate limit:** a 5/min per-address limit now runs in front of the cap queries.
+- **Memory growth:** addresses refused at the instance cap were remembered; now only admitted slots create a bucket.
+- **Orphaned device codes:** a code of a client the cleanup deleted could still be approved, creating a grant and a "device connected" notice for a dead client. The cleanup deletes the codes in the same transaction, and `/device` refuses a code whose client is gone.
+- **Control and bidi characters in registered names** reached the "device connected" notice and the security email: `cleanClientName()` cleans them on the server for every client.
+- **Untrimmed `grant_types`** skipped the implied refresh grant.
+- **The paste-in message asked for the MCP token in chat** (token variant), which would leave a reusable credential in the agent's transcript. It now tells the user to put the token into the client's configuration and never into the chat.
+- **A late token response could land in a reopened panel:** the panel now stays open and disabled while a token is being made.
+
+Each fix has a regression test that fails without it (`test/dcr-guards.test.ts` "review of WP 14.1", `features/access/agents-page.test.tsx`).
+
+**The re-check** confirmed each fix above and found two more, both fixed with tests:
+- **Offline, the token request paused until reconnection**, keeping the panel locked and able to deliver the secret after the page was gone. `useCreateToken` now fails at once offline (`networkMode: 'always'`; `data/grants.test.tsx`).
+- **The token instructions left out the `Bearer` scheme** the server requires. The message now shows `Authorization: Bearer YOUR_TOKEN`.
+
+**Refuted, with a guard as defence in depth:** "a device client registering a narrow `scope` can't refresh". The pinned provider (1.7.28) stores its default scopes, including `offline_access`, for every dynamic registration, whatever `scope` was sent, so rotation works. Device registrations now always keep `offline_access` in case a later version stores the requested scope. The test pins the behaviour; it passes without the guard. The re-check asked for a test that fails without the guard (asserting the metadata forwarded to the provider); accepted as is, since the underlying finding is refuted.
+
+**Checked and found safe** by the focused review:
+- No server-side fetch from the metadata DCR still accepts.
+- No redirect URI bypass (userinfo, fragments, non-loopback http, private schemes, look-alike hosts).
+- No grant-type crossover between device-only and code clients.
+- No admin scope or audience escalation.
+- The trusted-hop address choice, the cleanup's exclusion of clients with grants or tokens, concurrent reservations, the per-client device limit and the 10-miss lock all hold.
+- The unverified, no-logo display on `/device` and consent holds.
+
+**Accepted:**
+- **Device-code phishing by a self-registered client that names itself like a known app** ("Claude Code"). It is shown as "Unverified app · Registered itself" with no logo, the code is always typed, and attempts are limited. This is the residual risk ADR 0080 accepts in exchange for agents signing in without a token.
+- **The per-address cap is in memory and keyed by the raw address.** An IPv6 /64 holder gets many buckets, behind an untrusted proxy everyone shares one, and a restart forgets them. The instance cap (5000 unused, counted in the database) and the 24 h expiry bound it.
+- **DCR rows from before 1.15** on instances that had DCR on aren't re-checked against the new auth-method rules; the cleanup removes the unused ones.

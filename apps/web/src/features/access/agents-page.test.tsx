@@ -85,7 +85,7 @@ describe('Settings → AI agents: the message (AC-14.4)', () => {
       // The token goes into the client's configuration by the user's hand: a token pasted into
       // the chat would stay in its transcript.
       expect(text).toContain(
-        `2. If you can’t sign in that way, ask me to create an MCP token at ${origin}/settings/agents and to add it to your MCP client’s configuration myself, as the Authorization header. Never ask me to paste the token into this chat.`,
+        `2. If you can’t sign in that way, ask me to create an MCP token at ${origin}/settings/agents and to add it to your MCP client’s configuration myself, as the header \`Authorization: Bearer YOUR_TOKEN\`. Never ask me to paste the token into this chat.`,
       );
       expect(text).not.toMatch(/send it|bearer token/i);
       expect(text).not.toContain('/device');
