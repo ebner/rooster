@@ -326,7 +326,7 @@ Access, orgs and groups, expiry   (the editor of §3.1)
   - the Unverified label with the domain;
   - least-privilege defaults;
   - the notice after approval;
-  - the operator switch (default `first-party`).
+  - the operator switch (default `first-party` until Phase 14, `all` since; ADR 0080).
 - **Brute-forcing user codes:** 40 bits, 10 misses per user per 10 minutes, and a 10-minute lifetime. The success chance stays below 2⁻³² per user and code lifetime.
 - **Tests:**
   - the RFC 8628 conformance cases: pending, `slow_down`, denied, expired, single redemption, `resource` binding;

@@ -113,6 +113,12 @@ The terminal app needs a connection; without one, changes fail and `r` retries t
 
 rooster speaks MCP, the protocol AI assistants use to work with other tools. Connected, an agent can plan your day with you, add and complete tasks, move them between groups, comment and read your Inbox, within the limits you set.
 
+### The quickest way: Settings → AI agents
+
+Open **Settings → AI agents** and choose **Copy message**. Paste the message into your agent's chat: it tells the agent where your rooster is, how to sign in and how to learn rooster, and asks it to list today's tasks once it's connected. You never copy a key: you approve the sign-in in your browser, or type the code the agent sends you at `https://<your rooster>/device`.
+
+The same page has the setup for Claude Code, Codex, Claude Desktop and claude.ai, and Hermes, and, at the end, an MCP token for agents that can't sign in any other way.
+
 ### Remote: add rooster's address
 
 In an agent or app that supports remote MCP servers, add:
@@ -125,10 +131,12 @@ The agent finds everything else on its own. Your browser then opens rooster's ap
 
 ### Remote, from a machine without a browser
 
-Agents normally sign in to `https://<your rooster>/mcp` through a browser window on the same machine. On a server, over SSH or in a container there is none. Two ways work there:
+Agents normally sign in to `https://<your rooster>/mcp` through a browser window on the same machine. On a server, over SSH or in a container there is none. These ways work there:
 
+- **With a code:** agents that support it (Hermes, for example: `hermes mcp login rooster --flow device`) show an address and a code. Open `https://<your rooster>/device` on any device, type the code and allow. An agent that registered itself is marked **Unverified app · Registered itself**: allow it only if you just started it yourself.
+- **Claude Code over SSH:** `claude mcp login rooster` prints a link. Open it on another device, allow, and paste the address you end up on back into the terminal.
 - **With the rooster command line installed:** `rooster mcp setup --remote --client claude-code` signs the agent in with a code you approve on any device, and prints the command that adds rooster to Claude Code. Claude Code then asks `rooster mcp header` for a fresh key whenever it connects.
-- **With any agent:** create an **MCP token** (see [Personal access tokens](#personal-access-tokens)) and give it to the agent as a header. rooster shows the lines to paste for Claude Code and Codex.
+- **With any agent, as a last resort:** create an **MCP token** (Settings → AI agents → **Create an MCP token instead**, or [Personal access tokens](#personal-access-tokens)) and give it to the agent as a header. rooster shows the lines to paste for Claude Code and Codex.
 
 ### Local: `rooster mcp setup`
 

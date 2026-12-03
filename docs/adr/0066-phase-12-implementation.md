@@ -17,7 +17,7 @@ ADR 0065 records the product decisions for headless agent access. The implementa
    - Every client keeps the `client_name` rule.
    - A client without redirect URIs resolves only on device authorization, token and revoke; anywhere else, including authorize, it is `invalid_client`.
    - Device clients always get `refresh_token` and `offline_access`.
-   - DCR clients and other non-URL ids get `unauthorized_client`.
+   - DCR clients and other non-URL ids get `unauthorized_client`. *Amended by ADR 0080 (Phase 14):* a DCR client registered with the device grant may use it under `ROOSTER_OAUTH_DEVICE=all` (the default); one registered without it gets `unauthorized_client`, and an unknown non-URL id `invalid_client`.
 4. **Scopes:**
    - An app that names no scope gets `tasks:read`.
    - `admin` from an app is `invalid_scope`.

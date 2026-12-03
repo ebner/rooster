@@ -69,3 +69,40 @@ So the mainstream clients already work through the browser flow. The gap is agen
   - On `/device`, "Registered itself" takes the place of the host.
   - Its name falls back to the display name, then the client id.
 - **An e2e fix found on the way:** `axeViolations` (`e2e/support/a11y.ts`) waited without limit on a violation node React Aria had already removed. It now gives up after 2 s and reports the node's HTML, so `expectAxeClean` re-checks as intended.
+
+**Server (WP 14.1):**
+- **An SSRF found and closed.** An anonymous DCR registration could choose `private_key_jwt` with a `jwks_uri`. The provider fetches that address on every client assertion and checks it by name only, with no DNS pinning, so a public name pointing at a private address gave a blind SSRF; with DCR on by default anyone could reach it.
+  - DCR registrations may now use only `none`, `client_secret_basic` or `client_secret_post`. `jwks`, `jwks_uri` and `backchannel_logout_uri` are refused with 400 `invalid_client_metadata`.
+  - CIMD clients are unaffected: their JWKS goes through the DNS-pinned CIMD fetch.
+  - DCR rows from instances that had DCR on before 1.15 aren't re-checked; the cleanup removes the unused ones.
+- **Where the caps are counted:**
+  - The instance cap (5000 unused) and the 24 h expiry are counted from the database, so they hold across restarts.
+  - The per-address cap (20 per 24 h) is kept in memory, like the other limiters. It records which client ids an address registered and counts those still unused in the database, so an approved registration stops counting. A slot is reserved before the request is forwarded and released if registration fails: 30 concurrent registrations give exactly 20 × 201 and 10 × 429.
+  - A restart forgets the per-address counts; the instance cap and the expiry still hold.
+  - The key is the client address (`lib/client-ip.ts`): an IPv6 /64 holder gets many buckets, and behind a proxy without trusted hops everyone shares one. Only the instance cap bounds that; accepted.
+- **429 answers:** `{error: "temporarily_unavailable"}` with `Retry-After`, shaped like the device limiter's; 3600 s past the instance cap.
+- **"Used"** means any `access_grant` naming the client (revoked ones too), a consent row, or a refresh or access token. A pending device code doesn't count.
+- **The `dcr-cleanup` job** runs hourly at :17 and shows on Admin → System.
+  - It deletes unused DCR clients older than 24 h.
+  - One with an unexpired device code is kept, but never beyond 24 h + 10 min, so asking for codes can't keep a registration alive.
+  - It never touches `rooster-cli` or CIMD clients, and it also removes unused registrations made before 1.15.
+- **Registration rules:**
+  - JSON only, re-serialised, so the provider sees exactly what was checked.
+  - `client_name` is required, as in the CIMD profile. A name that passes for rooster's is stored but never shown: `/device` shows the client id instead.
+  - Redirect URIs must be https, or http on exactly `localhost`, `127.0.0.1` or `[::1]` with any port. Private-use schemes are refused; clients with only custom schemes can't use DCR (a manual-checklist item).
+  - With `clientRegistrationDefaultApplicationType: 'infer'`, loopback registrations no longer need `application_type: native`. This amends ADR 0045.
+  - A registration listing the device grant gets `refresh_token` added, so device clients receive refresh tokens (11 §9.2).
+- **The device grant:**
+  - A device-only DCR client at authorize is 400 `invalid_client`, as CIMD device-only clients are.
+  - At device authorization, a DCR client registered without the device grant gets `unauthorized_client`, and an unknown non-URL `client_id` gets `invalid_client` (it was `unauthorized_client`). This amends ADR 0066 §3.
+  - The per-client limit (30 per hour) now also counts registered DCR clients.
+- **Presentation:**
+  - On `/device`, a DCR client has `dynamic: true`, `domain: ''`, `logoUri: null`, `verified: false` and its registered name.
+  - On consent and in Connected apps, `logoUri` is null for every DCR client, decided on the server.
+  - The `device_connected` notice leaves out `clientHost` for DCR clients.
+  - Name impersonation (a DCR client calling itself "Claude Code") is shown as Unverified · Registered itself: the residual device-code phishing risk this ADR accepts.
+- **Agent-facing text:**
+  - The skill doesn't depend on the instance's settings: OAuth at `<url>/mcp` first, then the device flow "if the instance offers it", then the CLI, and the token last.
+  - `/llms.txt` follows the settings.
+  - The Server Card's `_meta["io.github.ebner/authentication"]` gains `clientRegistration`, `grantTypes`, `deviceVerificationUri` and `fallback: "bearer_token"`.
+- **Not exercised in tests:** the plugin's 5 per minute registration limit, since tests run with better-auth's limiter off (as in ADR 0045).

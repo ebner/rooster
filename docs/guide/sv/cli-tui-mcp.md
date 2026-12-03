@@ -113,6 +113,12 @@ Terminalappen kräver en anslutning. Utan anslutning misslyckas ändringar, och 
 
 rooster talar MCP, protokollet som AI-assistenter använder för att arbeta med andra verktyg. En ansluten agent kan planera dagen tillsammans med dig, lägga till och slutföra uppgifter, flytta dem mellan grupper, kommentera och läsa din inkorg, inom de gränser du sätter.
 
+### Det snabbaste sättet: Inställningar → AI-agenter
+
+Öppna **Inställningar → AI-agenter** och välj **Kopiera meddelandet**. Klistra in meddelandet i chatten med din agent: det berättar för agenten var din rooster finns, hur den loggar in och hur den lär sig rooster, och ber den lista dagens uppgifter när den är ansluten. Du kopierar aldrig någon nyckel: du godkänner inloggningen i webbläsaren, eller skriver in koden som agenten skickar dig på `https://<din rooster>/device`.
+
+På samma sida finns inställningarna för Claude Code, Codex, Claude Desktop och claude.ai och Hermes, och längst ner en MCP-token för agenter som inte kan logga in på något annat sätt.
+
 ### På distans: lägg till roosters adress
 
 I en agent eller app som stöder MCP-servrar på distans lägger du till:
@@ -125,10 +131,12 @@ Resten hittar agenten själv. Webbläsaren öppnar sedan roosters godkännandesi
 
 ### På distans, från en dator utan webbläsare
 
-Agenter loggar vanligtvis in på `https://<din rooster>/mcp` via ett webbläsarfönster på samma dator. På en server, över SSH eller i en container finns inget sådant. Där fungerar två sätt:
+Agenter loggar vanligtvis in på `https://<din rooster>/mcp` via ett webbläsarfönster på samma dator. På en server, över SSH eller i en container finns inget sådant. Där fungerar de här sätten:
 
+- **Med en kod:** agenter som stöder det (till exempel Hermes: `hermes mcp login rooster --flow device`) visar en adress och en kod. Öppna `https://<din rooster>/device` på valfri enhet, skriv in koden och tillåt. En agent som har registrerat sig själv märks **Overifierad app · Har registrerat sig själv**: tillåt den bara om du själv nyss startade den.
+- **Claude Code över SSH:** `claude mcp login rooster` skriver ut en länk. Öppna den på en annan enhet, tillåt, och klistra in adressen du hamnar på i terminalen.
 - **Med roosters kommandoradsverktyg installerat:** `rooster mcp setup --remote --client claude-code` loggar in agenten med en kod som du godkänner på valfri enhet, och skriver ut kommandot som lägger till rooster i Claude Code. Claude Code ber sedan `rooster mcp header` om en färsk nyckel varje gång den ansluter.
-- **Med vilken agent som helst:** skapa en **MCP-token** (se [Personliga åtkomsttoken](#personliga-åtkomsttoken)) och ge den till agenten i ett HTTP-huvud. rooster visar raderna att klistra in för Claude Code och Codex.
+- **Med vilken agent som helst, som sista utväg:** skapa en **MCP-token** (Inställningar → AI-agenter → **Skapa en MCP-token i stället**, eller [Personliga åtkomsttoken](#personliga-åtkomsttoken)) och ge den till agenten i ett HTTP-huvud. rooster visar raderna att klistra in för Claude Code och Codex.
 
 ### Lokalt: `rooster mcp setup`
 
