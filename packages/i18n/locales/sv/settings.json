@@ -572,15 +572,15 @@
     "message": {
       "title": "Klistra in det här meddelandet i chatten med din agent",
       "bodyDevice": "Agenten lägger till rooster och loggar in: du godkänner den i webbläsaren eller med en kod som den skickar till dig.",
-      "bodyToken": "Agenten lägger till rooster och loggar in via webbläsaren. Om det inte går ber den dig om en token, som du skapar längst ned på sidan.",
+      "bodyToken": "Agenten lägger till rooster och loggar in via webbläsaren. Om det inte går ber den dig skapa en token längst ned på sidan och själv lägga in den i agentens konfiguration, aldrig i chatten.",
       "copy": "Kopiera meddelandet",
       "copied": "Kopierat",
       "intro": "Anslut till min uppgiftshanterare rooster på {url}.",
       "addDevice": "Lägg till {mcpUrl} som MCP-server på distans med inloggning via OAuth. Om du inte kan öppna en webbläsare använder du OAuth-flödet för enheter (device flow).",
       "approveDevice": "Om du får en adress och en kod skickar du dem till mig, så godkänner jag koden på {deviceUrl}.",
       "addBrowser": "Lägg till {mcpUrl} som MCP-server på distans med inloggning via OAuth i min webbläsare.",
-      "askToken": "Om du inte kan logga in så ber du mig om en MCP-token och skickar den som bearer-token i huvudet Authorization.",
-      "skill": "Installera roosters skill från {skillUrl}.",
+      "askToken": "Om du inte kan logga in så ber du mig skapa en MCP-token på {tokenUrl} och själv lägga in den i din MCP-klients konfiguration, som huvudet Authorization. Be mig aldrig klistra in token här i chatten.",
+      "skill": "Om {skillUrl} finns installerar du roosters skill därifrån, annars fortsätter du utan den.",
       "confirm": "När du är ansluten visar du mina uppgifter för idag."
     },
     "clients": {

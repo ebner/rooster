@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { DisplayPrefs } from '../../lib/format';
 import { AgentsPage, type AgentsPageProps } from './agents-page';
+import type { CreatedToken } from './connected-apps';
 import { ConsentPage, type ConsentPageProps } from './consent-page';
 import { DevicePage, type DevicePageProps } from './device-page';
 import {
@@ -65,7 +66,7 @@ describe('Settings → AI agents: the message (AC-14.4)', () => {
         `Connect to my rooster task manager at ${origin}.`,
         `1. Add ${origin}/mcp as a remote MCP server that signs in with OAuth. If you can’t open a browser, use the OAuth device flow.`,
         `2. If you get an address and a code, send them to me, and I’ll approve the code at ${origin}/device.`,
-        `3. Install the rooster skill from ${origin}/.well-known/agent-skills/rooster/SKILL.md.`,
+        `3. If ${origin}/.well-known/agent-skills/rooster/SKILL.md is available, install the rooster skill from it; otherwise go on without it.`,
         '4. Once you’re connected, list my tasks for today.',
       ].join('\n'),
     );
@@ -81,13 +82,41 @@ describe('Settings → AI agents: the message (AC-14.4)', () => {
       expect(text).toContain(
         `1. Add ${origin}/mcp as a remote MCP server that signs in with OAuth in my browser.`,
       );
-      expect(text).toContain('2. If you can’t sign in that way, ask me for an MCP token');
+      // The token goes into the client's configuration by the user's hand: a token pasted into
+      // the chat would stay in its transcript.
+      expect(text).toContain(
+        `2. If you can’t sign in that way, ask me to create an MCP token at ${origin}/settings/agents and to add it to your MCP client’s configuration myself, as the Authorization header. Never ask me to paste the token into this chat.`,
+      );
+      expect(text).not.toMatch(/send it|bearer token/i);
       expect(text).not.toContain('/device');
       expect(text).toContain(
-        `3. Install the rooster skill from ${origin}/.well-known/agent-skills/rooster/SKILL.md.`,
+        `3. If ${origin}/.well-known/agent-skills/rooster/SKILL.md is available, install the rooster skill from it; otherwise go on without it.`,
       );
     },
   );
+
+  test('no variant asks for a credential in the chat; the skill is optional in both', () => {
+    for (const deviceGrant of ['all', 'first-party'] as const) {
+      const { unmount } = render(
+        <AgentsPage
+          origin={origin}
+          deviceGrant={deviceGrant}
+          orgs={orgs}
+          prefs={prefs}
+          now={now}
+          onCreateToken={vi.fn()}
+        />,
+      );
+      const text = messageText();
+      expect(text).not.toMatch(/paste (the|your|an?) (MCP )?token (here|to me|into the chat)/i);
+      expect(text).not.toMatch(/send (me )?(the|your|an?) (MCP )?token/i);
+      expect(text).toMatch(
+        /SKILL\.md is available, install the rooster skill from it; otherwise go on/,
+      );
+      expect(screen.getByTestId('agent-message').textContent).not.toMatch(/asks you for a token/);
+      unmount();
+    }
+  });
 
   test('a trailing slash on the origin is dropped', () => {
     renderAgents({ origin: `${origin}/` });
@@ -241,6 +270,48 @@ describe('Settings → AI agents: an MCP token instead', () => {
     const toggle = screen.getByRole('button', { name: /Create an MCP token instead/ });
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(toggle);
+  });
+
+  test('while the token is being made, Cancel, Escape and the toggle keep the panel; the token then shows there', async () => {
+    let resolve: (created: CreatedToken) => void = () => undefined;
+    const onCreateToken = vi.fn(
+      () =>
+        new Promise<CreatedToken>((done) => {
+          resolve = done;
+        }),
+    );
+    renderAgents({ initialOpen: { token: true }, onCreateToken });
+    const form = screen.getByTestId('new-token-form');
+    const name = within(form).getByRole('textbox', { name: /Name/ });
+    fireEvent.change(name, { target: { value: 'Hermes' } });
+    await act(async () => {
+      fireEvent.submit(form);
+    });
+    expect(onCreateToken).toHaveBeenCalledTimes(1);
+    const toggle = screen.getByRole('button', { name: /Create an MCP token instead/ });
+    const cancel = within(form).getByRole('button', { name: 'Cancel' });
+    expect(cancel.hasAttribute('disabled')).toBe(true);
+    fireEvent.click(cancel);
+    fireEvent.keyDown(name, { key: 'Escape' });
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(toggle.hasAttribute('disabled')).toBe(true);
+    expect(screen.getByTestId('new-token-form')).toBe(form);
+
+    if (!mcpGrant) throw new Error('fixture');
+    await act(async () => {
+      resolve({ token: 'rooster_pat_lateAnswer000000000000', grant: mcpGrant });
+    });
+    const reveal = await screen.findByTestId('token-reveal');
+    expect((within(reveal).getByTestId('token-value') as HTMLInputElement).value).toBe(
+      'rooster_pat_lateAnswer000000000000',
+    );
+    expect(toggle.hasAttribute('disabled')).toBe(false);
+    // Done closes it; opening again starts a fresh form, never the old token.
+    fireEvent.click(within(reveal).getByRole('button', { name: 'Done' }));
+    fireEvent.click(toggle);
+    expect(screen.queryByTestId('token-reveal')).toBeNull();
+    expect(screen.getByTestId('new-token-form')).toBeTruthy();
   });
 
   test('Cancel closes the panel and returns focus to its toggle', () => {

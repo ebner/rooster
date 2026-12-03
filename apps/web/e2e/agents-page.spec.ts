@@ -80,9 +80,19 @@ test('AC-14.4 the message carries this instance’s address, copies, and the pag
 
   if (shots) await page.screenshot({ path: `${shots}/agents-desktop-top.png` });
 
-  // The skill the message points to is served where it says.
+  // The skill the message points to is served where it says, by the server (not the SPA's
+  // index.html): Markdown with the skill's front matter.
   const skill = await page.request.get(`${origin}/.well-known/agent-skills/rooster/SKILL.md`);
   expect(skill.status()).toBe(200);
+  expect(skill.headers()['content-type']).toContain('text/markdown');
+  expect(await skill.text()).toMatch(/^---\n(?:.*\n)*?name: rooster\n/);
+  // And so is the MCP endpoint the message names: an MCP answer, not a page.
+  const mcp = await page.request.post(`${origin}/mcp`, {
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+  });
+  expect(mcp.status()).toBe(401);
+  expect(mcp.headers()['www-authenticate']).toContain('resource_metadata=');
 
   await page.getByRole('button', { name: 'Claude Code' }).click();
   await expect(page.getByTestId('agent-client-claude')).toContainText(
@@ -108,7 +118,7 @@ test('AC-14.4 with the device grant closed to third parties the message asks for
   await page.goto('/settings/agents');
   const message = page.getByTestId('agent-message-text');
   await expect(message).toContainText(`signs in with OAuth in my browser`);
-  await expect(message).toContainText('ask me for an MCP token');
+  await expect(message).toContainText('ask me to create an MCP token');
   await expect(message).not.toContainText('/device');
   await page.getByRole('button', { name: 'Hermes' }).click();
   await expect(page.getByTestId('agent-client-hermes')).toContainText('needs an MCP token');
@@ -120,7 +130,7 @@ test('AC-14.4 with the device grant closed to third parties the message asks for
   await page.goto('/settings/agents');
   await expect(page.getByRole('heading', { name: 'AI-agenter' })).toBeAttached();
   await expect(message).toContainText(`Anslut till min uppgiftshanterare rooster på ${origin}.`);
-  await expect(message).toContainText('ber du mig om en MCP-token');
+  await expect(message).toContainText('ber du mig skapa en MCP-token');
   await expectAxeClean(page, 'Inställningar → AI-agenter', 'main');
 });
 

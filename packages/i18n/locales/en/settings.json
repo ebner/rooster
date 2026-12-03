@@ -572,15 +572,15 @@
     "message": {
       "title": "Paste this message into your agent’s chat",
       "bodyDevice": "The agent adds rooster and signs in: you approve it in your browser, or with a code it sends you.",
-      "bodyToken": "The agent adds rooster and signs in through your browser. If it can’t, it asks you for a token, which you create at the bottom of this page.",
+      "bodyToken": "The agent adds rooster and signs in through your browser. If it can’t, it asks you to create a token at the bottom of this page and add it to the agent’s configuration yourself, never to the chat.",
       "copy": "Copy message",
       "copied": "Copied",
       "intro": "Connect to my rooster task manager at {url}.",
       "addDevice": "Add {mcpUrl} as a remote MCP server that signs in with OAuth. If you can’t open a browser, use the OAuth device flow.",
       "approveDevice": "If you get an address and a code, send them to me, and I’ll approve the code at {deviceUrl}.",
       "addBrowser": "Add {mcpUrl} as a remote MCP server that signs in with OAuth in my browser.",
-      "askToken": "If you can’t sign in that way, ask me for an MCP token and send it as a bearer token in the Authorization header.",
-      "skill": "Install the rooster skill from {skillUrl}.",
+      "askToken": "If you can’t sign in that way, ask me to create an MCP token at {tokenUrl} and to add it to your MCP client’s configuration myself, as the Authorization header. Never ask me to paste the token into this chat.",
+      "skill": "If {skillUrl} is available, install the rooster skill from it; otherwise go on without it.",
       "confirm": "Once you’re connected, list my tasks for today."
     },
     "clients": {

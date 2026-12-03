@@ -10,7 +10,21 @@ import { guidePlugin } from './src/features/help/guide-build.ts';
 
 /** The API server started by `pnpm dev` (apps/server); e2e points it at its own server. */
 const apiTarget = process.env.ROOSTER_API_TARGET ?? 'http://localhost:3000';
-const proxied = ['/api', '/healthz', '/readyz', '/ical', '/unsubscribe'];
+/**
+ * Server paths. Besides the API: what Settings → AI agents tells an agent to use (`/mcp`, the
+ * skill and OAuth metadata under `/.well-known`, `/llms.txt`), so dev and e2e answer them as
+ * production does instead of with the SPA's index.html. `/device` is the SPA's own page.
+ */
+const proxied = [
+  '/api',
+  '/healthz',
+  '/readyz',
+  '/ical',
+  '/unsubscribe',
+  '/mcp',
+  '/.well-known',
+  '/llms.txt',
+];
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as {
   version: string;

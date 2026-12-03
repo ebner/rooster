@@ -654,7 +654,9 @@ export function NewTokenForm({
           <Button type="submit" variant="primary" isLoading={pending} isDisabled={blocked}>
             {t('access.apps.create')}
           </Button>
-          <Button onPress={onCancel}>{t('access.cancel')}</Button>
+          <Button onPress={onCancel} isDisabled={pending}>
+            {t('access.cancel')}
+          </Button>
         </div>
       </form>
     </InlinePanel>

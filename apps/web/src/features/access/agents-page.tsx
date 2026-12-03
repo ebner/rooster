@@ -25,6 +25,8 @@ export function agentUrls(origin: string) {
     mcp: `${base}/mcp`,
     device: `${base}/device`,
     skill: `${base}/.well-known/agent-skills/rooster/SKILL.md`,
+    /** This page: where the user makes an MCP token when the agent can't sign in. */
+    agents: `${base}/settings/agents`,
   };
 }
 
@@ -32,7 +34,7 @@ export function agentUrls(origin: string) {
  * The message to paste into an agent's chat (ADR 0080 §3): add the MCP server with OAuth,
  * install the skill, confirm by listing today. With the device grant open to every client
  * the agent may sign in with a code the user approves on `/device`; otherwise it falls back to
- * asking for an MCP token, made at the bottom of the page.
+ * asking the user to make an MCP token at the bottom of the page and configure it themselves.
  */
 export function agentMessage(
   t: TFunction<'settings'>,
@@ -46,7 +48,13 @@ export function agentMessage(
           t('agents.message.addDevice', { mcpUrl: urls.mcp }),
           t('agents.message.approveDevice', { deviceUrl: urls.device }),
         ]
-      : [t('agents.message.addBrowser', { mcpUrl: urls.mcp }), t('agents.message.askToken')];
+      : [
+          t('agents.message.addBrowser', { mcpUrl: urls.mcp }),
+          // The user puts the token into the client's config: never the chat, whose transcript
+          // would keep a reusable credential.
+          t('agents.message.askToken', { tokenUrl: urls.agents }),
+        ];
+  // Optional: an operator can turn discovery off (`ROOSTER_AGENT_DISCOVERY=off`, a 404).
   steps.push(t('agents.message.skill', { skillUrl: urls.skill }), t('agents.message.confirm'));
   return [
     t('agents.message.intro', { url: urls.base }),
@@ -325,6 +333,7 @@ function Disclosure({
   description,
   level = 3,
   open,
+  isDisabled = false,
   onToggle,
   children,
   'data-testid': testId,
@@ -333,6 +342,8 @@ function Disclosure({
   description?: string;
   /** 2 for a page-level block (the token), 3 under a section. */
   level?: 2 | 3;
+  /** The toggle can't be pressed (the panel is busy). */
+  isDisabled?: boolean;
   open: boolean;
   onToggle: () => void;
   children: ReactNode;
@@ -346,9 +357,10 @@ function Disclosure({
         <AriaButton
           aria-expanded={open}
           aria-controls={panelId}
+          isDisabled={isDisabled}
           onPress={onToggle}
           className={cn(
-            'group/toggle flex min-h-hit-touch w-full cursor-default items-center gap-2 rounded-sm py-2 text-start text-text',
+            'group/toggle flex min-h-hit-touch w-full cursor-default items-center disabled:cursor-not-allowed gap-2 rounded-sm py-2 text-start text-text',
             '-outline-offset-2 outline-none focus-ring:outline-2 focus-ring:outline-border-focus',
           )}
           {...(testId ? { 'data-testid': testId } : {})}
@@ -397,8 +409,14 @@ function TokenDisclosure({
   const { t } = useTranslation('settings');
   const [open, setOpen] = useState(initialOpen);
   const [created, setCreated] = useState<CreatedToken | null>(null);
+  // While the token is being made the panel stays open (Cancel, Escape and the toggle do
+  // nothing): the answer carries the only copy of the secret, so it must land in the panel
+  // that asked for it, not in a later, reopened one.
+  const [creating, setCreating] = useState(false);
+  const creatingRef = useRef(false);
   const toggleRef = useRef<HTMLDivElement>(null);
   const close = () => {
+    if (creatingRef.current) return;
     setOpen(false);
     setCreated(null);
     // Back to the toggle, so the keyboard doesn't fall to the top of the page.
@@ -412,6 +430,7 @@ function TokenDisclosure({
           description={t('agents.token.body')}
           level={2}
           open={open}
+          isDisabled={creating}
           onToggle={() => (open ? close() : setOpen(true))}
           data-testid="agent-token-toggle"
         >
@@ -426,7 +445,16 @@ function TokenDisclosure({
                 initialAudience="mcp"
                 audienceChoice={false}
                 onCancel={close}
-                onCreate={async (input) => setCreated(await onCreateToken(input))}
+                onCreate={async (input) => {
+                  creatingRef.current = true;
+                  setCreating(true);
+                  try {
+                    setCreated(await onCreateToken(input));
+                  } finally {
+                    creatingRef.current = false;
+                    setCreating(false);
+                  }
+                }}
               />
             )}
           </div>
