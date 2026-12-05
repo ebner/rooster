@@ -94,7 +94,7 @@ Entries marked *(planned)* do not exist yet. Create them in the phase that intro
     - ADRs 0006 and 0008 have the details.
   - `src/styles/theme.css`: token → Tailwind mapping.
   - `e2e/`: Playwright tests.
-    - The config starts the mock IdP, the server (with a fresh temp data dir) and Vite.
+    - The config starts the mock IdP, the server (with a fresh temp data dir) and `vite preview` of a production build (`dist-e2e`, built with `VITE_E2E=1`: kitchen sink in, service worker off; ADR 0081), not the dev server. Workers are half the idle cores (2–16; `ROOSTER_E2E_WORKERS` overrides). Production builds have no StrictMode double effects: a menu action that moves focus runs through `afterMenuCloses` (`ui/menu.tsx`).
     - PWA specs (`*.pwa.spec.ts`, project `pwa`) run against the production build: the config runs `vite build` and starts a second server on :3182 serving `apps/web/dist` (`ROOSTER_WEB_DIR`). `*.pwa-last.spec.ts` (project `pwa-update`, AC-4.7) rewrites `dist/sw.js` and runs after them.
     - Agents running Playwright in parallel serialise on a lock: `flock /tmp/rooster-e2e.lock pnpm --filter @rooster/web exec playwright test …` (the suites share ports).
     - Phone specs (`*.mobile.spec.ts`) run in the `mobile` (iPhone 15, WebKit) and `mobile-android` (Pixel 8) projects; `e2e/support/touch.ts` has `swipe`, `longPress` and `showKeyboard` (visualViewport emulation). Reload with `reload(page)` from `support/test.ts`, never `page.reload()`: WebKit sometimes reports "Frame load interrupted".
@@ -260,7 +260,7 @@ This file is the entry point for every agent and must describe the repository **
 Keep the file concise. Put details in `docs/spec/` or `docs/adr/` and link to them. A PR that changes any of the above without updating `AGENTS.md` is not done.
 
 ## Status
-- **Current phase:** none scheduled; see 09 §Backlog.
+- **Current phase:** Phase 15, tests that a busy machine can't fail (scheduled 2026-12-05, not started; 09 §Phase 15, ADR 0081 part 2: scaled timeouts, no fixed sleeps, visible retries, gates on work instead of time, load in the release log).
 - **Last completed phase:** Phase 14, agents sign in without tokens (2026-12-03; released in 1.15.0):
   - DCR on and the device grant open to any client by default, DCR clients included, with caps, a 24 h expiry and the `dcr-cleanup` job; Settings → AI agents with the paste-in message; "Registered itself" on `/device` and consent (ADR 0080);
   - reviews: the server agent found and closed a DCR `jwks_uri` SSRF; Codex structured, focused and a re-check: 13 findings fixed with tests, 1 refuted, accepted points in `docs/security/security-review.md` §Phase 14;

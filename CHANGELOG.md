@@ -6,7 +6,12 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+- **The browser tests run against a production build** (`vite preview` of a `VITE_E2E=1` bundle), with workers sized to the free CPU (ADR 0081). They found the two production-only bugs below; the timing budgets now measure what users run.
+
 ### Fixed
+- **"Add group" from the list's ⋯ menu** left the focus on the ⋯ button instead of in the new group's name (production builds only: React's dev mode focused it a second time). Menu commands now run after the menu has closed.
+- **On iPhones, a swipe past the last organisation** in the phone header could open the organisation sheet. A press right after a swipe is never a tap now.
 - **An agent that signs in with a code but names no scope** (Hermes by default) could only be given read access: the device flow fell back to `tasks:read` as its ceiling, and the approval page can only narrow. A self-registered agent's request now has every app capability as its ceiling (never `admin`; a client with a metadata document still gets `tasks:read`), and `/device` and the consent page start at read only, so the user ticks what it may do (amends ADR 0066 §4 for the device flow; ADR 0080). The Hermes setup on Settings → AI agents also names the usual scopes.
 - **Connected apps** showed a self-registered agent's redirect host (`127.0.0.1`) as if it were its domain. It now reads "Registered itself", and a loopback host is never shown, since it says nothing about where the agent runs.
 - **OAuth apps in Connected apps** carried no "MCP" or "API" badge. A grant now reports the one resource its consents and live (unexpired) tokens are bound to.

@@ -99,6 +99,12 @@ export default defineConfig({
       proxied.map((path) => [path, { target: apiTarget, changeOrigin: false }]),
     ),
   },
+  // e2e serves a prebuilt bundle with `vite preview` (ADR 0081): the same proxy as dev.
+  preview: {
+    proxy: Object.fromEntries(
+      proxied.map((path) => [path, { target: apiTarget, changeOrigin: false }]),
+    ),
+  },
   build: {
     target: 'es2023',
     sourcemap: 'hidden',

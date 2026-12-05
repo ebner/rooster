@@ -87,6 +87,9 @@ let entering: { orgId: string; from: 1 | -1 } | null = null;
  * the sheet (and Mod+1…9). With two orgs or more, All organisations is the first stop of the
  * swipe order (ADR 0073 A7).
  */
+/** How long after a swipe or slide a press still belongs to it. */
+const gesturePressGuardMs = 500;
+
 export function OrgSwitcher({
   org,
   orgs,
@@ -103,6 +106,13 @@ export function OrgSwitcher({
   const gesture = useRef<Gesture | null>(null);
   /** The press that ended a gesture must not also open the sheet. */
   const consumed = useRef(false);
+  /**
+   * Until when a press is a gesture's own (ms, `performance.now()`). The flag above alone lost
+   * a race in production builds on WebKit: a swipe past the last org opened the sheet (found
+   * when e2e moved off the dev server, ADR 0081). A press this soon after a swipe or a slide
+   * is never a tap.
+   */
+  const pressBlockedUntil = useRef(0);
   const live = useRef({ onSwitch, onSwitchAll, slide });
   live.current = { onSwitch, onSwitchAll, slide };
 
@@ -214,6 +224,9 @@ export function OrgSwitcher({
     if (!g || g.pointerId !== event.pointerId) return;
     const phase = g.phase;
     stop(g);
+    if (phase === 'sliding' || phase === 'swiping') {
+      pressBlockedUntil.current = performance.now() + gesturePressGuardMs;
+    }
     if (phase === 'sliding') {
       live.current.slide?.end(cancelled ? null : orgOptionAt(event.clientX, event.clientY));
       return;
@@ -277,7 +290,7 @@ export function OrgSwitcher({
       <AriaButton
         ref={buttonRef}
         onPress={() => {
-          if (consumed.current) {
+          if (consumed.current || performance.now() < pressBlockedUntil.current) {
             consumed.current = false;
             return;
           }

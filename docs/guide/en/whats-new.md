@@ -4,6 +4,7 @@ What changed for you in each version of rooster, newest first. After an update, 
 
 ## Unreleased
 
+- **Adding a group from the list's ⋯ menu puts you in its name again,** and on iPhones a swipe past the last organisation no longer opens the organisation list.
 - **Agents that sign in with a code get the access you choose.** When an agent such as Hermes doesn't say what it needs, the approval page now offers everything an app may do, starting at read only, so you tick the rest. Before, it could only get read access. In Connected apps, an agent that registered itself now says so instead of showing `127.0.0.1`, and AI agents show the **MCP** badge.
 
 ## 1.15.0

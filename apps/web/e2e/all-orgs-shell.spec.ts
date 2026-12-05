@@ -119,6 +119,8 @@ test('ADR 0073 A the All organisations links go to /all and show as the current 
   await allLink(page, /^Next 7 days/).click();
   await expect(page).toHaveURL(/\/all\/week$/);
   await expect(allLink(page, /^Next 7 days/)).toHaveAttribute('aria-current', 'page');
+  // From three orgs on, only the URL's org starts open (ADR 0076), and /all names none.
+  await region(page, 'Personal').getByRole('button', { name: 'Personal', exact: true }).click();
   await expect(
     region(page, 'Personal').getByRole('link', { name: /^Next 7 days/ }),
   ).not.toHaveAttribute('aria-current', 'page');

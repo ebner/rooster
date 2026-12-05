@@ -18,7 +18,14 @@ import { persistShowCompleted, useListStore } from '../../state/list-store';
 import { useSyncStore } from '../../state/sync-store';
 import { buttonVariants, iconStrokeWidth } from '../../ui/button';
 import { IconButton } from '../../ui/icon-button';
-import { Menu, MenuItem, MenuPopover, MenuSeparator, MenuTrigger } from '../../ui/menu';
+import {
+  afterMenuCloses,
+  Menu,
+  MenuItem,
+  MenuPopover,
+  MenuSeparator,
+  MenuTrigger,
+} from '../../ui/menu';
 import { Tooltip } from '../../ui/tooltip';
 import { runShortcut, useKeymapHandlers } from '../../use-keymap';
 
@@ -205,7 +212,7 @@ export function ListMenuItems({ orgId, view, mobile = false }: ListMenuItemsProp
               onAction={() => {
                 if (format) download(exportUrl(orgId, format));
                 else if (id === 'print') printList();
-                else if (command) runShortcut(command);
+                else if (command) afterMenuCloses(() => runShortcut(command));
               }}
             >
               {labels[id]}

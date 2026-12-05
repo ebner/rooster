@@ -4,6 +4,7 @@ Vad som har ändrats för dig i varje version av rooster, med den senaste först
 
 ## Unreleased
 
+- **När du lägger till en grupp från listans ⋯-meny hamnar du i gruppens namn igen,** och på iPhone öppnar en svepning förbi den sista organisationen inte längre organisationslistan.
 - **Agenter som loggar in med en kod får den åtkomst du väljer.** När en agent som Hermes inte säger vad den behöver erbjuder godkännandesidan nu allt en app kan få göra, med bara läsning ikryssat, så kryssar du i resten. Tidigare kunde den bara få läsåtkomst. Under Anslutna appar står det nu att en agent har registrerat sig själv i stället för `127.0.0.1`, och AI-agenter visar märket **MCP**.
 
 ## 1.15.0

@@ -424,6 +424,24 @@ Requested 2026-12-01: connecting an agent to `/mcp` today usually means creating
 5. Security review (Codex, structured and focused) before it counts as done; changing these defaults is security-relevant.
 
 
+## Phase 15: Tests that a busy machine can't fail
+
+Scheduled 2026-12-05 (ADR 0081). Part 1 (the browser suite on a production build, workers sized to free CPU) shipped with 1.15.1. This phase is part 2: the suite and the release must pass or fail on behaviour, whatever else the build host is doing.
+
+**WP 15.1 Browser waits.** A slowness factor from a short CPU benchmark at the start (1 on a quiet machine, capped at 4) multiplies the expectation and test timeouts. Every `waitForTimeout` becomes a wait for a condition; a lint rule refuses new ones in `e2e/`. `scripts/docs/screenshots.sh` moves to the preview build too.
+
+**WP 15.2 Retries made visible.** Browser tests get one retry in `pnpm release` and CI. The release summary lists each test that passed only on retry, with the load at the time; `pnpm release` fails if the same test was flaky in the previous release too (kept in a small file under `docs/`), unless it's quarantined with an issue.
+
+**WP 15.3 Gate on work.** New gating checks: React commits and rows rendered per keypress with 500 and 2,000 tasks (the React Profiler API in the e2e bundle), and SQL statements per request for the operations the server budgets cover (a counting wrapper on the test database). The wall-clock budgets stay, reported in the release log; they gate as a ratio within the run (500 tasks against 10) in the browser and as CPU time (`process.cpuUsage`) on the server.
+
+**WP 15.4 Release script.** `scripts/release.sh` samples the load during the pipeline and prints it with each failure; before the browser stage it waits (with a visible message and a limit) while the load is far above the free cores.
+
+**Acceptance criteria.**
+- **AC-15.1** With a synthetic load of twice the cores running (`stress-ng` or a busy loop), `pnpm run ci e2e e2e-perf` passes on an unchanged tree.
+- **AC-15.2** A planted regression fails its gate under the same load: a keypress that re-renders every row, and a re-parent that runs a query per child.
+- **AC-15.3** A planted flaky test passes on retry, is listed with the load in the release summary, and fails `pnpm release --check` on its second flaky release.
+- **AC-15.4** No `waitForTimeout` remains in `apps/web/e2e`, and lint refuses a new one.
+
 ## Backlog
 
 Work that is specified but not scheduled into a phase. Pick an item up by moving it into a phase (or a minor release after v1.0) and renumbering its WP and AC IDs.

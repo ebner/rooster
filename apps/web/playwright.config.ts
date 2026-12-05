@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, loadavg, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 import { e2eEnv } from './e2e/support/env';
@@ -7,8 +7,10 @@ import { RESPONSE_CONTRACT_SERVERS_ENV } from './e2e/support/response-contract';
 
 /**
  * e2e runs the whole stack: the mock IdP (scripts/dev-idp.mjs), the API server on a
- * fresh data directory, and Vite proxying /api to it. The browser only talks to Vite,
- * so Vite's origin is ROOSTER_BASE_URL (cookies, OAuth callback, CSRF origin).
+ * fresh data directory, and `vite preview` serving a prebuilt bundle and proxying /api to it.
+ * The browser only talks to that origin, so it is ROOSTER_BASE_URL (cookies, OAuth callback,
+ * CSRF origin). A build, not the dev server (ADR 0081): the dev server compiles on demand,
+ * which on a busy machine turned waits into timeouts, worst for the first wave of workers.
  */
 const webPort = 5181;
 const baseURL = `http://localhost:${webPort}`;
@@ -18,6 +20,16 @@ const { apiPort, idpIssuer, idpPort } = e2eEnv;
 // so a local run in another zone can't hide (or invent) a date bug.
 const timezone = 'UTC';
 process.env.TZ = timezone;
+
+/**
+ * Workers sized to the CPU that is free when the run starts (ADR 0081): half the idle cores,
+ * 2 to 16. A fixed 16 on a machine others are using starves every browser at once.
+ * ROOSTER_E2E_WORKERS overrides it. Workers re-evaluate this file, so the first value sticks.
+ */
+process.env.ROOSTER_E2E_WORKERS ??= String(
+  Math.min(16, Math.max(2, Math.floor((availableParallelism() - (loadavg()[0] ?? 0)) / 2))),
+);
+const workers = Number(process.env.ROOSTER_E2E_WORKERS);
 
 // Workers re-evaluate this file; the env var keeps one data directory per run.
 process.env.ROOSTER_E2E_DATA_DIR ??= mkdtempSync(join(tmpdir(), 'rooster-e2e-'));
@@ -92,6 +104,7 @@ export default defineConfig({
   testDir: 'e2e',
   globalTeardown: ['./e2e/support/response-contract.ts', './e2e/support/teardown.ts'],
   fullyParallel: true,
+  workers,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
@@ -166,12 +179,14 @@ export default defineConfig({
       timeout: 240_000,
     },
     {
-      command: `pnpm exec vite --port ${webPort} --strictPort`,
+      // The e2e build (ADR 0081): production code with the kitchen sink and without a service
+      // worker, as the dev server had, in its own directory (the `pwa` server owns `dist`).
+      command: `pnpm exec vite build --outDir dist-e2e --emptyOutDir --logLevel warn && pnpm exec vite preview --outDir dist-e2e --port ${webPort} --strictPort`,
       url: baseURL,
-      env: { ROOSTER_API_TARGET: `http://localhost:${apiPort}` },
-      // Not reused: a dev Vite on this port would proxy to the wrong API server.
+      env: { ROOSTER_API_TARGET: `http://localhost:${apiPort}`, VITE_E2E: '1' },
+      // Not reused: another server on this port would proxy to the wrong API server.
       reuseExistingServer: false,
-      timeout: 60_000,
+      timeout: 240_000,
     },
   ],
 });

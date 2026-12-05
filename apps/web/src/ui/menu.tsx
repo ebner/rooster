@@ -129,3 +129,14 @@ export function MenuGroup({ title, children }: MenuGroupProps) {
     </MenuSection>
   );
 }
+
+/**
+ * Runs a menu item's action once the menu has closed. React Aria's menu is modal: it keeps
+ * focus inside while open and, as it closes, hands focus back to its trigger in an animation
+ * frame. An action that moves focus (a new group's name in edit) must run after that, or focus
+ * ends on the trigger. Dev builds hid this: StrictMode's second effect focused again (found when
+ * e2e moved off the dev server, ADR 0081).
+ */
+export function afterMenuCloses(action: () => void): void {
+  setTimeout(() => requestAnimationFrame(action), 0);
+}
