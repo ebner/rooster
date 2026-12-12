@@ -117,8 +117,10 @@ overrides:
   '@ai-sdk/provider-utils@>=4.0.0-beta.10 <4.0.33': 4.0.65   # Scalar agent chat; GHSA-866g-f22w-33x8
   'fast-uri@>=3.0.0 <3.1.9': 3.1.9                 # workbox-build (build only)
   'serialize-javascript@<7.1.3': 7.1.4             # workbox-build (build only)
-  'glob@>=9.0.0 <=14.0.1': 14.0.4                  # workbox-build (build only)
-  'minimatch@>=7.0.0 <11.0.1': 11.0.5              # workbox-build (build only)
+  'glob@>=9.0.0 <=14.0.5': 14.0.6                  # workbox-build (build only); GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g
+  'minimatch@>=7.0.0 <=11.0.9': 11.0.10            # workbox-build (build only); GHSA-3924-r96c-gp9w
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.2              # @modelcontextprotocol/client (tests only); GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f
+  'terser@>=5.0.0 <5.51.3': 5.51.4                 # vite-plugin-pwa / workbox-build (build only); GHSA-6jpm-p5cq-9q44
   '@esbuild-kit/core-utils>esbuild': 0.25.12        # drizzle-kit's loader (dev only); GHSA-67mh-4wv8-2f99
 
 minimumReleaseAgeExclude:

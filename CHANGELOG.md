@@ -6,6 +6,10 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Security
+- **Node.js 24.24.0 in the image** (was 24.14.0): the image's base moves from `gcr.io/distroless/nodejs24-debian12` to `nodejs24-debian13`, because the Debian 12 image stopped receiving Node updates at 24.14.0. That brings the Node security releases 24.14.1, 24.17.0, 24.18.1, 24.22.1, 24.22.3 and 24.24.0. The build stages move to `node:24-trixie-slim` to match. No configuration change; the data volume is unchanged.
+- **Build and test tooling:** `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f; Windows command injection, tests only), `glob` 14.0.6 (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g), `minimatch` 11.0.10 (GHSA-3924-r96c-gp9w) and `terser` 5.51.4 (GHSA-6jpm-p5cq-9q44), all build only. None of them is in the image or the CLI binaries.
+
 ## [1.15.1] - 2026-12-05
 
 ### Changed

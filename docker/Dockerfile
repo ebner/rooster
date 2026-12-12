@@ -2,7 +2,8 @@
 # rooster: single-container image (see docs/spec/08-operations.md §1)
 
 # Base images are pinned by digest (Dependabot bumps them; ADR 0017).
-FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS base
+# Debian 13 for both: distroless's nodejs24-debian12 stopped at Node 24.14.0 (1.15.2).
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS base
 ENV PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -55,7 +56,7 @@ RUN mkdir -p /out /out-data \
  && find /out/public -name '*.map' -type f -delete
 
 # ---- runtime ----
-FROM gcr.io/distroless/nodejs24-debian12:nonroot@sha256:14d42e2511532589a7c7e01a753667a74fcc96266e137e8125006b87b0c32d0a AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
 ARG ROOSTER_VERSION=1.15.1
 ARG ROOSTER_GIT_SHA=dev
 LABEL org.opencontainers.image.title="rooster" \

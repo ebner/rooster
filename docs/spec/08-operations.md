@@ -5,9 +5,9 @@ Goal: **one container, one volume, one env file.** Nothing has to be run by hand
 ## 1. Image
 
 - **Multi-stage build** (`docker/Dockerfile`):
-  1. `node:24-bookworm-slim` as `deps`: `corepack enable`, then `pnpm fetch` using the lockfile.
+  1. `node:24-trixie-slim` as `deps` (Debian 13 since 1.15.2): `corepack enable`, then `pnpm fetch` using the lockfile.
   2. `build`: `pnpm install --offline --frozen-lockfile`, then `pnpm -r build` (web via Vite, server via tsdown), then `pnpm deploy --filter @rooster/server --prod /out`. better-sqlite3 and sharp are compiled or fetched for linux and glibc here.
-  3. `runtime`: `gcr.io/distroless/nodejs24-debian12:nonroot` (UID 65532). The stage copies `/out` and the web build (`/out/public`).
+  3. `runtime`: `gcr.io/distroless/nodejs24-debian13:nonroot` (UID 65532; Debian 13 since 1.15.2: the `debian12` image stopped receiving Node updates at 24.14.0). The stage copies `/out` and the web build (`/out/public`).
 - `ENV NODE_ENV=production ROOSTER_DATA_DIR=/data PORT=3000`
 - `VOLUME /data`, `EXPOSE 3000`
 - `HEALTHCHECK CMD ["/nodejs/bin/node", "dist/healthcheck.js"]`, which calls `GET /readyz` with a 3 s timeout.
