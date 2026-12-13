@@ -46,8 +46,8 @@ Push works per device: turn it on separately on each phone and computer where yo
 
 Email is available only when your server administrator has set it up. Without it, the email column doesn't appear.
 
-- **Notification emails** go out **Immediately**, or collected into one email **Every 15 minutes** (the default). Change this under **Timing**.
-- **Daily digest:** one email a day with what's due today, what's overdue and what's new in your Inbox.
+- **Notification emails** go out **Immediately**, or collected into one email **Every 15 minutes** (the default). Change this under **Timing**. If you're in more than one organisation, each email names the organisation, and a collected email lists each organisation's notifications under its name, in your sidebar's order.
+- **Daily digest:** one email a day with what's due today, what's overdue and what's new in your Inbox. Within each part, one organisation's tasks come together, in your sidebar's order.
 - Every email has an unsubscribe link for its kind of email. It asks you to confirm before it unsubscribes, and you can turn the emails back on in Settings → Notifications.
 
 ## Choose what you get

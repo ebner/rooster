@@ -31,6 +31,7 @@ import {
 import { loadDeliverable, toDeliverable } from '../services/deliverable.ts';
 import { requireAdminAccess, requireBrowserSession } from '../services/grant-access.ts';
 import { claimJobRun, dueSlot, jobScope, lastUserRun } from '../services/job-runs.ts';
+import { listMemberships } from '../services/org-access.ts';
 import {
   loadRecipient,
   prefEnabled,
@@ -38,14 +39,23 @@ import {
   recipientsWithPref,
   setPref,
 } from '../services/pref-store.ts';
-import { type DescribedNotification, describeNotification } from './describe.ts';
+import {
+  type DeliverableNotification,
+  type DescribedNotification,
+  describeNotification,
+} from './describe.ts';
 import { instantDate, longDate, mailT } from './i18n.ts';
 import { mailLogo } from './logo.ts';
 import { renderMail } from './render.ts';
 import { DigestEmail, type DigestSection } from './templates/digest.tsx';
 import { InviteEmail } from './templates/invite.tsx';
 import { type ListItem, logoCid, type UnsubscribeLink } from './templates/layout.tsx';
-import { BatchEmail, NotificationEmail } from './templates/notifications.tsx';
+import {
+  BatchEmail,
+  type BatchGroup,
+  type BatchItem,
+  NotificationEmail,
+} from './templates/notifications.tsx';
 import { ReminderEmail } from './templates/reminder.tsx';
 import { TestEmail } from './templates/test.tsx';
 import { type InlineImage, type MailTransport, SmtpSendError } from './transport.ts';
@@ -312,12 +322,16 @@ export class MailService {
         .set({ emailedAt: now })
         .where(and(eq(notification.id, id), emailPending))
         .run().changes;
-      return pending === 1 ? found : null;
+      return pending === 1 ? { ...found, orgs: orgOrder(tx, found.recipient.id) } : null;
     });
     if (claimed === null) return;
     const { recipient } = claimed;
     const t = mailT(recipient.locale);
-    const item = describeNotification(claimed.notification, recipient, t, now);
+    const item = withOrg(
+      describeNotification(claimed.notification, recipient, t, now),
+      claimed.notification,
+      claimed.orgs,
+    );
     try {
       if (claimed.notification.type === 'reminder') {
         await this.send({
@@ -406,16 +420,12 @@ export class MailService {
           ),
         )
         .run();
-      return { recipient, rows };
+      return { recipient, rows, orgs: orgOrder(tx, userId) };
     });
     if (batch === null) return false;
-    const { recipient, rows } = batch;
+    const { recipient, rows, orgs } = batch;
     const t = mailT(recipient.locale);
-    const items = rows.map((n) => ({
-      ...describeNotification(n, recipient, t, now),
-      key: n.id,
-      type: n.type,
-    }));
+    const items = rows.map((n) => withOrg(describeNotification(n, recipient, t, now), n, orgs));
     const first = rows[0];
     if (first === undefined) return false;
     const categories = rows.flatMap((r) => unsubscribable(r.type));
@@ -430,12 +440,22 @@ export class MailService {
           ...unsubscribeHeader(userId, first.type),
         });
       } else {
+        const grouped = groupByOrg(
+          rows.map((n, i) => ({ n, item: items[i] as DescribedNotification })),
+          orgs,
+          (n, item): BatchItem => ({ ...item, key: n.id, url: this.url(item.path) }),
+        );
+        const single = grouped.length === 1 ? rows[0] : undefined;
         await this.send({
           to: recipient.email,
           subject: t('batch.subject', { count: items.length }),
           element: BatchEmail({
             ...frame,
-            items: items.map((i) => ({ ...i, url: this.url(i.path) })),
+            heading:
+              single !== undefined && orgs.several
+                ? t('batch.headingIn', { org: single.orgName })
+                : t('batch.heading'),
+            groups: grouped,
             inboxUrl: this.url('/inbox'),
           }),
           ...unsubscribeHeader(userId, first.type),
@@ -559,11 +579,15 @@ export class MailService {
             },
           ];
     const org = todayOrg(tx, recipient.id, today);
+    // Urgency first (FR-NOT-3); within a section one org's tasks sit together, in sidebar order.
+    const order = orgOrder(tx, recipient.id);
+    const byOrg = (tasks: AssignedTask[]) =>
+      [...tasks].sort((a, b) => rankOf(order, a.orgId) - rankOf(order, b.orgId));
     return {
       sections: [
-        ...section('overdue', overdue),
-        ...section('dueToday', dueToday),
-        ...section('inbox', inbox),
+        ...section('overdue', byOrg(overdue)),
+        ...section('dueToday', byOrg(dueToday)),
+        ...section('inbox', byOrg(inbox)),
       ],
       todayPath: org === null ? '/' : `/o/${org.slug}/today`,
     };
@@ -665,4 +689,56 @@ function unsubscribeHeader(
 ): { unsubscribe?: { userId: string; category: UnsubscribeCategory } } {
   const [category] = unsubscribable(type);
   return category === undefined ? {} : { unsubscribe: { userId, category } };
+}
+
+/** The recipient's orgs in sidebar order: each one's place, and whether there are several. */
+interface OrgOrder {
+  rank: ReadonlyMap<string, number>;
+  several: boolean;
+}
+
+function orgOrder(tx: Tx, userId: string): OrgOrder {
+  const ids = listMemberships(tx, userId).map((m) => m.org.id);
+  return { rank: new Map(ids.map((id, i) => [id, i])), several: ids.length > 1 };
+}
+
+/** An org the recipient has since left sorts last. */
+function rankOf(order: OrgOrder, orgId: string): number {
+  return order.rank.get(orgId) ?? Number.MAX_SAFE_INTEGER;
+}
+
+/**
+ * Names the task's org next to the event when the recipient is in several orgs. Not for
+ * notifications without a task (an accepted invite names its org already; a device
+ * connection belongs to no org that matters).
+ */
+function withOrg(
+  item: DescribedNotification,
+  n: DeliverableNotification,
+  order: OrgOrder,
+): DescribedNotification {
+  return order.several && n.taskId !== null ? { ...item, org: n.orgName } : item;
+}
+
+/**
+ * A batch's notifications by org, newest first within each: one group per org in sidebar
+ * order with the org as its header, or a single group without one when they share an org.
+ */
+function groupByOrg(
+  entries: readonly { n: DeliverableNotification; item: DescribedNotification }[],
+  order: OrgOrder,
+  toItem: (n: DeliverableNotification, item: DescribedNotification) => BatchItem,
+): BatchGroup[] {
+  const byOrg = new Map<string, { name: string; items: BatchItem[] }>();
+  for (const { n, item } of [...entries].reverse()) {
+    const group = byOrg.get(n.orgId) ?? { name: n.orgName, items: [] };
+    group.items.push(toItem(n, item));
+    byOrg.set(n.orgId, group);
+  }
+  const ids = [...byOrg.keys()].sort((a, b) => rankOf(order, a) - rankOf(order, b));
+  const several = ids.length > 1;
+  return ids.map((id) => {
+    const group = byOrg.get(id) as { name: string; items: BatchItem[] };
+    return { key: id, org: several ? group.name : null, items: group.items };
+  });
 }

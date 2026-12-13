@@ -14,6 +14,7 @@ import type { MailT } from './i18n.ts';
 export interface DeliverableNotification {
   id: string;
   type: NotificationType;
+  orgId: string;
   orgName: string;
   orgSlug: string;
   taskId: string | null;
@@ -43,6 +44,8 @@ export interface DescribedNotification {
   path: string;
   /** The button's label when it is not "Open task" or "Open inbox". */
   action?: string;
+  /** The task's org, shown next to the event when the recipient is in several orgs. */
+  org?: string;
 }
 
 /** Where Connected apps lives in the web app (Settings → Security, 11 §3.2). */

@@ -22,6 +22,7 @@ export function toDeliverable(
   return {
     id: row.id,
     type: row.type as NotificationType,
+    orgId: row.orgId,
     orgName: org.name,
     orgSlug: org.slug,
     taskId: row.taskId,

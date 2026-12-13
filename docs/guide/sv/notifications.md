@@ -46,8 +46,8 @@ Under **Dina enheter** ser du alla enheter med push påslaget och när något se
 
 E-post finns bara om serverns administratör har konfigurerat det. Annars visas ingen e-postkolumn.
 
-- **Aviseringar via e-post** skickas **Direkt**, eller samlas i ett e-postmeddelande **Var 15:e minut** (standard). Det ändrar du under **Tider**.
-- **Daglig sammanfattning:** ett e-postmeddelande om dagen med det som förfaller idag, det som är försenat och det som är nytt i inkorgen.
+- **Aviseringar via e-post** skickas **Direkt**, eller samlas i ett e-postmeddelande **Var 15:e minut** (standard). Det ändrar du under **Tider**. Är du med i fler än en organisation står organisationen i varje e-postmeddelande, och ett samlat meddelande listar varje organisations aviseringar under dess namn, i samma ordning som i sidofältet.
+- **Daglig sammanfattning:** ett e-postmeddelande om dagen med det som förfaller idag, det som är försenat och det som är nytt i inkorgen. Inom varje del kommer en organisations uppgifter i följd, i samma ordning som i sidofältet.
 - Varje e-postmeddelande har en länk för att avsluta just den sortens utskick. Du får bekräfta innan prenumerationen avslutas, och du kan slå på utskicken igen i Inställningar → Aviseringar.
 
 ## Välj vad du får

@@ -123,7 +123,7 @@ Requirements are numbered `FR-<AREA>-<n>`. **P** is the phase that delivers each
 |---|---|---|
 | FR-NOT-1 | The **in-app inbox** (bell icon) shows notifications for: assigned to me, comment on a followed task, @mentioned, a task I created was completed by someone else, a due date on my task changed by someone else, and an invite accepted. Notifications can be marked read or unread individually or all at once, and clicking one opens the task. | 6 |
 | FR-NOT-2 | **Web Push** is opt-in per device (the permission is requested only from a user gesture in Settings → Notifications). It sends the same events plus an optional **due reminder** at a user-chosen time (default 08:00 local) listing today's tasks. | 7 |
-| FR-NOT-3 | **Email** is available when SMTP is configured. It covers invites, notifications as immediate or a 15-minute batch, and an optional **daily digest** (due today, overdue, new in Inbox). Every email has an unsubscribe link per category. | 7 |
+| FR-NOT-3 | **Email** is available when SMTP is configured. It covers invites, notifications as immediate or a 15-minute batch, and an optional **daily digest** (due today, overdue, new in Inbox). For someone in several orgs (1.15.3): notification emails name the task's org, a batch over several orgs groups its items under each org's name in sidebar order (newest first within), and the digest keeps its urgency sections, each sorted by org in sidebar order. Every email has an unsubscribe link per category. | 7 |
 | FR-NOT-4 | A per-user preference matrix (event × channel) controls notifications. Users never receive notifications for their own actions. | 6/7 |
 
 ## FR-REM: Task reminders

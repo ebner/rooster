@@ -6,6 +6,9 @@ All notable changes to rooster are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Changed
+- **Notification emails for people in several organisations.** An email about a task names the task's organisation next to the event. A batched email over several organisations groups its notifications under each organisation's name, in the recipient's sidebar order and newest first within each; a batch from one organisation names it in the heading instead. The daily digest keeps its sections (Overdue, Due today, New in your Inbox) and lists each section's tasks by organisation in sidebar order. Someone in a single organisation gets the emails as before.
+
 ## [1.15.2] - 2026-12-12
 
 ### Security

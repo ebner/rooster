@@ -529,6 +529,72 @@ describe('notification emails (FR-NOT-3)', () => {
     expect(mail.sent[0]?.subject).toBe('Ann Andersson assigned a task to you: Retry me');
   });
 
+  /** The recipient's orgs as their sidebar lists them. */
+  const orgNames = async (c: Caller) =>
+    (await c.ok<{ orgs: { id: string; name: string }[] }>('GET', '/api/v1/me')).orgs;
+
+  it('a batch over several orgs comes in one group per org, in sidebar order, newest first', async () => {
+    const { app, mail, a, b, org, time, db } = await mailPair();
+    const beta = await sharedOrg(a, [b], 'Beta');
+    db.orm.delete(notification).run();
+    mail.clear();
+    await createTask(a, { title: 'Acme first', assigneeId: b.userId }, org.id);
+    time.advance(MIN);
+    await createTask(a, { title: 'Beta only', assigneeId: b.userId }, beta.id);
+    time.advance(MIN);
+    await createTask(a, { title: 'Acme second', assigneeId: b.userId }, org.id);
+    time.advance(16 * MIN);
+    expect(await app.services.mail.runBatches()).toBe(1);
+    const text = mail.sent[0]?.text ?? '';
+    expect(text).toContain('New in your inbox');
+    const order = (await orgNames(b)).map((o) => o.name).filter((n) => n !== 'Personal');
+    const at = (needle: string) => text.indexOf(needle);
+    const [firstOrg, secondOrg] = order;
+    expect([firstOrg, secondOrg].sort()).toEqual(['Acme', 'Beta']);
+    // Each org's header, then its items, newest first; the groups follow the sidebar.
+    expect(at(firstOrg as string)).toBeLessThan(at(secondOrg as string));
+    expect(at('Acme second')).toBeLessThan(at('Acme first'));
+    const acmeItems = [at('Acme second'), at('Acme first')];
+    const betaItem = at('Beta only');
+    if (firstOrg === 'Acme') expect(Math.max(...acmeItems)).toBeLessThan(betaItem);
+    else expect(betaItem).toBeLessThan(Math.min(...acmeItems));
+
+    // Moved in the sidebar, the next batch follows.
+    const me = await orgNames(b);
+    const moving = me.find((o) => o.name === secondOrg);
+    const above = me.find((o) => o.name === firstOrg);
+    await b.ok('PUT', '/api/v1/me/org-order', { orgId: moving?.id, beforeId: above?.id });
+    mail.clear();
+    await createTask(a, { title: 'Acme again', assigneeId: b.userId }, org.id);
+    await createTask(a, { title: 'Beta again', assigneeId: b.userId }, beta.id);
+    time.advance(16 * MIN);
+    expect(await app.services.mail.runBatches()).toBe(1);
+    const next = mail.sent[0]?.text ?? '';
+    expect(next.indexOf(secondOrg as string)).toBeLessThan(next.indexOf(firstOrg as string));
+  });
+
+  it('one org in a batch: its name in the heading, and no group headers', async () => {
+    const { app, mail, a, b, org, time } = await mailPair();
+    await createTask(a, { title: 'One', assigneeId: b.userId }, org.id);
+    await createTask(a, { title: 'Two', assigneeId: b.userId }, org.id);
+    time.advance(16 * MIN);
+    expect(await app.services.mail.runBatches()).toBe(1);
+    const text = mail.sent[0]?.text ?? '';
+    expect(text).toContain('New in Acme');
+    expect(text).not.toContain('New in your inbox');
+    expect(text.indexOf('Two')).toBeLessThan(text.indexOf('One'));
+  });
+
+  it('an immediate email names the org next to the event for someone in several orgs', async () => {
+    const { app, mail, a, b, org } = await mailPair();
+    await b.ok('PATCH', '/api/v1/me', { prefs: { emailMode: 'immediate' } });
+    await createTask(a, { title: 'Where?', assigneeId: b.userId }, org.id);
+    await idle({ app });
+    expect(mail.sent[0]?.text).toContain('Ann Andersson assigned a task to you · Acme');
+    // The subject stays as it was.
+    expect(mail.sent[0]?.subject).toBe('Ann Andersson assigned a task to you: Where?');
+  });
+
   it('no email with the email cell off, for my own actions, or to a removed member', async () => {
     const { app, mail, a, b, org, time } = await mailPair();
     await setCells(b, [{ type: 'assigned', channel: 'email', enabled: false }]);
@@ -613,6 +679,32 @@ describe('daily digest (FR-NOT-3, AC-7.2)', () => {
       expect(changed).toEqual([{ type: 'digest', channel: 'email', enabled: false }]);
     });
   }
+
+  it("within a section, one org's tasks sit together in sidebar order (the order of /me)", async () => {
+    const { app, mail, a, org, time } = await digestUser('en');
+    const groupId = (await groupNamed(a, 'Upcoming')).id;
+    // Due today in Acme too, created between Ann's own.
+    await createTask(
+      a,
+      { title: 'Acme today', dueDate: '2026-10-15', assigneeId: a.userId },
+      org.id,
+    );
+    await createTask(a, { title: 'Own late today', dueDate: '2026-10-15', groupId });
+    time.set(morning);
+    expect(await app.services.mail.runDigests()).toBe(1);
+    const text = mail.sent[0]?.text ?? '';
+    const names = (await a.ok<{ orgs: { name: string }[] }>('GET', '/api/v1/me')).orgs.map(
+      (o) => o.name,
+    );
+    const own = ['Write the report', 'Call the bank', 'Own late today'].map((t) => text.indexOf(t));
+    const acme = text.indexOf('Acme today');
+    expect(own.every((i) => i >= 0) && acme >= 0).toBe(true);
+    if (names.indexOf('Personal') < names.indexOf('Acme')) {
+      expect(Math.max(...own)).toBeLessThan(acme);
+    } else {
+      expect(acme).toBeLessThan(Math.min(...own));
+    }
+  });
 
   it('lists only what is due or new: nothing → no email; new in Inbox since the last digest', async () => {
     const { app, mail, a, b, org, time } = await digestUser('en');

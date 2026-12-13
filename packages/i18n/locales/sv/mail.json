@@ -36,7 +36,8 @@
   },
   "batch": {
     "subject": "{count, plural, one {# ny avisering} other {# nya aviseringar}}",
-    "heading": "Nytt i din inkorg"
+    "heading": "Nytt i din inkorg",
+    "headingIn": "Nytt i {org}"
   },
   "reminder": {
     "subject": "Påminnelse: {title}",

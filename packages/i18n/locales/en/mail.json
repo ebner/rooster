@@ -36,7 +36,8 @@
   },
   "batch": {
     "subject": "{count, plural, one {# new notification} other {# new notifications}}",
-    "heading": "New in your inbox"
+    "heading": "New in your inbox",
+    "headingIn": "New in {org}"
   },
   "reminder": {
     "subject": "Reminder: {title}",
