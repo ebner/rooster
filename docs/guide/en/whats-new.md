@@ -2,7 +2,9 @@
 
 What changed for you in each version of rooster, newest first. After an update, rooster offers this page once. You can open it at any time from Settings or the guide's page list. The notes for whoever runs rooster (upgrades, settings, security) are in the [changelog](../../../CHANGELOG.md).
 
-## Unreleased
+## 1.15.3
+
+_2026-12-14_
 
 - **Emails sorted by organisation.** If you're in more than one organisation, notification emails now say which one a task is in, a collected email lists each organisation's notifications under its name, and the daily digest keeps each organisation's tasks together, all in your sidebar's order.
 

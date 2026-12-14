@@ -2,7 +2,9 @@
 
 Vad som har ändrats för dig i varje version av rooster, med den senaste först. Efter en uppdatering visar rooster den här sidan en gång. Du kan öppna den när du vill från Inställningar eller guidens sidlista. Anteckningarna för den som driftar rooster (uppgraderingar, inställningar, säkerhet) finns i [ändringsloggen](../../../CHANGELOG.md) (på engelska).
 
-## Unreleased
+## 1.15.3
+
+_2026-12-14_
 
 - **E-post ordnad efter organisation.** Är du med i fler än en organisation står det nu i aviseringarna via e-post vilken organisation en uppgift hör till, ett samlat meddelande listar varje organisations aviseringar under dess namn, och den dagliga sammanfattningen håller ihop varje organisations uppgifter, allt i samma ordning som i sidofältet.
 

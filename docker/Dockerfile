@@ -57,7 +57,7 @@ RUN mkdir -p /out /out-data \
 
 # ---- runtime ----
 FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
-ARG ROOSTER_VERSION=1.15.2
+ARG ROOSTER_VERSION=1.15.3
 ARG ROOSTER_GIT_SHA=dev
 LABEL org.opencontainers.image.title="rooster" \
       org.opencontainers.image.source="https://github.com/ebner/rooster" \
