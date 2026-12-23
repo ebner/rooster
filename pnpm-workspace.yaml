@@ -22,7 +22,7 @@ catalog:
   i18next-icu: 2.7.1
   intl-messageformat: 11.2.15
   # server
-  hono: 4.13.23
+  hono: 4.13.26
   '@hono/node-server': 2.1.11
   '@hono/zod-openapi': 1.6.3
   '@scalar/hono-api-reference': 0.12.26
