@@ -3,7 +3,7 @@
 
 # Base images are pinned by digest (Dependabot bumps them; ADR 0017).
 # Debian 13 for both: distroless's nodejs24-debian12 stopped at Node 24.14.0 (1.15.2).
-FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS base
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS base
 ENV PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
